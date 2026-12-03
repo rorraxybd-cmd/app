@@ -1,5 +1,3 @@
-import { sendPush } from './push.js';
-
 function cleanPhone(p) {
     return String(p || '').replace(/[\s\-\(\)\+]/g, '').trim();
 }
