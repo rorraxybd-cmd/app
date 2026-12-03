@@ -239,11 +239,20 @@ async function handleApiRequest(request, env, ctx) {
                     return jsonResponse({ success: false, error: 'Message text or media is required' }, corsHeaders, 400);
                 }
 
-                await env.chat.prepare(`
-                    INSERT OR REPLACE INTO chat_master_system (
-                        id, record_type, phone_number, recipient_phone, message_text, media_url, message_type, message_status, magic_code, created_at, updated_at
-                    ) VALUES (?, 'chat_msg', ?, ?, ?, ?, ?, 'delivered', ?, datetime('now'), datetime('now'))
-                `).bind(msgId, senderPhone, receiverPhone, messageText, mediaUrl, messageType, String(ts)).run();
+                try {
+                    await env.chat.prepare(`
+                        INSERT OR REPLACE INTO chat_master_system (
+                            id, record_type, phone_number, recipient_phone, message_text, media_url, message_type, message_status, magic_code, created_at, updated_at
+                        ) VALUES (?, 'chat_msg', ?, ?, ?, ?, ?, 'delivered', ?, datetime('now'), datetime('now'))
+                    `).bind(msgId, senderPhone, receiverPhone, messageText, mediaUrl, messageType, String(ts)).run();
+                } catch (insertErr) {
+                    // যদি পুরনো টেবিলে message_type কলাম না থাকে, তবে fallback হিসেবে এটি রান হবে
+                    await env.chat.prepare(`
+                        INSERT OR REPLACE INTO chat_master_system (
+                            id, record_type, phone_number, recipient_phone, message_text, media_url, message_status, magic_code, created_at, updated_at
+                        ) VALUES (?, 'chat_msg', ?, ?, ?, ?, 'delivered', ?, datetime('now'), datetime('now'))
+                    `).bind(msgId, senderPhone, receiverPhone, messageText, mediaUrl, String(ts)).run();
+                }
 
                 // প্রাপকের Push Subscription থাকলে ব্যাকগ্রাউন্ডে পুশ নোটিফিকেশন পাঠানো
                 if (ctx && typeof ctx.waitUntil === 'function') {
@@ -291,16 +300,30 @@ async function handleApiRequest(request, env, ctx) {
                     return jsonResponse({ success: true, messages: [] }, corsHeaders);
                 }
 
-                const { results } = await env.chat.prepare(`
-                    SELECT id, phone_number as sender_phone, recipient_phone as receiver_phone,
-                           message_text, media_url, message_type, magic_code, created_at
-                    FROM chat_master_system
-                    WHERE record_type = 'chat_msg'
-                      AND (phone_number = ? OR recipient_phone = ?)
-                    ORDER BY created_at ASC LIMIT 250
-                `).bind(userPhone, userPhone).all();
+                let results = [];
+                try {
+                    const res = await env.chat.prepare(`
+                        SELECT id, phone_number as sender_phone, recipient_phone as receiver_phone,
+                               message_text, media_url, message_type, magic_code, created_at
+                        FROM chat_master_system
+                        WHERE record_type = 'chat_msg'
+                          AND (phone_number = ? OR recipient_phone = ?)
+                        ORDER BY created_at ASC LIMIT 250
+                    `).bind(userPhone, userPhone).all();
+                    results = res.results || [];
+                } catch (selectErr) {
+                    const fallbackRes = await env.chat.prepare(`
+                        SELECT id, phone_number as sender_phone, recipient_phone as receiver_phone,
+                               message_text, media_url, magic_code, created_at
+                        FROM chat_master_system
+                        WHERE record_type = 'chat_msg'
+                          AND (phone_number = ? OR recipient_phone = ?)
+                        ORDER BY created_at ASC LIMIT 250
+                    `).bind(userPhone, userPhone).all();
+                    results = fallbackRes.results || [];
+                }
 
-                const messages = (results || []).map(row => ({
+                const messages = results.map(row => ({
                     id: row.id,
                     sender_phone: cleanPhone(row.sender_phone),
                     receiver_phone: cleanPhone(row.receiver_phone),
