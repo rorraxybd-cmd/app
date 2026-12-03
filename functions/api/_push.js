@@ -1,4 +1,3 @@
-// ... existing code ...
 function b64uToBytes(base64Url) {
     const clean = String(base64Url || '').replace(/-/g, '+').replace(/_/g, '/');
     const padLen = (4 - (clean.length % 4)) % 4;
@@ -35,7 +34,6 @@ async function importVapidKeys(publicKeyB64u, privateKeyB64u) {
     const pubBytes = b64uToBytes(publicKeyB64u);
     const privBytes = b64uToBytes(privateKeyB64u);
 
-    // Uncompressed P-256 public key is 65 bytes: 0x04 || X (32 bytes) || Y (32 bytes)
     if (pubBytes.length !== 65 || pubBytes[0] !== 0x04 || privBytes.length !== 32) {
         throw new Error('Invalid VAPID P-256 key length or format');
     }
@@ -129,7 +127,6 @@ async function encryptPayload(plainText, p256dhB64u, authB64u) {
         await crypto.subtle.exportKey('raw', serverKeyPair.publicKey)
     );
 
-    // RFC 8291 PRK derivation
     const authInfo = concatBytes(
         new TextEncoder().encode('WebPush: info\0'),
         clientPubBytes,
@@ -137,12 +134,10 @@ async function encryptPayload(plainText, p256dhB64u, authB64u) {
     );
     const prk = await hkdf(authSecret, sharedSecret, authInfo, 32);
 
-    // Content encryption key & 12-byte nonce
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const cek = await hkdf(salt, prk, new TextEncoder().encode('Content-Encoding: aes128gcm\0'), 16);
     const nonce = await hkdf(salt, prk, new TextEncoder().encode('Content-Encoding: nonce\0'), 12);
 
-    // Pad plain text with delimiter 0x02
     const plainBytes = new TextEncoder().encode(plainText);
     const paddedPlaintext = concatBytes(plainBytes, new Uint8Array([2]));
 
@@ -161,7 +156,6 @@ async function encryptPayload(plainText, p256dhB64u, authB64u) {
     );
     const cipherBytes = new Uint8Array(cipherBuffer);
 
-    // aes128gcm header: salt (16B) + rs (4B big-endian) + idlen (1B) + keyid (65B)
     const rs = new Uint8Array(4);
     new DataView(rs.buffer).setUint32(0, 4096, false);
     const idLen = new Uint8Array([serverPubRaw.length]);
