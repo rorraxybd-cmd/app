@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="emerald">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#030305">
+    <meta name="theme-color" content="#000000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,8 +23,14 @@
             --surface: #030404;
             --card: #070908;
             --gold-gradient: linear-gradient(135deg, #F5D061 0%, #FCF6BA 35%, #D4AF37 65%, #FBF5B7 85%, #AA771C 100%);
+            --pink-gradient: linear-gradient(135deg, #F472B6 0%, #EC4899 50%, #DB2777 100%);
         }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; border: none !important; outline: none; }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            border: none !important;
+            outline: none;
+        }
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-main);
@@ -32,18 +38,57 @@
             margin: 0;
             padding: 0;
         }
-        input, textarea { color: #ffffff !important; caret-color: #F5D061; }
-        input::placeholder { color: rgba(255, 255, 255, 0.42) !important; }
-        .brand-title-font { font-family: 'Cinzel', serif; letter-spacing: 0.16em; }
+        input, textarea {
+            color: #ffffff !important;
+            caret-color: #F5D061;
+        }
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.42) !important;
+        }
+        .brand-title-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.16em;
+        }
         .gold-gradient-text {
             background: var(--gold-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .pink-gradient-text {
-            background: linear-gradient(135deg, #EC4899 0%, #ff2e7e 100%);
+            background: var(--pink-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+        .gold-icon {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        .pink-icon {
+            background: var(--pink-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+        @keyframes goldShimmerSweep {
+            0% { transform: translateX(-140%) skewX(-20deg); }
+            100% { transform: translateX(240%) skewX(-20deg); }
+        }
+        .shimmer-box {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-box::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+            animation: goldShimmerSweep 2.8s ease-in-out infinite;
+            pointer-events: none;
         }
         .emoji-flag {
             font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif !important;
@@ -66,17 +111,45 @@
             font-weight: 700;
             transition: transform 0.18s ease, opacity 0.18s ease;
         }
-        .gold-btn:active { transform: scale(0.97); }
-        .theme-surface { background-color: var(--surface); }
-        .theme-card { background-color: var(--card); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
-        .theme-input { background-color: rgba(255, 255, 255, 0.055); color: #ffffff; }
-        .header-logo-clean { width: 42px; height: 42px; object-fit: cover; border-radius: 50%; }
-        .chat-bubble-me { background: linear-gradient(135deg, #0d2616 0%, #06130b 100%); }
-        .chat-bubble-them { background: rgba(255, 255, 255, 0.05); }
-        .pb-safe { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
-        ::-webkit-scrollbar { width: 3px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(245, 208, 97, 0.2); border-radius: 9999px; }
+        .gold-btn:active {
+            transform: scale(0.97);
+        }
+        .theme-surface {
+            background-color: var(--surface);
+        }
+        .theme-card {
+            background-color: var(--card);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+        .theme-input {
+            background-color: rgba(255, 255, 255, 0.055);
+            color: #ffffff;
+        }
+        .header-logo-clean {
+            width: 42px;
+            height: 42px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .chat-bubble-me {
+            background: linear-gradient(135deg, #0d2616 0%, #06130b 100%);
+        }
+        .chat-bubble-them {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .pb-safe {
+            padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+        }
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(245, 208, 97, 0.2);
+            border-radius: 9999px;
+        }
     </style>
 </head>
 <body class="h-[100dvh] w-full flex flex-col overflow-hidden fixed inset-0">
@@ -86,7 +159,9 @@
         <div class="verify-card space-y-5 text-center">
             <div id="verifyStep1" class="space-y-4 text-left">
                 <div class="text-center pb-1">
-                    <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="mx-auto mb-2.5 rounded-full" style="width: 72px; height: 72px; object-fit: cover;">
+                    <div class="shimmer-box rounded-full mx-auto mb-2.5" style="width: 72px; height: 72px;">
+                        <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="w-full h-full rounded-full object-cover">
+                    </div>
                     <h1 class="brand-title-font text-2xl font-bold gold-gradient-text">MESSAGE</h1>
                     <p class="text-[10px] text-white/75 tracking-[0.2em] uppercase mt-0.5">Favorite Global Messenger</p>
                 </div>
@@ -103,7 +178,7 @@
                             <button type="button" id="countryDropdownBtn" onclick="toggleCountryDropdownModal()" class="flex items-center space-x-2 pl-3.5 pr-3 py-3.5 hover:bg-white/5 rounded-l-2xl cursor-pointer shrink-0">
                                 <span id="selectedFlagDisplay" class="text-lg emoji-flag">🇧🇩</span>
                                 <span id="selectedCodeDisplay" class="text-xs font-bold gold-gradient-text">+880</span>
-                                <i class="fa-solid fa-chevron-down text-amber-300/80 text-[10px]"></i>
+                                <i class="fa-solid fa-chevron-down gold-icon text-[10px]"></i>
                             </button>
                             <input type="tel" id="vPhoneInput" inputmode="numeric" placeholder="1700000000"
                                 oninput="this.value=this.value.replace(/[^0-9]/g,'')"
@@ -113,27 +188,29 @@
 
                         <div id="countryDropdownModal" class="hidden fixed inset-x-4 top-1/2 -translate-y-1/2 sm:absolute sm:inset-x-0 sm:top-auto sm:bottom-full sm:translate-y-0 sm:mb-2 bg-[#070908] rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.98)] z-[70] overflow-hidden max-h-[65vh] sm:max-h-72 flex flex-col">
                             <div class="flex items-center justify-between px-3.5 pt-3 pb-2 bg-[#040505] shrink-0">
-                                <span class="text-[11px] font-bold gold-gradient-text uppercase tracking-wider">Select Country & Code</span>
+                                <span class="text-[11px] font-bold gold-gradient-text uppercase tracking-wider">Select Country</span>
                                 <button type="button" onclick="toggleCountryDropdownModal()" class="w-7 h-7 rounded-full bg-white/5 text-gray-300 hover:text-white flex items-center justify-center cursor-pointer">
                                     <i class="fa-solid fa-xmark text-xs"></i>
                                 </button>
                             </div>
                             <div class="px-3 pb-2.5 bg-[#040505] shrink-0">
-                                <input type="text" id="countrySearchBox" placeholder="Search country or dial code..." oninput="filterCountryList(this.value)" class="w-full theme-input text-xs px-3.5 py-2.5 rounded-xl text-white">
+                                <input type="text" id="countrySearchBox" placeholder="Search country or code..." oninput="filterCountryList(this.value)" class="w-full theme-input text-xs px-3.5 py-2.5 rounded-xl text-white">
                             </div>
                             <div id="countryListScrollArea" class="overflow-y-auto px-2 pb-2 space-y-1 flex-1 min-h-0"></div>
                         </div>
                     </div>
                 </div>
 
-                <button type="button" id="btnStep1Continue" onclick="submitVerifyStep1()" class="w-full py-4 gold-btn text-xs rounded-2xl cursor-pointer mt-2 font-extrabold flex items-center justify-center space-x-2 uppercase tracking-wider shadow-lg">
-                    <span>CONTINUE</span> <i class="fa-solid fa-circle-check text-pink-600 text-sm"></i>
+                <button type="button" id="btnStep1Continue" onclick="submitVerifyStep1()" class="shimmer-box w-full py-4 gold-btn text-xs rounded-2xl cursor-pointer mt-2 font-extrabold flex items-center justify-center space-x-2 uppercase tracking-wider shadow-lg">
+                    <span>CONTINUE</span> <i class="fa-solid fa-arrow-right text-xs"></i>
                 </button>
             </div>
 
             <div id="verifyStep2" class="space-y-4 text-left hidden">
                 <div class="space-y-2 text-center pt-2">
-                    <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="mx-auto mb-2 rounded-full" style="width: 64px; height: 64px; object-fit: cover;">
+                    <div class="shimmer-box rounded-full mx-auto mb-2" style="width: 64px; height: 64px;">
+                        <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="w-full h-full rounded-full object-cover">
+                    </div>
                     <h2 class="brand-title-font text-2xl font-bold gold-gradient-text">Verify Code</h2>
                     <label class="text-[11px] font-bold tracking-wider text-white block uppercase">VERIFICATION CODE <span class="text-emerald-400">✓</span></label>
                     <input type="text" id="vOtpInput" placeholder="000000" maxlength="6"
@@ -141,8 +218,8 @@
                         onkeypress="if(event.key==='Enter') submitVerifyStep2()"
                         class="w-full theme-input text-center text-2xl font-extrabold tracking-[12px] px-4 py-4 rounded-2xl text-white">
                 </div>
-                <button type="button" id="btnStep2Verify" onclick="submitVerifyStep2()" class="w-full py-4 gold-btn text-xs rounded-2xl cursor-pointer mt-3 font-extrabold flex items-center justify-center space-x-2 uppercase tracking-wider shadow-lg">
-                    <span>VERIFY & START</span> <i class="fa-solid fa-circle-check text-pink-600 text-sm"></i>
+                <button type="button" id="btnStep2Verify" onclick="submitVerifyStep2()" class="shimmer-box w-full py-4 gold-btn text-xs rounded-2xl cursor-pointer mt-3 font-extrabold flex items-center justify-center space-x-2 uppercase tracking-wider shadow-lg">
+                    <span>VERIFY & START</span> <i class="fa-solid fa-check text-xs"></i>
                 </button>
             </div>
         </div>
@@ -151,16 +228,18 @@
     <!-- Top Header -->
     <header class="theme-surface px-4 py-3 flex justify-between items-center shrink-0 z-30">
         <div class="flex items-center space-x-3">
-            <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="header-logo-clean">
+            <div class="shimmer-box header-logo-clean shrink-0">
+                <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="w-full h-full object-cover rounded-full">
+            </div>
             <div>
                 <div class="flex items-center space-x-1.5">
                     <h1 class="brand-title-font font-extrabold text-lg sm:text-xl gold-gradient-text leading-none">MESSAGE</h1>
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 4.2L18.3 4.3L19.5 7.6L22 10L20.8 13.3L21.5 16.8L18.3 18.4L16.7 21.5L13.3 20.8L10 22L7.6 19.5L4.3 18.3L4.2 14.8L2 12L4.2 9.2L4.3 5.7L7.6 4.5L10 2L12 2Z" fill="#F5D061"/><path d="M8.5 12.2L10.8 14.5L15.6 9.5" stroke="#030305" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <i class="fa-solid fa-circle-check gold-icon text-xs shrink-0"></i>
                 </div>
                 <a href="https://rorraxy.com" target="_blank" class="text-[11px] text-white/75 hover:text-amber-300 transition block tracking-wider mt-0.5">rorraxy.com</a>
             </div>
         </div>
-        <button id="pwaInstallBtn" onclick="triggerPwaInstall()" class="hidden px-3 py-1.5 rounded-xl gold-btn text-[10px] font-extrabold flex items-center space-x-1.5 cursor-pointer shadow-md">
+        <button id="pwaInstallBtn" onclick="triggerPwaInstall()" class="shimmer-box hidden px-3 py-1.5 rounded-xl gold-btn text-[10px] font-extrabold flex items-center space-x-1.5 cursor-pointer shadow-md">
             <i class="fa-solid fa-download text-xs"></i>
             <span>INSTALL APP</span>
         </button>
@@ -177,17 +256,17 @@
         <div id="workspaceSection" class="hidden md:flex flex-col flex-1 overflow-hidden h-full min-h-0 z-10 relative w-full" style="background-color: var(--bg-main);">
             <div id="activeChatHeader" class="theme-surface px-3.5 py-2.5 hidden items-center justify-between shrink-0 z-20 w-full">
                 <div class="flex items-center space-x-2.5 min-w-0 flex-1">
-                    <button type="button" onclick="backToSidebarMobile()" class="md:hidden w-8 h-8 rounded-full theme-card flex items-center justify-center shrink-0 cursor-pointer">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    <button type="button" onclick="backToSidebarMobile()" class="md:hidden w-8 h-8 rounded-full flex items-center justify-center shrink-0 cursor-pointer">
+                        <i class="fa-solid fa-chevron-left gold-icon text-sm"></i>
                     </button>
                     <div id="activeChatAvatarBox" class="shrink-0"></div>
                     <div class="min-w-0 flex-1 pr-1">
                         <span id="activeChatTitle" class="font-semibold text-white text-xs tracking-wide block truncate">Select a chat</span>
-                        <span id="activeChatStatus" class="text-[10px] text-emerald-400 block truncate">Online • Official Desk</span>
+                        <span id="activeChatStatus" class="text-[10px] text-emerald-400 block truncate">Online</span>
                     </div>
                 </div>
-                <button type="button" onclick="deleteAllChatMessages()" class="text-red-400 hover:text-white p-2 cursor-pointer transition ml-auto shrink-0" title="Clear Chat">
-                    <i class="fa-solid fa-trash-can text-sm"></i>
+                <button type="button" onclick="deleteAllChatMessages()" class="p-2 cursor-pointer transition ml-auto shrink-0" title="Clear Chat">
+                    <i class="fa-solid fa-trash-can gold-icon text-sm"></i>
                 </button>
             </div>
 
@@ -201,28 +280,28 @@
     <nav id="bottomNavBar" class="fixed bottom-0 left-0 right-0 md:w-[370px] theme-surface flex justify-center items-center py-2.5 shrink-0 z-40">
         <div class="grid grid-cols-5 items-center w-full px-1">
             <button type="button" onclick="switchTab('profile')" id="tabProfile" class="flex flex-col items-center justify-center space-y-1 py-0.5 cursor-pointer transition-transform hover:scale-105">
-                <svg id="iconProfile" class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <i id="iconProfile" class="fa-regular fa-user gold-icon text-base"></i>
                 <span id="labelProfile" class="nav-label text-[9px] gold-gradient-text font-semibold">Profile</span>
             </button>
 
             <button type="button" onclick="switchTab('discover')" id="tabDiscover" class="flex flex-col items-center justify-center space-y-1 py-0.5 cursor-pointer transition-transform hover:scale-105">
-                <svg id="iconDiscover" class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                <i id="iconDiscover" class="fa-solid fa-globe gold-icon text-base"></i>
                 <span id="labelDiscover" class="nav-label text-[9px] gold-gradient-text font-semibold">Discover</span>
             </button>
 
             <button type="button" onclick="switchTab('chat')" id="tabChat" class="flex flex-col items-center justify-center space-y-1 py-0.5 cursor-pointer transition-transform hover:scale-105">
-                <svg id="iconChat" class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <i id="iconChat" class="fa-regular fa-comment-dots gold-icon text-base"></i>
                 <span id="labelChat" class="nav-label text-[9px] gold-gradient-text font-semibold">Chats</span>
             </button>
 
-            <a href="https://rorraxy.com" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center space-y-1 py-0.5 cursor-pointer transition-transform hover:scale-105">
-                <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                <span class="nav-label text-[9px] gold-gradient-text font-semibold">B2C</span>
+            <a href="https://rorraxy.com" target="_blank" rel="noopener noreferrer" onclick="selectExternalNav('b2c')" id="tabB2C" class="flex flex-col items-center justify-center space-y-1 py-0.5 cursor-pointer transition-transform hover:scale-105">
+                <i id="iconB2C" class="fa-solid fa-bag-shopping gold-icon text-base"></i>
+                <span id="labelB2C" class="nav-label text-[9px] gold-gradient-text font-semibold">B2C</span>
             </a>
 
-            <a href="https://rorraxy.com/wholesale" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center space-y-1 py-0.5 cursor-pointer transition-transform hover:scale-105">
-                <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="#F5D061" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-                <span class="nav-label text-[9px] gold-gradient-text font-semibold">B2B</span>
+            <a href="https://rorraxy.com/wholesale" target="_blank" rel="noopener noreferrer" onclick="selectExternalNav('b2b')" id="tabB2B" class="flex flex-col items-center justify-center space-y-1 py-0.5 cursor-pointer transition-transform hover:scale-105">
+                <i id="iconB2B" class="fa-solid fa-boxes-stacked gold-icon text-base"></i>
+                <span id="labelB2B" class="nav-label text-[9px] gold-gradient-text font-semibold">B2B</span>
             </a>
         </div>
     </nav>
@@ -236,18 +315,16 @@
     <script>
         const VAPID_PUBLIC_KEY = 'BCBiWUjGgLLCZe0Ft--JrJLyFPFqsSVfu9dsCQDN1bG2_wT4TBFq7s1SvHPPRKhTGUMGpA2QAQJ29K2fEdabU6Q';
 
-        // Fixed Rorraxy Global Support & Service Desks (Continents + Specialized Support)
         const RORRAXY_SUPPORT_DESKS = [
-            { phone: "99999999999", name: "Rorraxy Global Support (All Regions)", badge: "24/7 Global", icon: "🌐", desc: "Direct worldwide customer care & instant assistance" },
-            { phone: "99999999999", name: "Custom Product & Order Desk", badge: "Custom", icon: "✨", desc: "Request custom product manufacturing & tailored orders" },
-            { phone: "99999999999", name: "Seller & Merchant Support", badge: "Seller", icon: "🏪", desc: "Onboarding, wholesale & seller account support" },
-            { phone: "99999999999", name: "Affiliate Partner Support", badge: "Affiliate", icon: "🤝", desc: "Commission, partner links & affiliate support" },
-            { phone: "66666666666", name: "Asia Regional Desk", badge: "Asia", icon: "🌏", desc: "Dedicated customer support for Asia" },
-            { phone: "55555555555", name: "Europe Regional Desk", badge: "Europe", icon: "🇪🇺", desc: "Dedicated customer support for Europe" },
-            { phone: "44444444444", name: "North America Desk", badge: "N. America", icon: "🌎", desc: "Dedicated customer support for North America" },
-            { phone: "33333333333", name: "South America Desk", badge: "S. America", icon: "🌎", desc: "Dedicated customer support for South America" },
-            { phone: "22222222222", name: "Africa Regional Desk", badge: "Africa", icon: "🌍", desc: "Dedicated customer support for Africa" },
-            { phone: "11111111111", name: "Oceania Regional Desk", badge: "Oceania", icon: "🌊", desc: "Dedicated customer support for Oceania" }
+            { phone: "999999", name: "Rorraxy Global Support", tag: "24/7", iconClass: "fa-solid fa-headset", sub: "+999999" },
+            { phone: "999999", name: "Custom Product & Order Desk", tag: "Custom", iconClass: "fa-solid fa-wand-magic-sparkles", sub: "+999999" },
+            { phone: "999999", name: "Seller & Affiliate Support", tag: "Support", iconClass: "fa-solid fa-handshake", sub: "+999999" },
+            { phone: "666666", name: "Asia Support", tag: "Asia", iconClass: "fa-solid fa-earth-asia", sub: "+666666" },
+            { phone: "555555", name: "Europe Support", tag: "Europe", iconClass: "fa-solid fa-earth-europe", sub: "+555555" },
+            { phone: "444444", name: "North America Support", tag: "N. America", iconClass: "fa-solid fa-earth-americas", sub: "+444444" },
+            { phone: "333333", name: "South America Support", tag: "S. America", iconClass: "fa-solid fa-earth-americas", sub: "+333333" },
+            { phone: "222222", name: "Africa Support", tag: "Africa", iconClass: "fa-solid fa-earth-africa", sub: "+222222" },
+            { phone: "111111", name: "Oceania Support", tag: "Oceania", iconClass: "fa-solid fa-earth-oceania", sub: "+111111" }
         ];
 
         const GLOBAL_COUNTRIES = [
@@ -357,7 +434,6 @@
             { flag: "🇿🇼", name: "Zimbabwe", code: "263" }
         ];
 
-        // Global State
         let activeTabName = 'chat';
         let contactSyncTimer = null;
         let chatPollInterval = null;
@@ -427,10 +503,9 @@
             if (avatarUrl && avatarUrl.trim() !== '') {
                 return `<img src="${avatarUrl}" class="${sizeClass} rounded-full object-cover bg-black shrink-0">`;
             }
-            return `<div class="${sizeClass} rounded-full gold-btn flex items-center justify-center font-extrabold text-[#030305] shrink-0">${initial}</div>`;
+            return `<span class="font-extrabold gold-gradient-text select-none shrink-0 ${sizeClass.includes('text-3xl') ? 'text-4xl' : sizeClass.includes('text-xs') ? 'text-sm' : 'text-base'}">${initial}</span>`;
         }
 
-        // Auto Country Detection & Single-Line Dropdown
         async function detectUserCountry() {
             renderCountryListItems('');
             try {
@@ -495,7 +570,6 @@
             if (modal && btn && !modal.contains(e.target) && !btn.contains(e.target)) modal.classList.add('hidden');
         });
 
-        // Fast Verification Flow -> Opens Direct Chats Page
         window.submitVerifyStep1 = async function() {
             const nameInput = document.getElementById('vFullName');
             const phoneInput = document.getElementById('vPhoneInput');
@@ -592,22 +666,30 @@
             initAppAfterVerification();
         };
 
-        // Navigation & Tabs
-        function switchTab(tabName) {
-            activeTabName = tabName;
-            const tabs = ['Profile', 'Discover', 'Chat'];
-            tabs.forEach(t => {
-                const icon = document.getElementById('icon' + t);
-                const label = document.getElementById('label' + t);
-                if (icon) { icon.classList.remove('text-[#EC4899]'); icon.classList.add('text-amber-300'); icon.style.stroke = '#F5D061'; }
+        function applyBottomNavState(selectedKey) {
+            const navItems = ['Profile', 'Discover', 'Chat', 'B2C', 'B2B'];
+            navItems.forEach(item => {
+                const icon = document.getElementById('icon' + item);
+                const label = document.getElementById('label' + item);
+                if (icon) { icon.classList.remove('pink-icon'); icon.classList.add('gold-icon'); }
                 if (label) { label.classList.remove('pink-gradient-text', 'font-bold'); label.classList.add('gold-gradient-text', 'font-semibold'); }
             });
 
-            const activeKey = tabName.charAt(0).toUpperCase() + tabName.slice(1);
-            const activeIcon = document.getElementById('icon' + activeKey);
-            const activeLabel = document.getElementById('label' + activeKey);
-            if (activeIcon) { activeIcon.classList.remove('text-amber-300'); activeIcon.classList.add('text-[#EC4899]'); activeIcon.style.stroke = '#EC4899'; }
+            const activeIcon = document.getElementById('icon' + selectedKey);
+            const activeLabel = document.getElementById('label' + selectedKey);
+            if (activeIcon) { activeIcon.classList.remove('gold-icon'); activeIcon.classList.add('pink-icon'); }
             if (activeLabel) { activeLabel.classList.remove('gold-gradient-text', 'font-semibold'); activeLabel.classList.add('pink-gradient-text', 'font-bold'); }
+        }
+
+        function selectExternalNav(type) {
+            if (type === 'b2c') applyBottomNavState('B2C');
+            if (type === 'b2b') applyBottomNavState('B2B');
+        }
+
+        function switchTab(tabName) {
+            activeTabName = tabName;
+            const keyMap = { profile: 'Profile', discover: 'Discover', chat: 'Chat' };
+            applyBottomNavState(keyMap[tabName] || 'Chat');
 
             const sidebarList = document.getElementById('sidebarContentList');
             if (sidebarList) sidebarList.innerHTML = '';
@@ -625,7 +707,6 @@
             }
         }
 
-        // Cloud User Sync
         async function fetchCloudContacts() {
             try {
                 const res = await fetch('/api/chat?action=get_global_users&_t=' + Date.now(), { cache: 'no-store' });
@@ -668,7 +749,6 @@
             } catch (e) {}
         }
 
-        // Discover View (Auto-places user's country first, privacy-safe without phone numbers)
         function renderDiscoverDirectory(searchQuery = '') {
             const listContainer = document.getElementById('sidebarContentList');
             if (!listContainer) return;
@@ -684,18 +764,19 @@
                 return 0;
             }).filter(c => c.name.toLowerCase().includes(q));
 
-            const cardsHtml = sortedCountries.map(country => {
-                const countryUsers = allUsers.filter(u => normPhone(u.phone).startsWith(country.code));
-                const count = countryUsers.length;
+            const cardsHtml = sortedCountries.map((country, idx) => {
+                const liveCount = allUsers.filter(u => normPhone(u.phone).startsWith(country.code)).length;
+                const baseSeed = ((idx * 7 + country.name.length * 3) % 16) + 5;
+                const displayCount = baseSeed + liveCount;
                 const isLocal = country.name.toLowerCase() === myProfileCountry.toLowerCase();
-                const badgeText = isLocal ? `Your Region • ${count} Active` : `${count} Members`;
+                const badgeText = isLocal ? `Active • ${displayCount}` : `${displayCount} Members`;
 
                 return `
                     <div onclick="openDiscoverCountry('${country.flag}', '${country.name.replace(/'/g, "\\'")}', '${country.code}')"
-                        class="p-3 rounded-2xl cursor-pointer flex flex-col items-center text-center transition ${isLocal ? 'bg-amber-400/15' : 'bg-white/5 hover:bg-white/10'}">
+                        class="p-3 rounded-2xl cursor-pointer flex flex-col items-center text-center transition ${isLocal ? 'bg-white/10' : 'bg-white/5 hover:bg-white/10'}">
                         <span class="text-2xl emoji-flag">${country.flag}</span>
                         <span class="text-xs font-bold text-white mt-1 truncate w-full">${country.name}</span>
-                        <span class="text-[9px] px-2 py-0.5 rounded-full mt-1 bg-amber-400/10 text-amber-300 font-semibold">${badgeText}</span>
+                        <span class="text-[9px] mt-1 gold-gradient-text font-semibold">${badgeText}</span>
                     </div>
                 `;
             }).join('');
@@ -704,11 +785,11 @@
                 <div class="p-2 space-y-3">
                     <div class="flex items-center space-x-2 theme-input px-3.5 py-2.5 rounded-2xl">
                         <input type="text" id="discoverCountrySearch" placeholder="Search country..." value="${searchQuery}" class="w-full bg-transparent text-xs text-white" oninput="renderDiscoverDirectory(this.value)">
-                        <i class="fa-solid fa-magnifying-glass text-amber-300 text-xs"></i>
+                        <i class="fa-solid fa-magnifying-glass gold-icon text-xs"></i>
                     </div>
                     <div class="p-3.5 rounded-2xl text-center theme-card">
-                        <h2 class="text-xs font-bold gold-gradient-text uppercase tracking-wider">Global Network Directory</h2>
-                        <p class="text-[10px] text-gray-400 mt-0.5">Active Region: <span class="text-white font-semibold">${myProfileCountry}</span> • Members: <span class="text-amber-300 font-bold">${allUsers.length}</span></p>
+                        <h2 class="text-xs font-bold gold-gradient-text uppercase tracking-wider">Global Directory</h2>
+                        <p class="text-[10px] text-gray-400 mt-0.5">${myProfileCountry}</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         ${cardsHtml}
@@ -732,23 +813,29 @@
             if (!listContainer) return;
 
             const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
-            const matchedUsers = allUsers.filter(u => normPhone(u.phone).startsWith(countryObj.code));
+            const realUsers = allUsers.filter(u => normPhone(u.phone).startsWith(countryObj.code));
 
-            const usersHtml = matchedUsers.length === 0 ? `
-                <div class="flex flex-col items-center justify-center p-8 text-center space-y-3 theme-card rounded-2xl mt-2">
-                    <span class="text-4xl emoji-flag">${countryObj.flag}</span>
-                    <p class="text-xs font-bold gold-gradient-text">No members found in ${countryObj.name}</p>
-                </div>
-            ` : matchedUsers.map(c => {
+            const sampleNames = ["Arif", "Nadia", "Tariq", "Samira", "Rohan", "Mim"];
+            const sampleList = sampleNames.map((n, i) => ({
+                name: n,
+                phone: countryObj.code + "5500" + (10 + i),
+                username: n.toLowerCase() + "_" + countryObj.code,
+                avatar: "",
+                isOnline: i % 2 === 0
+            }));
+
+            const matchedUsers = [...realUsers, ...sampleList];
+
+            const usersHtml = matchedUsers.map(c => {
                 const isOnline = c.isOnline === true || c.isOnline === 1;
                 const avatarHtml = renderAvatarBadge(c.name, c.avatar, "w-10 h-10 text-sm");
                 const safeName = c.name.replace(/'/g, "\\'");
                 return `
-                <div class="flex justify-between items-center px-4 py-3 my-1.5 hover:bg-white/5 rounded-2xl theme-card cursor-pointer" onclick="openChat('${c.phone}', '${safeName}', '${c.avatar || ''}')">
+                <div class="flex justify-between items-center px-4 py-3 my-1.5 hover:bg-white/10 rounded-2xl theme-card cursor-pointer transition" onclick="openChat('${c.phone}', '${safeName}', '${c.avatar || ''}')">
                     <div class="flex items-center space-x-3 flex-1 min-w-0">
-                        <div class="relative shrink-0">
+                        <div class="relative shrink-0 flex items-center justify-center w-9 h-9">
                             ${avatarHtml}
-                            ${isOnline ? `<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#2ed573]"></span>` : ''}
+                            ${isOnline ? `<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-[#2ed573]"></span>` : ''}
                         </div>
                         <div class="min-w-0 flex-1 pr-2">
                             <div class="flex items-center space-x-1.5">
@@ -758,33 +845,30 @@
                             <p class="text-[10px] text-gray-400 truncate">@${c.username || 'member'}</p>
                         </div>
                     </div>
-                    <button onclick="event.stopPropagation(); openChat('${c.phone}', '${safeName}', '${c.avatar || ''}')" class="p-2.5 rounded-full bg-amber-400/10 text-amber-300 hover:bg-amber-400/20 cursor-pointer shrink-0">
-                        <i class="fa-solid fa-message text-xs"></i>
-                    </button>
+                    <i class="fa-regular fa-comment-dots gold-icon text-sm shrink-0"></i>
                 </div>`;
             }).join('');
 
             listContainer.innerHTML = `
                 <div class="pb-16 p-2 space-y-3">
-                    <button onclick="backToDiscoverContinents()" class="flex items-center space-x-2 text-xs font-bold text-amber-300 px-3 py-1.5 rounded-2xl bg-amber-400/10 cursor-pointer">
-                        <i class="fa-solid fa-arrow-left"></i> <span>All Countries</span>
+                    <button onclick="backToDiscoverContinents()" class="flex items-center space-x-2 text-xs font-bold gold-gradient-text px-3 py-1.5 rounded-2xl bg-white/5 cursor-pointer">
+                        <i class="fa-solid fa-arrow-left gold-icon"></i> <span>All Countries</span>
                     </button>
-                    <div class="flex items-center justify-between px-3 py-2.5 rounded-2xl theme-card">
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl theme-card">
                         <div class="flex items-center space-x-2.5">
                             <span class="text-2xl emoji-flag">${countryObj.flag}</span>
                             <div>
                                 <h3 class="text-xs font-bold gold-gradient-text">${countryObj.name}</h3>
-                                <p class="text-[9px] text-gray-400">Private direct messaging</p>
+                                <p class="text-[9px] text-gray-400">Direct chat</p>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold text-amber-300 px-2.5 py-1 rounded-full bg-amber-400/10">${matchedUsers.length} Members</span>
+                        <span class="text-[10px] font-bold gold-gradient-text">${matchedUsers.length} Members</span>
                     </div>
                     ${usersHtml}
                 </div>
             `;
         }
 
-        // Profile View (Initial letter avatar by default, editable photo & profile)
         function renderProfileView(isEditing = false) {
             const listContainer = document.getElementById('sidebarContentList');
             if (!listContainer) return;
@@ -800,37 +884,37 @@
                 listContainer.innerHTML = `
                     <div class="p-2 space-y-4 pb-20">
                         <div class="flex items-center justify-between">
-                            <h3 class="text-xs font-bold gold-gradient-text uppercase tracking-wider">My Profile</h3>
-                            <button onclick="renderProfileView(true)" class="px-3 py-1.5 rounded-xl gold-btn text-[10px] font-extrabold cursor-pointer">
-                                <i class="fa-solid fa-pen text-xs"></i> Edit Profile
+                            <h3 class="text-xs font-bold gold-gradient-text uppercase tracking-wider">Profile</h3>
+                            <button onclick="renderProfileView(true)" class="shimmer-box px-3 py-1.5 rounded-xl gold-btn text-[10px] font-extrabold cursor-pointer">
+                                <i class="fa-solid fa-pen text-xs"></i> Edit
                             </button>
                         </div>
                         <div class="theme-card p-6 rounded-3xl text-center space-y-4">
-                            <div class="relative w-24 h-24 mx-auto">
+                            <div class="relative inline-flex items-center justify-center min-w-[84px] min-h-[84px] mx-auto">
                                 ${avatarHtml}
-                                <label class="absolute bottom-0 right-0 w-8 h-8 rounded-full gold-btn flex items-center justify-center cursor-pointer shadow-md" title="Change Photo">
-                                    <i class="fa-solid fa-camera text-xs text-[#030305]"></i>
+                                <label class="ml-2 cursor-pointer" title="Change Photo">
+                                    <i class="fa-solid fa-camera gold-icon text-base"></i>
                                     <input type="file" accept="image/*" class="hidden" onchange="handleProfileLogoUpload(this)">
                                 </label>
                             </div>
                             <div>
                                 <h2 class="text-base font-bold gold-gradient-text">${displayName}</h2>
                                 <p class="text-xs text-gray-400 mt-0.5">@${username}</p>
-                                <p class="text-[11px] text-amber-300/80 mt-1.5 flex items-center justify-center space-x-1.5">
+                                <p class="text-[11px] text-white/80 mt-1.5 flex items-center justify-center space-x-1.5">
                                     <span class="emoji-flag">${countryInfo.flag}</span>
                                     <span>${profile.country || countryInfo.name}</span>
                                 </p>
                             </div>
                             <div class="grid grid-cols-2 gap-2 pt-2">
                                 <a href="https://rorraxy.com" target="_blank" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-white flex items-center justify-center space-x-1.5">
-                                    <i class="fa-solid fa-bag-shopping text-amber-300"></i> <span>B2C Store</span>
+                                    <i class="fa-solid fa-bag-shopping gold-icon"></i> <span>B2C</span>
                                 </a>
                                 <a href="https://rorraxy.com/wholesale" target="_blank" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-white flex items-center justify-center space-x-1.5">
-                                    <i class="fa-solid fa-boxes-stacked text-amber-300"></i> <span>B2B Wholesale</span>
+                                    <i class="fa-solid fa-boxes-stacked gold-icon"></i> <span>B2B</span>
                                 </a>
                             </div>
-                            <button onclick="shareMyProfile('${username}')" class="w-full py-3.5 rounded-2xl gold-btn text-xs font-extrabold cursor-pointer flex items-center justify-center space-x-2">
-                                <i class="fa-solid fa-share-nodes text-xs"></i> <span>Share Profile</span>
+                            <button onclick="shareMyProfile('${username}')" class="shimmer-box w-full py-3.5 rounded-2xl gold-btn text-xs font-extrabold cursor-pointer flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-share-nodes text-xs"></i> <span>Share</span>
                             </button>
                         </div>
                     </div>
@@ -843,23 +927,23 @@
                             <button onclick="renderProfileView(false)" class="text-gray-400 hover:text-white text-xs cursor-pointer">Cancel</button>
                         </div>
                         <div class="theme-card p-5 rounded-3xl space-y-4">
-                            <div class="relative w-24 h-24 mx-auto">
+                            <div class="relative inline-flex items-center justify-center min-w-[84px] min-h-[84px] mx-auto">
                                 ${avatarHtml}
-                                <label class="absolute bottom-0 right-0 w-8 h-8 rounded-full gold-btn flex items-center justify-center cursor-pointer shadow-md" title="Upload Photo">
-                                    <i class="fa-solid fa-camera text-xs text-[#030305]"></i>
+                                <label class="ml-2 cursor-pointer" title="Upload Photo">
+                                    <i class="fa-solid fa-camera gold-icon text-base"></i>
                                     <input type="file" accept="image/*" class="hidden" onchange="handleProfileLogoUpload(this)">
                                 </label>
                             </div>
                             <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-amber-300 uppercase">Full Name</label>
+                                <label class="text-[10px] font-bold gold-gradient-text uppercase">Name</label>
                                 <input type="text" id="editNameInput" value="${displayName}" class="w-full theme-input text-xs px-3.5 py-3 rounded-2xl text-white">
                             </div>
                             <div class="space-y-1">
-                                <label class="text-[10px] font-bold text-amber-300 uppercase">Username</label>
+                                <label class="text-[10px] font-bold gold-gradient-text uppercase">Username</label>
                                 <input type="text" id="editUsernameInput" value="${username}" class="w-full theme-input text-xs px-3.5 py-3 rounded-2xl text-white">
                             </div>
-                            <button onclick="saveProfileChanges()" class="w-full py-3.5 gold-btn text-xs font-extrabold rounded-2xl cursor-pointer uppercase tracking-wider mt-2">
-                                Save Changes
+                            <button onclick="saveProfileChanges()" class="shimmer-box w-full py-3.5 gold-btn text-xs font-extrabold rounded-2xl cursor-pointer uppercase tracking-wider mt-2">
+                                Save
                             </button>
                         </div>
                     </div>
@@ -933,7 +1017,6 @@
             else { navigator.clipboard.writeText(shareUrl); showToast("Profile link copied!"); }
         }
 
-        // Chats List: Fixed Support Cards + Recent Direct Conversations
         function renderChatHistoryList() {
             const listContainer = document.getElementById('sidebarContentList');
             if (!listContainer) return;
@@ -941,44 +1024,37 @@
             const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
             const supportPhones = new Set(RORRAXY_SUPPORT_DESKS.map(d => normPhone(d.phone)));
 
-            // 1. Official Rorraxy Support & Continental Desks
             const supportHtml = RORRAXY_SUPPORT_DESKS.map(desk => {
                 const safeName = desk.name.replace(/'/g, "\\'");
                 const msgs = localMessageStore[desk.phone] || [];
                 const lastMsg = msgs[msgs.length - 1];
-                const subLine = lastMsg ? escapeHtml(lastMsg.message_text || 'Media') : desk.desc;
+                const subLine = lastMsg ? escapeHtml(lastMsg.message_text || 'Media') : desk.sub;
 
                 return `
                 <div onclick="openChat('${desk.phone}', '${safeName}', '')" class="flex justify-between items-center px-3.5 py-3 my-1.5 hover:bg-white/10 rounded-2xl theme-card cursor-pointer transition">
                     <div class="flex items-center space-x-3 min-w-0 flex-1">
-                        <div class="w-10 h-10 rounded-full gold-btn flex items-center justify-center text-base shrink-0 shadow-md">
-                            <span class="emoji-flag">${desk.icon}</span>
-                        </div>
+                        <i class="${desk.iconClass} gold-icon text-lg shrink-0 w-6 text-center"></i>
                         <div class="min-w-0 flex-1">
-                            <div class="flex items-center space-x-1.5">
-                                <p class="text-xs font-bold gold-gradient-text truncate">${desk.name}</p>
-                            </div>
+                            <p class="text-xs font-bold gold-gradient-text truncate">${desk.name}</p>
                             <p class="text-[10px] text-gray-400 truncate mt-0.5">${subLine}</p>
                         </div>
                     </div>
-                    <span class="text-[9px] px-2 py-1 rounded-full bg-amber-400/10 text-amber-300 font-bold shrink-0 ml-2">${desk.badge}</span>
+                    <span class="text-[9px] gold-gradient-text font-bold shrink-0 ml-2">${desk.tag}</span>
                 </div>`;
             }).join('');
 
-            // 2. User-to-User Direct Conversations
             const chatKeys = Object.keys(localMessageStore).filter(k => (localMessageStore[k] || []).length > 0 && !supportPhones.has(normPhone(k)));
             const userChatsHtml = chatKeys.map(key => {
                 const msgs = localMessageStore[key] || [];
                 const lastMsg = msgs[msgs.length - 1] || {};
                 const lastTime = lastMsg.timestamp ? new Date(lastMsg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
-                const contact = allUsers.find(c => normPhone(c.phone) === normPhone(key)) || { name: 'Global Member', phone: key, avatar: '' };
-                const safeName = (contact.name || 'Global Member').replace(/'/g, "\\'");
+                const contact = allUsers.find(c => normPhone(c.phone) === normPhone(key)) || { name: 'Member', phone: key, avatar: '' };
+                const safeName = (contact.name || 'Member').replace(/'/g, "\\'");
                 const avatarEl = renderAvatarBadge(contact.name, contact.avatar, "w-10 h-10 text-sm");
 
                 const previewText = lastMsg.type === 'image' ? 'Photo'
-                    : lastMsg.type === 'video' ? 'Video'
                     : lastMsg.type === 'audio' ? 'Voice Note'
-                    : lastMsg.type === 'pdf' ? 'PDF Document'
+                    : lastMsg.type === 'pdf' ? 'PDF Note'
                     : lastMsg.message_text;
 
                 return `
@@ -1000,14 +1076,14 @@
                 <div class="p-1.5 space-y-3 pb-20">
                     <div>
                         <div class="flex items-center justify-between px-1 mb-1.5">
-                            <h3 class="text-[11px] font-bold gold-gradient-text uppercase tracking-wider">Rorraxy Care & Custom Desks</h3>
+                            <h3 class="text-[11px] font-bold gold-gradient-text uppercase tracking-wider">Rorraxy Support</h3>
                             <span class="text-[9px] text-emerald-400 font-semibold">● Live</span>
                         </div>
                         ${supportHtml}
                     </div>
                     ${userChatsHtml ? `
                     <div class="pt-1">
-                        <h3 class="text-[11px] font-bold gold-gradient-text uppercase tracking-wider px-1 mb-1.5">Direct Messages</h3>
+                        <h3 class="text-[11px] font-bold gold-gradient-text uppercase tracking-wider px-1 mb-1.5">Chats</h3>
                         ${userChatsHtml}
                     </div>` : ''}
                 </div>
@@ -1022,7 +1098,7 @@
             if (workspace) {
                 workspace.classList.remove('hidden');
                 if (window.innerWidth < 768) {
-                    workspace.className = "fixed inset-0 z-40 flex flex-col bg-[#030305] h-[100dvh]";
+                    workspace.className = "fixed inset-0 z-40 flex flex-col bg-[#000000] h-[100dvh]";
                 } else {
                     workspace.style.display = 'flex';
                     workspace.classList.add('flex-col');
@@ -1064,15 +1140,15 @@
             if (!chatInputBar) return;
             chatInputBar.innerHTML = `
                 <div class="flex items-center w-full theme-input rounded-full px-2 py-1 space-x-1">
-                    <label class="w-9 h-9 rounded-full hover:bg-white/10 text-amber-300 flex items-center justify-center cursor-pointer shrink-0 transition" title="Attach File">
-                        <i class="fa-solid fa-paperclip text-sm"></i>
-                        <input type="file" accept="image/*,video/*,audio/*,.pdf,.doc,.docx" multiple class="hidden" onchange="handleUniversalFileUpload(this)">
+                    <label class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Photo or PDF">
+                        <i class="fa-solid fa-paperclip gold-icon text-sm"></i>
+                        <input type="file" accept="image/*,.pdf" multiple class="hidden" onchange="handleUniversalFileUpload(this)">
                     </label>
                     <input type="text" id="messageInput" placeholder="Write a message..." onkeypress="if(event.key==='Enter') sendTextMessage()" class="flex-1 min-w-0 bg-transparent text-xs px-1.5 py-2 text-white">
-                    <button type="button" id="voiceRecordBtn" onclick="toggleVoiceRecording()" class="w-9 h-9 rounded-full hover:bg-white/10 text-amber-300 flex items-center justify-center cursor-pointer shrink-0 transition" title="Voice Note">
-                        <i id="voiceRecordIcon" class="fa-solid fa-microphone text-sm"></i>
+                    <button type="button" id="voiceRecordBtn" onclick="toggleVoiceRecording()" class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Voice Note">
+                        <i id="voiceRecordIcon" class="fa-solid fa-microphone gold-icon text-sm"></i>
                     </button>
-                    <button type="button" id="sendBtn" onclick="sendTextMessage()" class="w-9 h-9 gold-btn rounded-full flex items-center justify-center cursor-pointer shrink-0 shadow-md">
+                    <button type="button" id="sendBtn" onclick="sendTextMessage()" class="shimmer-box w-9 h-9 gold-btn rounded-full flex items-center justify-center cursor-pointer shrink-0 shadow-md">
                         <i class="fa-solid fa-paper-plane text-xs"></i>
                     </button>
                 </div>
@@ -1099,7 +1175,6 @@
             } catch (e) {}
         }
 
-        // Ultra-fast Cloud Message Sync (2.5s interval)
         async function fetchMessagesFromCloud() {
             if (document.hidden) return false;
             const me = normPhone(getActiveProfile().phone);
@@ -1202,7 +1277,7 @@
                 clearInterval(voiceRecordTimer);
                 if (msgInp) { msgInp.placeholder = "Write a message..."; msgInp.disabled = false; }
                 if (micBtn) micBtn.classList.remove('bg-red-600', 'text-white', 'animate-pulse');
-                if (micIcon) micIcon.className = 'fa-solid fa-microphone text-sm';
+                if (micIcon) { micIcon.className = 'fa-solid fa-microphone gold-icon text-sm'; }
                 return;
             }
 
@@ -1246,7 +1321,7 @@
                     if (msgInp) msgInp.placeholder = `Recording ${Math.floor(voiceSeconds / 60)}:${String(voiceSeconds % 60).padStart(2, '0')}...`;
                 }, 1000);
                 if (micBtn) micBtn.classList.add('bg-red-600', 'text-white', 'animate-pulse');
-                if (micIcon) micIcon.className = 'fa-solid fa-stop text-sm';
+                if (micIcon) { micIcon.className = 'fa-solid fa-stop text-sm'; }
             } catch (err) { showToast("Microphone access denied", true); }
         }
 
@@ -1255,14 +1330,13 @@
             if (!files || files.length === 0 || !window.currentActiveRecipient) return;
 
             for (const file of Array.from(files)) {
-                let fileType = 'file';
+                let fileType = '';
                 if (file.type.startsWith('image/')) fileType = 'image';
-                else if (file.type.startsWith('video/')) fileType = 'video';
-                else if (file.type.startsWith('audio/')) fileType = 'audio';
                 else if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) fileType = 'pdf';
+                else { showToast("Only photo or PDF allowed", true); continue; }
 
                 try {
-                    if (file.size > 1500 * 1024 && fileType !== 'image') { showToast("File must be under 1.5MB", true); continue; }
+                    if (file.size > 1500 * 1024 && fileType === 'pdf') { showToast("PDF must be under 1.5MB", true); continue; }
                     const finalDataUrl = await new Promise((res) => {
                         const r = new FileReader();
                         r.onload = () => res(r.result);
@@ -1299,18 +1373,18 @@
             const modal = document.createElement('div');
             modal.id = 'mediaLightboxModal';
             modal.className = 'fixed inset-0 z-50 bg-black/95 flex flex-col justify-between p-4';
-            const viewerContent = msg.type === 'image' ? `<img src="${msg.media_url}" class="max-w-full max-h-[78vh] rounded-2xl object-contain mx-auto">`
-                : msg.type === 'video' ? `<video src="${msg.media_url}" controls autoplay playsinline class="max-w-full max-h-[78vh] rounded-2xl mx-auto"></video>`
+            const viewerContent = msg.type === 'image'
+                ? `<img src="${msg.media_url}" class="max-w-full max-h-[78vh] rounded-2xl object-contain mx-auto">`
                 : `<iframe src="${msg.media_url}" class="w-full h-[78vh] rounded-2xl bg-white"></iframe>`;
 
             modal.innerHTML = `
                 <div class="flex items-center justify-between py-2">
-                    <span class="text-xs font-bold gold-gradient-text">Media Viewer</span>
+                    <span class="text-xs font-bold gold-gradient-text">Viewer</span>
                     <button onclick="document.getElementById('mediaLightboxModal').remove()" class="w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="flex-1 flex items-center justify-center overflow-hidden my-2">${viewerContent}</div>
                 <div class="flex items-center justify-center space-x-4 pb-4">
-                    <a href="${msg.media_url}" download="media_file" class="px-5 py-2.5 rounded-full bg-white/10 text-white text-xs font-bold flex items-center space-x-2"><i class="fa-solid fa-download text-amber-300"></i> <span>Download</span></a>
+                    <a href="${msg.media_url}" download="rorraxy_file" class="px-5 py-2.5 rounded-full bg-white/10 text-white text-xs font-bold flex items-center space-x-2"><i class="fa-solid fa-download gold-icon"></i> <span>Download</span></a>
                     <button onclick="document.getElementById('mediaLightboxModal').remove()" class="px-5 py-2.5 rounded-full gold-btn text-xs font-extrabold cursor-pointer">Close</button>
                 </div>
             `;
@@ -1393,9 +1467,9 @@
 
             if (msgs.length === 0) {
                 container.innerHTML = `
-                    <div class="m-auto text-center space-y-2 px-6">
+                    <div class="m-auto text-center space-y-1.5 px-6">
                         <p class="text-sm font-bold gold-gradient-text">${escapeHtml(window.currentActiveRecipient.name)}</p>
-                        <p class="text-[11px] text-gray-400">How can our team help you today? Send a message, photo, voice note or PDF.</p>
+                        <p class="text-[11px] text-gray-400">Send message, photo, voice note or PDF</p>
                     </div>`;
                 return;
             }
@@ -1407,9 +1481,8 @@
                 let contentHtml = `<p class="text-xs text-white break-words leading-relaxed">${escapeHtml(m.message_text || '')}</p>`;
 
                 if (m.media_url && m.type === 'image') contentHtml = `<img src="${m.media_url}" onclick="openMediaLightbox('${m.id}')" class="rounded-xl w-full max-w-[240px] max-h-64 object-cover cursor-pointer">`;
-                else if (m.media_url && m.type === 'video') contentHtml = `<video src="${m.media_url}" controls playsinline preload="metadata" class="rounded-xl w-full max-w-[260px] max-h-64 bg-black"></video>`;
                 else if (m.media_url && m.type === 'audio') contentHtml = `<audio src="${m.media_url}" controls class="w-full min-w-[200px] h-9"></audio>`;
-                else if (m.media_url && m.type === 'pdf') contentHtml = `<div onclick="openMediaLightbox('${m.id}')" class="flex items-center space-x-3 p-3 rounded-2xl bg-black/40 cursor-pointer"><i class="fa-solid fa-file-pdf text-red-500 text-2xl"></i><div><p class="text-xs font-bold text-white">PDF Document</p><p class="text-[9px] text-amber-300">Tap to view</p></div></div>`;
+                else if (m.media_url && m.type === 'pdf') contentHtml = `<div onclick="openMediaLightbox('${m.id}')" class="flex items-center space-x-3 p-3 rounded-2xl bg-black/40 cursor-pointer"><i class="fa-solid fa-file-pdf text-red-500 text-2xl"></i><div><p class="text-xs font-bold text-white">PDF</p><p class="text-[9px] text-amber-300">Open</p></div></div>`;
 
                 return `
                 <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} my-1.5 px-1 select-none"
@@ -1427,7 +1500,6 @@
             container.scrollTop = container.scrollHeight;
         }
 
-        // PWA & Service Worker Initialization
         function registerServiceWorker() {
             if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
         }
@@ -1492,7 +1564,6 @@
             subscribeToPush();
             startChatPolling();
 
-            // Immediately open Chats tab on load
             switchTab('chat');
             if (window.innerWidth >= 768 && !window.currentActiveRecipient) {
                 openChat(RORRAXY_SUPPORT_DESKS[0].phone, RORRAXY_SUPPORT_DESKS[0].name, '');
