@@ -584,6 +584,19 @@
         function parseIncomingProductContext() {
             try {
                 const params = new URLSearchParams(window.location.search);
+                const hasCustomizeParam =
+                    params.has('customize') || params.has('pid') || params.has('product') ||
+                    params.has('product_title') || params.has('title') || params.has('name') ||
+                    params.has('img') || params.has('image') || params.has('product_img') ||
+                    params.has('thumbnail') || params.has('url') || params.has('product_url') ||
+                    params.has('link') || params.has('ref_url') || params.has('source') ||
+                    params.has('channel') || params.has('type');
+
+                if (!hasCustomizeParam) {
+                    sessionStorage.removeItem('rorraxy_product_context_v1');
+                    return null;
+                }
+
                 const rawTitle = params.get('title') || params.get('product') || params.get('product_title') || params.get('name') || '';
                 const rawImg = params.get('img') || params.get('image') || params.get('product_img') || params.get('thumbnail') || '';
                 const rawUrl = params.get('url') || params.get('product_url') || params.get('link') || params.get('ref_url') || '';
@@ -606,17 +619,14 @@
 
                 if (cleanTitle || cleanImg || resolvedUrl || channelType) {
                     const ctxObj = {
-                        title: cleanTitle || (channelType.includes('Wholesale') ? 'Wholesale Custom Product Inquiry' : 'Retail Custom Product Inquiry'),
+                        title: cleanTitle || (channelType.includes('Wholesale') ? 'Wholesale Custom Product' : 'Retail Custom Product'),
                         image: cleanImg,
-                        url: resolvedUrl || (channelType.includes('Wholesale') ? 'https://rorraxy.com/wholesale' : 'https://rorraxy.com'),
-                        channel: channelType || 'Direct Product Link'
+                        url: resolvedUrl || '',
+                        channel: channelType || 'rorraxy.com'
                     };
                     sessionStorage.setItem('rorraxy_product_context_v1', JSON.stringify(ctxObj));
                     return ctxObj;
                 }
-
-                const savedCtx = sessionStorage.getItem('rorraxy_product_context_v1');
-                if (savedCtx) return JSON.parse(savedCtx);
             } catch (e) {}
             return null;
         }
@@ -630,30 +640,14 @@
                 return;
             }
 
-            const isWholesale = incomingProductContext.channel.toLowerCase().includes('wholesale');
-            const badgeStyle = isWholesale
-                ? 'bg-amber-400/20 text-amber-200 border border-amber-400/30'
-                : 'bg-pink-500/20 text-pink-200 border border-pink-400/30';
-
             const imgHtml = incomingProductContext.image
-                ? `<img src="${escapeHtml(incomingProductContext.image)}" alt="${escapeHtml(incomingProductContext.title)}" onerror="this.style.display='none'" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-white/10 bg-black/40">`
-                : `<div class="w-14 h-14 rounded-xl bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-wand-magic-sparkles gold-icon text-lg"></i></div>`;
+                ? `<img src="${escapeHtml(incomingProductContext.image)}" alt="${escapeHtml(incomingProductContext.title)}" onerror="this.style.display='none'" class="w-full max-h-40 rounded-xl object-cover border border-white/10 bg-black/40">`
+                : '';
 
             box.innerHTML = `
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${badgeStyle}">
-                        ${escapeHtml(incomingProductContext.channel)}
-                    </span>
-                    <span class="text-[9px] text-emerald-400 font-semibold flex items-center gap-1">
-                        <i class="fa-solid fa-link text-[8px]"></i> Ready for Custom Chat
-                    </span>
-                </div>
-                <div class="flex items-center space-x-3">
+                <div class="space-y-2">
                     ${imgHtml}
-                    <div class="min-w-0 flex-1">
-                        <p class="text-[11px] font-bold text-white leading-snug line-clamp-2">${escapeHtml(incomingProductContext.title)}</p>
-                        ${incomingProductContext.url ? `<p class="text-[9px] text-amber-200/75 truncate mt-1">${escapeHtml(incomingProductContext.url)}</p>` : ''}
-                    </div>
+                    <p class="text-xs font-bold pink-gradient-text leading-snug">${escapeHtml(incomingProductContext.title)}</p>
                 </div>
             `;
             box.classList.remove('hidden');
@@ -669,11 +663,13 @@
             const me = normPhone(getActiveProfile().phone);
             if (!localMessageStore[key]) localMessageStore[key] = [];
 
-            const alreadyExists = localMessageStore[key].some(m => m.type === 'product_ref' && m.product_ref && m.product_ref.title === prodCtx.title && m.product_ref.url === prodCtx.url);
+            const alreadyExists = localMessageStore[key].some(
+                m => m.type === 'product_ref' && m.product_ref && m.product_ref.title === prodCtx.title && m.product_ref.image === prodCtx.image
+            );
             if (alreadyExists) return;
 
             const msgId = 'msg_prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-            const summaryText = `Customization Request (${prodCtx.channel}): ${prodCtx.title}${prodCtx.url ? ' — ' + prodCtx.url : ''}`;
+            const summaryText = prodCtx.title;
 
             const msg = {
                 id: msgId,
@@ -1024,13 +1020,21 @@
                     const chatPartner = sender === me ? receiver : sender;
                     if (!chatPartner) return;
 
+                    const msgType = item.message_type || item.type || 'text';
                     if (!localMessageStore[chatPartner]) localMessageStore[chatPartner] = [];
                     const existing = localMessageStore[chatPartner].find(m => String(m.id) === msgId);
 
                     if (!existing) {
                         const msgObj = {
-                            id: msgId, phone_number: sender, message_text: item.message_text || '',
-                            media_url: item.media_url || '', type: item.message_type || item.type || 'text',
+                            id: msgId,
+                            phone_number: sender,
+                            message_text: item.message_text || '',
+                            media_url: item.media_url || '',
+                            type: msgType,
+                            product_ref: msgType === 'product_ref' ? {
+                                title: item.message_text || '',
+                                image: item.media_url || ''
+                            } : undefined,
                             status: 'delivered',
                             timestamp: item.timestamp ? Number(item.timestamp) : (item.created_at ? new Date(item.created_at).getTime() : Date.now())
                         };
@@ -1323,61 +1327,52 @@
             container.innerHTML = msgs.map(m => {
                 const isMe = normPhone(m.phone_number) === normPhone(getActiveProfile().phone);
                 const timeStr = new Date(m.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                const tickHtml = isMe ? (m.status === 'delivered' ? `<span class="text-[10px] text-amber-300 font-bold">✓✓</span>` : `<span class="text-[10px] text-white/45">✓</span>`) : '';
+                const tickHtml = isMe ? (m.status === 'delivered' ? `<span class="text-[8px] text-amber-300 font-bold leading-none">✓✓</span>` : `<span class="text-[8px] text-white/45 leading-none">✓</span>`) : '';
 
-                // Distinct, soft, professional text tones for Sender vs Receiver
-                let contentHtml = `<p class="text-[13px] ${isMe ? 'text-[#FFFDF5]' : 'text-[#E2E8F0]'} break-words leading-relaxed font-normal">${escapeHtml(m.message_text || '')}</p>`;
+                let contentHtml = `<p class="text-[13px] pink-gradient-text font-medium break-words leading-relaxed">${escapeHtml(m.message_text || '')}</p>`;
 
-                // Clean Image, Audio, and PDF rendering without extra titles
                 if (m.type === 'product_ref') {
                     const ref = m.product_ref || {};
-                    const pTitle = ref.title || m.message_text || 'Custom Product';
+                    const pTitle = ref.title || m.message_text || '';
                     const pImg = ref.image || m.media_url || '';
-                    const pUrl = ref.url || 'https://rorraxy.com';
-                    const pChannel = ref.channel || 'Custom Product';
                     contentHtml = `
-                        <div class="product-ref-card rounded-xl p-2.5 space-y-2 min-w-[215px] max-w-[265px]">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200">${escapeHtml(pChannel)}</span>
-                                <span class="text-[9px] text-emerald-300 font-semibold">Custom Brief</span>
-                            </div>
-                            ${pImg ? `<img src="${escapeHtml(pImg)}" onclick="openMediaLightbox('${m.id}')" onerror="this.style.display='none'" class="rounded-lg w-full h-36 object-cover cursor-pointer border border-white/10 bg-black/40">` : ''}
-                            <p class="text-xs font-bold text-white leading-snug">${escapeHtml(pTitle)}</p>
-                            ${pUrl ? `<a href="${escapeHtml(pUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 text-[10px] font-semibold gold-gradient-text hover:underline pt-0.5"><i class="fa-solid fa-arrow-up-right-from-square text-[9px] gold-icon"></i><span class="truncate max-w-[205px]">${escapeHtml(pUrl)}</span></a>` : ''}
+                        <div class="product-ref-card rounded-xl p-2 space-y-2 min-w-[200px] max-w-[250px]">
+                            ${pImg ? `<img src="${escapeHtml(pImg)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-lg w-full h-36 object-cover cursor-pointer border border-white/10 bg-black/40">` : ''}
+                            ${pTitle ? `<p class="text-xs font-bold pink-gradient-text leading-snug">${escapeHtml(pTitle)}</p>` : ''}
                         </div>
                     `;
                 } else if (m.media_url && m.type === 'image') {
                     contentHtml = `
-                        <img src="${m.media_url}" onclick="openMediaLightbox('${m.id}')" class="rounded-xl w-full max-w-[245px] max-h-64 object-cover cursor-pointer transition hover:opacity-95">
+                        <img src="${escapeHtml(m.media_url)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-xl w-full max-w-[245px] max-h-64 object-cover cursor-pointer transition hover:opacity-95">
                     `;
                 } else if (m.media_url && m.type === 'audio') {
                     contentHtml = `
-                        <audio src="${m.media_url}" controls class="w-full min-w-[215px] h-9 rounded-lg"></audio>
+                        <audio src="${escapeHtml(m.media_url)}" controls class="w-full min-w-[215px] h-9 rounded-lg"></audio>
                     `;
                 } else if (m.media_url && m.type === 'pdf') {
                     contentHtml = `
-                        <div onclick="openMediaLightbox('${m.id}')" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl bg-black/30 hover:bg-black/45 border border-white/10 cursor-pointer transition">
+                        <div onclick="openMediaLightbox('${escapeHtml(m.id)}')" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl bg-black/30 hover:bg-black/45 border border-white/10 cursor-pointer transition">
                             <div class="w-9 h-9 rounded-lg bg-rose-500/15 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-file-pdf text-rose-400 text-lg"></i>
                             </div>
-                            <span class="text-xs font-medium ${isMe ? 'text-[#FFFDF5]' : 'text-[#E2E8F0]'} truncate max-w-[165px]">${escapeHtml(m.message_text || 'Document.pdf')}</span>
+                            <span class="text-xs font-medium pink-gradient-text truncate max-w-[165px]">${escapeHtml(m.message_text || 'Document.pdf')}</span>
                         </div>
                     `;
                 }
 
                 return `
                 <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} my-1 px-1 select-none group msg-animate"
-                     ontouchstart="handleMsgTouchStart('${m.id}', event)" ontouchend="handleMsgTouchEnd()"
-                     onmousedown="handleMsgTouchStart('${m.id}', event)" onmouseup="handleMsgTouchEnd()" onmouseleave="handleMsgTouchEnd()">
+                     ontouchstart="handleMsgTouchStart('${escapeHtml(m.id)}', event)" ontouchend="handleMsgTouchEnd()"
+                     onmousedown="handleMsgTouchStart('${escapeHtml(m.id)}', event)" onmouseup="handleMsgTouchEnd()" onmouseleave="handleMsgTouchEnd()">
                     <div class="max-w-[82%] sm:max-w-[70%] px-3.5 py-2.5 rounded-2xl ${isMe ? 'chat-bubble-me rounded-br-sm' : 'chat-bubble-them rounded-bl-sm'} transition">
                         ${contentHtml}
-                        <div class="flex items-center justify-end space-x-2 mt-1.5">
-                            <span class="text-[9px] ${isMe ? 'text-amber-200/65' : 'text-slate-400/80'}">${timeStr}</span>
+                        <div class="flex items-center justify-end space-x-1.5 mt-1">
+                            <span class="text-[8px] text-white/45 leading-none">${escapeHtml(timeStr)}</span>
                             ${tickHtml}
-                            <button type="button" onclick="event.stopPropagation(); deleteSingleMessage('${m.id}')"
-                                class="w-5 h-5 rounded-full bg-white/[0.05] hover:bg-rose-500/25 text-white/45 hover:text-rose-400 flex items-center justify-center cursor-pointer transition opacity-75 group-hover:opacity-100"
+                            <button type="button" onclick="event.stopPropagation(); deleteSingleMessage('${escapeHtml(m.id)}')"
+                                class="w-4 h-4 rounded-full bg-pink-500/10 hover:bg-pink-500/25 text-pink-300/75 hover:text-pink-200 flex items-center justify-center cursor-pointer transition opacity-75 group-hover:opacity-100"
                                 title="Delete">
-                                <i class="fa-regular fa-trash-can text-[9px]"></i>
+                                <i class="fa-regular fa-trash-can text-[8px]"></i>
                             </button>
                         </div>
                     </div>
