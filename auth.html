@@ -16,14 +16,13 @@
             --surface: #07090C;
             --card: #0D1016;
             --gold-gradient: linear-gradient(135deg, #F5D061 0%, #FFF3B8 32%, #D4AF37 64%, #FCE694 86%, #AA771C 100%);
-            --gold-soft-surface: linear-gradient(135deg, rgba(245, 208, 97, 0.14) 0%, rgba(212, 175, 55, 0.04) 100%);
+            --gold-soft-surface: linear-gradient(135deg, rgba(245, 208, 97, 0.16) 0%, rgba(212, 175, 55, 0.05) 100%);
             --pink-gradient: linear-gradient(135deg, #F472B6 0%, #EC4899 50%, #DB2777 100%);
         }
 
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
-            border: none !important;
             outline: none !important;
         }
 
@@ -44,7 +43,7 @@
 
         input::placeholder,
         textarea::placeholder {
-            color: rgba(255, 255, 255, 0.22);
+            color: rgba(255, 255, 255, 0.26);
             opacity: 1;
             font-weight: 300;
         }
@@ -97,8 +96,8 @@
             left: 0;
             width: 55%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
-            animation: goldShimmerSweep 2.6s ease-in-out infinite;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.30), transparent);
+            animation: goldShimmerSweep 2.8s ease-in-out infinite;
             pointer-events: none;
         }
 
@@ -121,39 +120,54 @@
 
         .theme-card {
             background-color: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
         }
 
         .active-desk-card {
             background: var(--gold-soft-surface);
+            border: 1px solid rgba(245, 208, 97, 0.28);
             box-shadow: 0 12px 32px rgba(212, 175, 55, 0.14), inset 0 1px 0 rgba(255, 243, 184, 0.14);
         }
 
         .theme-input {
             background-color: #11151D;
+            border: 1px solid rgba(255, 255, 255, 0.07);
             color: #ffffff;
             box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
-            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .theme-input:focus {
             background-color: #161B25;
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(245, 208, 97, 0.22);
+            border-color: rgba(245, 208, 97, 0.32);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(245, 208, 97, 0.18);
         }
 
+        /* Admin Outgoing Bubble (Right): Gold-Bordered Deep Obsidian with Crisp White Text */
         .chat-bubble-admin {
-            background: linear-gradient(135deg, #161D27 0%, #0D1218 100%);
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(145deg, #17140D 0%, #0B0C10 100%);
+            border: 1px solid rgba(245, 208, 97, 0.34);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
         }
 
+        /* Customer Incoming Bubble (Left): Sleek Charcoal-Slate with Pure White Text */
         .chat-bubble-user {
-            background: #0B0E14;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(145deg, #161B24 0%, #0E1219 100%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
         }
 
         .admin-custom-card {
-            background: linear-gradient(135deg, rgba(245, 208, 97, 0.14) 0%, rgba(15, 20, 30, 0.92) 100%);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 243, 184, 0.16);
+            background: linear-gradient(135deg, rgba(245, 208, 97, 0.14) 0%, rgba(14, 18, 26, 0.95) 100%);
+            border: 1px solid rgba(245, 208, 97, 0.32);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+        }
+
+        audio.luxury-audio {
+            height: 34px;
+            border-radius: 9999px;
+            filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
         }
 
         ::-webkit-scrollbar {
@@ -217,7 +231,7 @@
     </div>
 
     <!-- Top Header -->
-    <header class="theme-surface px-4 py-3 flex justify-between items-center shrink-0 z-30">
+    <header class="theme-surface border-b border-white/[0.06] px-4 py-3 flex justify-between items-center shrink-0 z-30">
         <div class="flex items-center space-x-3 min-w-0">
             <div class="shimmer-box w-10 h-10 rounded-full shrink-0">
                 <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="w-full h-full object-cover rounded-full">
@@ -257,25 +271,25 @@
     <!-- Main Split Workspace -->
     <div class="flex flex-1 overflow-hidden relative min-h-0 w-full">
 
-        <!-- Left Sidebar: Two Primary Desks + Filter + Threads/Users -->
-        <aside id="adminSidebar" class="w-full md:w-[390px] theme-surface flex flex-col shrink-0 z-20 h-full min-h-0">
+        <!-- Left Sidebar -->
+        <aside id="adminSidebar" class="w-full md:w-[385px] theme-surface border-r border-white/[0.06] flex flex-col shrink-0 z-20 h-full min-h-0">
 
-            <!-- Primary Two Desks Switcher: Custom Order (666666) & Support Team (999999) -->
+            <!-- Two Primary Desks Switcher -->
             <div id="primaryTwoDesksBar" class="grid grid-cols-2 gap-2 px-3 pt-3 pb-2 shrink-0">
                 <button
                     type="button"
                     id="quickDeskCustomBtn"
                     onclick="selectAdminDesk('custom')"
-                    class="shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition active-desk-card pink-gradient-text"
+                    class="shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition active-desk-card gold-gradient-text"
                 >
-                    <i class="fa-solid fa-wand-magic-sparkles pink-icon text-xs shrink-0"></i>
+                    <i class="fa-solid fa-wand-magic-sparkles gold-icon text-xs shrink-0"></i>
                     <span class="truncate">Custom Order</span>
                 </button>
                 <button
                     type="button"
                     id="quickDeskSupportBtn"
                     onclick="selectAdminDesk('global')"
-                    class="shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition bg-white/[0.05] gold-gradient-text hover:bg-white/10"
+                    class="shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition bg-white/[0.05] text-white/75 hover:bg-white/10"
                 >
                     <i class="fa-solid fa-headset gold-icon text-xs shrink-0"></i>
                     <span class="truncate">Support Team</span>
@@ -288,7 +302,7 @@
                     type="button"
                     id="modeBtnThreads"
                     onclick="setAdminMode('threads')"
-                    class="py-2 rounded-2xl text-xs font-bold bg-white/10 pink-gradient-text cursor-pointer transition"
+                    class="py-2 rounded-2xl text-xs font-bold bg-white/10 gold-gradient-text cursor-pointer transition"
                 >
                     Messages
                 </button>
@@ -296,9 +310,9 @@
                     type="button"
                     id="modeBtnUsers"
                     onclick="setAdminMode('users')"
-                    class="py-2 rounded-2xl text-xs font-semibold bg-white/[0.05] gold-gradient-text cursor-pointer transition"
+                    class="py-2 rounded-2xl text-xs font-semibold bg-white/[0.05] text-white/70 cursor-pointer transition"
                 >
-                    Users
+                    Customers
                 </button>
             </div>
 
@@ -308,7 +322,7 @@
                     <input
                         type="text"
                         id="adminSearchInput"
-                        placeholder="Search name or message"
+                        placeholder="Search customer, SKU or message"
                         oninput="renderAdminSidebar()"
                         class="w-full bg-transparent text-xs text-white"
                     >
@@ -324,7 +338,7 @@
         <section id="adminChatPanel" class="hidden md:flex flex-col flex-1 overflow-hidden h-full min-h-0 relative w-full bg-[#020304]">
 
             <!-- Active User Chat Header -->
-            <div id="adminActiveHeader" class="theme-surface px-4 py-2.5 hidden items-center justify-between shrink-0 z-20 w-full gap-2">
+            <div id="adminActiveHeader" class="theme-surface border-b border-white/[0.06] px-4 py-2.5 hidden items-center justify-between shrink-0 z-20 w-full gap-2">
                 <div class="flex items-center space-x-3 min-w-0 flex-1">
                     <button
                         type="button"
@@ -343,7 +357,7 @@
                     <button
                         type="button"
                         onclick="toggleAdminReplyDesk()"
-                        class="shimmer-box px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-[10px] font-bold gold-gradient-text flex items-center space-x-1.5 cursor-pointer transition"
+                        class="shimmer-box px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-amber-400/20 text-[10px] font-bold gold-gradient-text flex items-center space-x-1.5 cursor-pointer transition"
                     >
                         <i class="fa-solid fa-arrows-rotate text-[10px] gold-icon"></i>
                         <span id="adminSwitchDeskLabel">Support Team</span>
@@ -363,25 +377,33 @@
             <div id="adminMessagesBox" class="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-2.5 flex flex-col justify-start w-full">
                 <div class="m-auto text-center space-y-1">
                     <p class="text-sm font-bold gold-gradient-text">rorraxy Admin Desk</p>
-                    <p class="text-[11px] text-white/55">Select a desk or user to reply</p>
+                    <p class="text-[11px] text-white/55">Select a customer thread to reply directly</p>
                 </div>
             </div>
 
-            <!-- Reply Input Bar -->
-            <div id="adminReplyBar" class="theme-surface px-3 py-2.5 hidden items-center shrink-0 z-20 w-full">
-                <div class="flex items-center w-full theme-input rounded-full px-2.5 py-1 space-x-2">
+            <!-- Reply Input Bar (Photo + PDF + Quick Template + Text) -->
+            <div id="adminReplyBar" class="theme-surface border-t border-white/[0.06] px-3 py-2.5 hidden items-center shrink-0 z-20 w-full">
+                <div class="flex items-center w-full theme-input rounded-full px-2 py-1 space-x-1.5">
+                    <label class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Send Photo">
+                        <i class="fa-regular fa-image gold-icon text-xs"></i>
+                        <input type="file" accept="image/*" multiple class="hidden" onchange="handleAdminFileUpload(this)">
+                    </label>
+                    <label class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Send PDF">
+                        <i class="fa-regular fa-file-pdf gold-icon text-xs"></i>
+                        <input type="file" accept=".pdf,application/pdf" multiple class="hidden" onchange="handleAdminFileUpload(this)">
+                    </label>
                     <button
                         type="button"
                         onclick="insertCustomResponseTemplate()"
                         class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition"
-                        title="Insert Customization Response Template"
+                        title="Quick Response Template"
                     >
                         <i class="fa-solid fa-wand-magic-sparkles gold-icon text-xs"></i>
                     </button>
                     <input
                         type="text"
                         id="adminReplyInput"
-                        placeholder="Write reply or customization response"
+                        placeholder="Write direct reply..."
                         onkeypress="if(event.key==='Enter') sendAdminReply()"
                         class="flex-1 min-w-0 bg-transparent text-xs px-2 py-2 text-white"
                     >
@@ -440,42 +462,67 @@
             return /^https?:\/\//i.test(val) || /^data:(image|audio|application\/pdf)\//i.test(val);
         }
 
+        function extractSkuFromLink(urlStr) {
+            if (!urlStr) return "";
+            try {
+                const u = new URL(urlStr, "https://rorraxy.com");
+                const paramSku = u.searchParams.get("sku") || u.searchParams.get("id") || u.searchParams.get("pid") || u.searchParams.get("code");
+                if (paramSku) return paramSku.trim();
+                const segments = u.pathname.split("/").filter(Boolean);
+                const lastSeg = segments[segments.length - 1] || "";
+                const skuMatch = lastSeg.match(/(?:sku[-_]?|item[-_]?|p[-_]?)([a-z0-9\-]+)/i);
+                if (skuMatch) return skuMatch[1].toUpperCase();
+                if (lastSeg && lastSeg.length <= 28) return lastSeg;
+            } catch (e) {}
+            return "";
+        }
+
         function extractCustomizationDetails(msg) {
             const rawText = String(msg.message_text || "").trim();
             const safeMedia = isSafeUrl(msg.media_url) ? String(msg.media_url).trim() : "";
             const urlMatch = rawText.match(/https?:\/\/[^\s)]+/i);
             const foundUrl = urlMatch ? urlMatch[0] : "";
+            const explicitSkuMatch = rawText.match(/\[SKU:\s*([^\]]+)\]/i);
+            const resolvedSku = explicitSkuMatch ? explicitSkuMatch[1].trim() : extractSkuFromLink(foundUrl);
 
             const isWholesale = /wholesale|b2b/i.test(rawText) || /\/wholesale/i.test(foundUrl);
-            const isRetail = /retail|b2c/i.test(rawText) || /rorraxy\.com/i.test(foundUrl);
-            const channelLabel = isWholesale ? "Wholesale (B2B)" : (isRetail ? "Retail (B2C)" : "Custom Inquiry");
+            const channelLabel = isWholesale ? "Wholesale (B2B)" : "Retail (B2C)";
 
-            const isCustomType = msg.message_type === "product_ref" || /^Customization Request/i.test(rawText);
-            if (!isCustomType && !foundUrl) return null;
+            const isCustomType = msg.message_type === "product_ref" || Boolean(foundUrl);
+            if (!isCustomType) return null;
 
             let cleanTitle = rawText
+                .replace(/\[SKU:\s*[^\]]+\]\s*/i, "")
                 .replace(/^Customization Request\s*\([^)]*\)\s*:\s*/i, "")
                 .replace(foundUrl, "")
                 .replace(/\s*[—\-|]+\s*$/, "")
                 .trim();
 
             if (!cleanTitle) {
-                cleanTitle = `${channelLabel} Product Customization`;
+                cleanTitle = resolvedSku ? `Product SKU: ${resolvedSku}` : `${channelLabel} Link Inquiry`;
             }
 
             return {
                 title: cleanTitle,
+                sku: resolvedSku,
                 image: safeMedia,
                 url: foundUrl,
                 channel: channelLabel
             };
         }
 
+        function formatTextWithClickableLinks(text) {
+            const escaped = escapeText(text || "");
+            return escaped.replace(/(https?:\/\/[^\s<]+)/gi, (url) => {
+                return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="underline text-amber-300 hover:text-amber-200 break-all">${url}</a>`;
+            });
+        }
+
         function insertCustomResponseTemplate() {
             const inputEl = document.getElementById("adminReplyInput");
             if (!inputEl) return;
             const current = inputEl.value.trim();
-            const template = "Customization update: Please share your target quantity, size/spec & branding details—our team will confirm pricing & timeline right away.";
+            const template = "Thank you for reaching out. Please share your required quantity & customization details—our team will confirm pricing and delivery timeline immediately.";
             inputEl.value = current ? `${current} ${template}` : template;
             inputEl.focus();
         }
@@ -496,7 +543,7 @@
             window._admToastTimer = setTimeout(() => {
                 box.classList.add("hidden");
                 box.style.display = "none";
-            }, 2600);
+            }, 2500);
         }
 
         function setLockScreenVisible(visible) {
@@ -535,14 +582,8 @@
                 selectedDeskId = "global";
                 activeReplyDeskPhone = "999999";
             } else {
-                const matchedDesk = ADMIN_DESKS.find((d) => d.code && d.code === cleanedCode);
-                if (matchedDesk) {
-                    selectedDeskId = matchedDesk.id;
-                    activeReplyDeskPhone = matchedDesk.code;
-                } else {
-                    selectedDeskId = "custom";
-                    activeReplyDeskPhone = "666666";
-                }
+                selectedDeskId = "custom";
+                activeReplyDeskPhone = "666666";
             }
 
             try {
@@ -580,12 +621,12 @@
                 const isSupport = selectedDeskId === "global";
 
                 customBtn.className = isCustom
-                    ? "shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition active-desk-card pink-gradient-text"
-                    : "shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition bg-white/[0.05] gold-gradient-text hover:bg-white/10";
+                    ? "shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition active-desk-card gold-gradient-text"
+                    : "shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition bg-white/[0.05] text-white/75 hover:bg-white/10";
 
                 supportBtn.className = isSupport
-                    ? "shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition active-desk-card pink-gradient-text"
-                    : "shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition bg-white/[0.05] gold-gradient-text hover:bg-white/10";
+                    ? "shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition active-desk-card gold-gradient-text"
+                    : "shimmer-box flex items-center justify-center space-x-1.5 py-2.5 px-2.5 rounded-2xl text-[11px] font-bold cursor-pointer transition bg-white/[0.05] text-white/75 hover:bg-white/10";
             }
 
             const replySwitchLabel = document.getElementById("adminSwitchDeskLabel");
@@ -633,11 +674,11 @@
 
             if (threadsBtn && usersBtn) {
                 if (mode === "threads") {
-                    threadsBtn.className = "py-2 rounded-2xl text-xs font-bold bg-white/10 pink-gradient-text cursor-pointer transition";
-                    usersBtn.className = "py-2 rounded-2xl text-xs font-semibold bg-white/[0.05] gold-gradient-text cursor-pointer transition";
+                    threadsBtn.className = "py-2 rounded-2xl text-xs font-bold bg-white/10 gold-gradient-text cursor-pointer transition";
+                    usersBtn.className = "py-2 rounded-2xl text-xs font-semibold bg-white/[0.05] text-white/70 cursor-pointer transition";
                 } else {
-                    usersBtn.className = "py-2 rounded-2xl text-xs font-bold bg-white/10 pink-gradient-text cursor-pointer transition";
-                    threadsBtn.className = "py-2 rounded-2xl text-xs font-semibold bg-white/[0.05] gold-gradient-text cursor-pointer transition";
+                    usersBtn.className = "py-2 rounded-2xl text-xs font-bold bg-white/10 gold-gradient-text cursor-pointer transition";
+                    threadsBtn.className = "py-2 rounded-2xl text-xs font-semibold bg-white/[0.05] text-white/70 cursor-pointer transition";
                 }
             }
             renderAdminSidebar();
@@ -674,7 +715,7 @@
                         );
                     }
                 } else if (showSpin) {
-                    showAdminToast("Failed to load users list", true);
+                    showAdminToast("Failed to load customers list", true);
                 }
 
                 const combinedMsgs = [];
@@ -733,8 +774,8 @@
         function getUserDisplayInfo(phone) {
             const cleanPhone = cleanNum(phone);
             const found = adminUsers.find((u) => cleanNum(u.phone_number) === cleanPhone);
-            const name = found?.display_name || (cleanPhone ? `Member ${cleanPhone.slice(-4)}` : "User");
-            const initial = name.trim().charAt(0).toUpperCase() || "U";
+            const name = found?.display_name || (cleanPhone ? `Customer ${cleanPhone.slice(-4)}` : "Customer");
+            const initial = name.trim().charAt(0).toUpperCase() || "C";
 
             return {
                 phone: cleanPhone,
@@ -750,7 +791,7 @@
                 return `<img src="${escapeText(info.avatar)}" alt="${escapeText(info.name)}" class="${sizeClass} rounded-full object-cover bg-black shrink-0">`;
             }
             return `
-                <div class="${sizeClass} rounded-full bg-white/[0.06] flex items-center justify-center font-extrabold gold-gradient-text shrink-0">
+                <div class="${sizeClass} rounded-full bg-white/[0.06] border border-amber-400/20 flex items-center justify-center font-extrabold gold-gradient-text shrink-0">
                     ${escapeText(info.initial)}
                 </div>
             `;
@@ -775,7 +816,7 @@
                 if (filteredUsers.length === 0) {
                     listEl.innerHTML = `
                         <div class="p-6 text-center theme-card rounded-2xl text-xs text-white/55">
-                            No users found
+                            No customers found
                         </div>
                     `;
                     return;
@@ -793,7 +834,7 @@
                                 ${renderAvatarElement(info, "w-10 h-10")}
                                 <div class="min-w-0 flex-1">
                                     <p class="text-xs font-bold gold-gradient-text truncate">${escapeText(info.name)}</p>
-                                    <p class="text-[10px] text-white/55 truncate">@${escapeText(info.username)}</p>
+                                    <p class="text-[10px] text-white/55 truncate">+${escapeText(info.phone)}</p>
                                 </div>
                             </div>
                             <button
@@ -802,7 +843,7 @@
                                 class="p-2 cursor-pointer"
                                 title="Remove"
                             >
-                                <i class="fa-solid fa-trash-can text-red-400 text-xs"></i>
+                                <i class="fa-solid fa-trash-can text-white/45 hover:text-amber-300 text-xs"></i>
                             </button>
                         </div>
                     `;
@@ -824,11 +865,16 @@
                 const deskCode = DESK_PHONES.has(sender) ? sender : receiver;
                 const existing = threadMap.get(userPhone);
 
+                const previewLabel = msg.message_type === "image" ? "Photo"
+                    : msg.message_type === "audio" ? "Voice Note"
+                    : msg.message_type === "pdf" ? "PDF Document"
+                    : (msg.message_text || "");
+
                 if (!existing || msg.timestamp >= existing.lastTimestamp) {
                     threadMap.set(userPhone, {
                         userPhone,
                         deskCode,
-                        lastText: msg.message_text || (msg.message_type ? `[${msg.message_type}]` : ""),
+                        lastText: previewLabel,
                         lastTimestamp: msg.timestamp
                     });
                 }
@@ -849,7 +895,7 @@
             if (threads.length === 0) {
                 listEl.innerHTML = `
                     <div class="p-6 text-center theme-card rounded-2xl text-xs text-white/55">
-                        No messages in this desk
+                        No active messages in this desk
                     </div>
                 `;
                 return;
@@ -872,7 +918,7 @@
                             ${renderAvatarElement(info, "w-10 h-10")}
                             <div class="min-w-0 flex-1">
                                 <div class="flex justify-between items-center">
-                                    <p class="text-xs font-bold ${isSelected ? "pink-gradient-text" : "gold-gradient-text"} truncate">
+                                    <p class="text-xs font-bold ${isSelected ? "gold-gradient-text" : "text-white"} truncate">
                                         ${escapeText(info.name)}
                                     </p>
                                     <span class="text-[9px] text-white/45 shrink-0 ml-2">${escapeText(timeLabel)}</span>
@@ -936,6 +982,131 @@
             activeUserPhone = "";
         }
 
+        function openAdminMediaLightbox(mediaUrl, mediaType) {
+            if (!mediaUrl || !isSafeUrl(mediaUrl)) return;
+            document.getElementById("adminMediaLightbox")?.remove();
+            const modal = document.createElement("div");
+            modal.id = "adminMediaLightbox";
+            modal.className = "fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4";
+            const viewer = mediaType === "pdf"
+                ? `<iframe src="${escapeText(mediaUrl)}" class="w-full h-[82vh] rounded-2xl bg-white shadow-2xl"></iframe>`
+                : `<img src="${escapeText(mediaUrl)}" class="max-w-full max-h-[82vh] rounded-2xl object-contain mx-auto shadow-2xl">`;
+
+            modal.innerHTML = `
+                <div class="flex items-center justify-end py-2">
+                    <button onclick="document.getElementById('adminMediaLightbox').remove()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="flex-1 flex items-center justify-center overflow-hidden my-2">${viewer}</div>
+                <div class="flex items-center justify-center space-x-3 pb-4">
+                    <a href="${escapeText(mediaUrl)}" download="rorraxy_${mediaType === 'pdf' ? 'document.pdf' : 'photo.jpg'}" class="px-5 py-2.5 rounded-full bg-white/10 text-white text-xs font-bold flex items-center space-x-2"><i class="fa-solid fa-download gold-icon"></i><span>Download</span></a>
+                    <button onclick="document.getElementById('adminMediaLightbox').remove()" class="shimmer-box px-5 py-2.5 rounded-full gold-btn text-xs font-extrabold cursor-pointer">Close</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function optimizeAdminImage(file, maxDimension = 1280, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width > height) {
+                                height = Math.round((height * maxDimension) / width);
+                                width = maxDimension;
+                            } else {
+                                width = Math.round((width * maxDimension) / height);
+                                height = maxDimension;
+                            }
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        if (!ctx) return reject(new Error("Canvas unavailable"));
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    };
+                    img.onerror = () => reject(new Error("Image load failed"));
+                    img.src = event.target.result;
+                };
+                reader.onerror = () => reject(new Error("File read failed"));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleAdminFileUpload(fileInput) {
+            const files = fileInput.files;
+            if (!files || files.length === 0 || !activeUserPhone) return;
+
+            for (const file of Array.from(files)) {
+                let fileType = "";
+                if (file.type.startsWith("image/")) fileType = "image";
+                else if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) fileType = "pdf";
+                else {
+                    showAdminToast("Only photo or PDF supported", true);
+                    continue;
+                }
+
+                try {
+                    let finalDataUrl = "";
+                    if (fileType === "image") {
+                        finalDataUrl = await optimizeAdminImage(file, 1280, 0.82);
+                    } else {
+                        if (file.size > 2048 * 1024) {
+                            showAdminToast("PDF must be under 2MB", true);
+                            continue;
+                        }
+                        finalDataUrl = await new Promise((res) => {
+                            const r = new FileReader();
+                            r.onload = () => res(r.result);
+                            r.readAsDataURL(file);
+                        });
+                    }
+
+                    const msgId = `adm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+                    const nowTs = Date.now();
+                    const newMsg = {
+                        id: msgId,
+                        sender_phone: activeReplyDeskPhone,
+                        receiver_phone: activeUserPhone,
+                        message_type: fileType,
+                        message_text: "",
+                        media_url: finalDataUrl,
+                        timestamp: nowTs
+                    };
+
+                    adminAllMessages.push(newMsg);
+                    renderActiveConversation();
+                    renderAdminSidebar();
+
+                    const res = await fetch("/api/chat?action=send_chat_message", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            id: msgId,
+                            sender_phone: activeReplyDeskPhone,
+                            receiver_phone: activeUserPhone,
+                            message_text: "",
+                            media_url: finalDataUrl,
+                            message_type: fileType,
+                            timestamp: nowTs
+                        })
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || data.success === false) {
+                        showAdminToast("File send failed", true);
+                    }
+                } catch (err) {
+                    showAdminToast("Error uploading file", true);
+                }
+            }
+            fileInput.value = "";
+        }
+
         function renderActiveConversation() {
             const box = document.getElementById("adminMessagesBox");
             if (!box || !activeUserPhone) return;
@@ -947,7 +1118,7 @@
             const deskName = activeReplyDeskPhone === "666666" ? "Custom Order" : "Support Team";
 
             if (nameEl) nameEl.textContent = info.name;
-            if (metaEl) metaEl.textContent = `${deskName} • +${activeReplyDeskPhone}`;
+            if (metaEl) metaEl.textContent = `${deskName} • +${info.phone}`;
             if (avatarBox) avatarBox.innerHTML = renderAvatarElement(info, "w-9 h-9");
 
             updateDeskSwitcherVisuals();
@@ -974,22 +1145,40 @@
                     minute: "2-digit"
                 });
 
-                let mediaHtml = `<p class="text-xs text-white break-words leading-relaxed">${escapeText(m.message_text)}</p>`;
+                // Single-line compact top meta bar (Time + Delete)
+                const topMetaBar = `
+                    <div class="flex items-center justify-end space-x-1.5 mb-1 leading-none whitespace-nowrap">
+                        <span class="text-[8px] text-white/45 tracking-tight">${escapeText(timeStr)}</span>
+                        <button
+                            type="button"
+                            onclick="deleteSingleAdminMsg('${escapeText(m.id)}')"
+                            class="w-3.5 h-3.5 rounded-full hover:bg-white/10 text-white/40 hover:text-amber-300 flex items-center justify-center cursor-pointer transition"
+                            title="Delete"
+                        >
+                            <i class="fa-solid fa-xmark text-[8px]"></i>
+                        </button>
+                    </div>
+                `;
+
+                let mediaHtml = `<p class="text-[13px] text-white break-words leading-snug">${formatTextWithClickableLinks(m.message_text)}</p>`;
 
                 const customRef = extractCustomizationDetails(m);
                 if (customRef) {
                     const linkHtml = customRef.url && isSafeUrl(customRef.url)
-                        ? `<a href="${escapeText(customRef.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 text-[10px] font-semibold gold-gradient-text hover:underline pt-0.5"><i class="fa-solid fa-arrow-up-right-from-square text-[9px] gold-icon"></i><span class="truncate max-w-[200px]">${escapeText(customRef.url)}</span></a>`
+                        ? `<a href="${escapeText(customRef.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-[10px] font-semibold gold-gradient-text hover:underline"><i class="fa-solid fa-arrow-up-right-from-square text-[9px] gold-icon"></i><span class="truncate max-w-[200px]">${escapeText(customRef.url)}</span></a>`
+                        : "";
+                    const skuBadge = customRef.sku
+                        ? `<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400/20 text-amber-200">SKU: ${escapeText(customRef.sku)}</span>`
                         : "";
                     const imgHtml = customRef.image
-                        ? `<img src="${escapeText(customRef.image)}" alt="${escapeText(customRef.title)}" class="rounded-xl w-full max-w-[230px] max-h-44 object-cover bg-black">`
+                        ? `<img src="${escapeText(customRef.image)}" onclick="openAdminMediaLightbox('${escapeText(customRef.image)}', 'image')" alt="Product" class="rounded-xl w-full max-w-[230px] max-h-40 object-cover bg-black cursor-pointer">`
                         : "";
 
                     mediaHtml = `
-                        <div class="admin-custom-card rounded-2xl p-2.5 space-y-2 min-w-[210px] max-w-[260px]">
+                        <div class="admin-custom-card rounded-2xl p-2.5 space-y-1.5 min-w-[205px] max-w-[260px]">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200">${escapeText(customRef.channel)}</span>
-                                <span class="text-[9px] text-emerald-300 font-semibold">Custom Link</span>
+                                <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-white">${escapeText(customRef.channel)}</span>
+                                ${skuBadge}
                             </div>
                             ${imgHtml}
                             <p class="text-xs font-bold text-white leading-snug">${escapeText(customRef.title)}</p>
@@ -999,29 +1188,27 @@
                 } else if (m.media_url && isSafeUrl(m.media_url)) {
                     const safeUrl = escapeText(m.media_url);
                     if (m.message_type === "image") {
-                        mediaHtml = `<img src="${safeUrl}" alt="Attachment" class="rounded-xl max-w-[240px] max-h-60 object-cover">`;
+                        mediaHtml = `<img src="${safeUrl}" onclick="openAdminMediaLightbox('${safeUrl}', 'image')" alt="Photo" class="rounded-xl max-w-[235px] max-h-60 object-cover cursor-pointer">`;
                     } else if (m.message_type === "audio") {
-                        mediaHtml = `<audio src="${safeUrl}" controls class="w-full min-w-[200px] h-9"></audio>`;
+                        mediaHtml = `<audio src="${safeUrl}" controls class="luxury-audio w-full min-w-[205px]"></audio>`;
                     } else if (m.message_type === "pdf") {
-                        mediaHtml = `<a href="${safeUrl}" download="document.pdf" class="text-xs font-bold gold-gradient-text underline">PDF File</a>`;
+                        mediaHtml = `
+                            <div onclick="openAdminMediaLightbox('${safeUrl}', 'pdf')" class="flex items-center space-x-2.5 px-3 py-2 rounded-xl bg-black/40 hover:bg-black/60 border border-amber-400/25 cursor-pointer transition">
+                                <div class="w-8 h-8 rounded-lg bg-amber-400/15 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-file-pdf gold-icon text-sm"></i>
+                                </div>
+                                <span class="text-xs font-semibold gold-gradient-text whitespace-nowrap">PDF Document</span>
+                                <i class="fa-solid fa-eye text-[10px] text-white/60 ml-1"></i>
+                            </div>
+                        `;
                     }
                 }
 
                 return `
-                    <div class="flex flex-col ${isAdminSide ? "items-end" : "items-start"} my-1 group">
-                        <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl ${isAdminSide ? "chat-bubble-admin rounded-br-sm" : "chat-bubble-user rounded-bl-sm"}">
+                    <div class="flex flex-col ${isAdminSide ? "items-end" : "items-start"} my-0.5 group">
+                        <div class="max-w-[82%] sm:max-w-[68%] px-3 py-2 rounded-2xl ${isAdminSide ? "chat-bubble-admin rounded-br-sm" : "chat-bubble-user rounded-bl-sm"}">
+                            ${topMetaBar}
                             ${mediaHtml}
-                            <div class="flex items-center justify-end space-x-2 mt-1">
-                                <span class="text-[9px] text-white/45">${escapeText(timeStr)}</span>
-                                <button
-                                    type="button"
-                                    onclick="deleteSingleAdminMsg('${escapeText(m.id)}')"
-                                    class="opacity-60 hover:opacity-100 cursor-pointer"
-                                    title="Delete"
-                                >
-                                    <i class="fa-solid fa-trash text-[9px] text-red-400"></i>
-                                </button>
-                            </div>
                         </div>
                     </div>
                 `;
@@ -1156,7 +1343,7 @@
                 document.getElementById("adminReplyBar")?.classList.add("hidden");
                 const msgBox = document.getElementById("adminMessagesBox");
                 if (msgBox) {
-                    msgBox.innerHTML = `<div class="m-auto text-center text-xs text-white/55">User removed</div>`;
+                    msgBox.innerHTML = `<div class="m-auto text-center text-xs text-white/55">Customer removed</div>`;
                 }
             }
 
@@ -1172,14 +1359,14 @@
                 if (!res.ok || data.success === false) {
                     adminUsers = prevUsers;
                     renderAdminSidebar();
-                    showAdminToast(data.error || "Failed to remove user", true);
+                    showAdminToast(data.error || "Failed to remove customer", true);
                     return;
                 }
                 showAdminToast(`Removed ${name}`);
             } catch (err) {
                 adminUsers = prevUsers;
                 renderAdminSidebar();
-                showAdminToast("Network error while removing user", true);
+                showAdminToast("Network error while removing customer", true);
             }
         }
 
@@ -1189,7 +1376,7 @@
             if (adminPollTimer) clearInterval(adminPollTimer);
             adminPollTimer = setInterval(() => {
                 if (!document.hidden) syncAdminData(false);
-            }, 3500);
+            }, 3000);
         }
 
         window.addEventListener("DOMContentLoaded", () => {
