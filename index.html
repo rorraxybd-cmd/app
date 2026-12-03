@@ -19,11 +19,11 @@
     <meta name="apple-mobile-web-app-title" content="MESSAGE">
     <style>
         :root {
-            --bg-main: #040609;
-            --surface: rgba(11, 15, 22, 0.82);
-            --card: rgba(17, 22, 32, 0.72);
+            --bg-main: #030407;
+            --surface: rgba(10, 13, 19, 0.88);
+            --card: rgba(16, 20, 29, 0.78);
             --gold-gradient: linear-gradient(135deg, #F5D061 0%, #FFF3B8 32%, #D4AF37 64%, #FCE694 86%, #AA771C 100%);
-            --gold-soft-surface: linear-gradient(135deg, rgba(245, 208, 97, 0.14) 0%, rgba(212, 175, 55, 0.04) 100%);
+            --gold-soft-surface: linear-gradient(135deg, rgba(245, 208, 97, 0.16) 0%, rgba(212, 175, 55, 0.05) 100%);
             --pink-gradient: linear-gradient(135deg, #F472B6 0%, #EC4899 50%, #DB2777 100%);
         }
         * {
@@ -44,7 +44,7 @@
             caret-color: #F5D061;
         }
         input::placeholder, textarea::placeholder {
-            color: rgba(255, 255, 255, 0.28) !important;
+            color: rgba(255, 255, 255, 0.30) !important;
             opacity: 1 !important;
             font-weight: 300;
         }
@@ -75,7 +75,6 @@
             display: inline-block;
         }
 
-        /* Smooth Luxury Shimmer Sweep */
         @keyframes goldShimmerSweep {
             0% { transform: translateX(-160%) skewX(-24deg); opacity: 0; }
             20% { opacity: 1; }
@@ -93,18 +92,17 @@
             left: 0;
             width: 50%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 248, 220, 0.36), transparent);
-            animation: goldShimmerSweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            background: linear-gradient(90deg, transparent, rgba(255, 248, 220, 0.32), transparent);
+            animation: goldShimmerSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
             pointer-events: none;
         }
 
-        /* Smooth Message Entrance Animation */
         @keyframes msgPopIn {
-            0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+            0% { opacity: 0; transform: translateY(6px) scale(0.985); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .msg-animate {
-            animation: msgPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: msgPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         .emoji-flag {
@@ -115,15 +113,15 @@
             line-height: 1;
         }
         .verify-card {
-            background: linear-gradient(180deg, rgba(16, 20, 29, 0.92) 0%, rgba(7, 9, 14, 0.96) 100%);
+            background: linear-gradient(180deg, rgba(14, 18, 26, 0.95) 0%, rgba(6, 8, 12, 0.98) 100%);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(245, 208, 97, 0.14);
-            border-radius: 32px;
-            padding: 34px 26px;
-            max-width: 430px;
+            border: 1px solid rgba(245, 208, 97, 0.18);
+            border-radius: 30px;
+            padding: 32px 24px;
+            max-width: 420px;
             width: 100%;
-            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.92), 0 0 45px rgba(245, 208, 97, 0.06);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.94), 0 0 40px rgba(245, 208, 97, 0.07);
         }
         .gold-btn {
             background: var(--gold-gradient);
@@ -140,90 +138,93 @@
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
             border-color: rgba(255, 255, 255, 0.06);
-            box-shadow: 0 4px 28px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
         }
         .theme-card {
             background-color: var(--card);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
         }
         .active-desk-card {
             background: var(--gold-soft-surface);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(245, 208, 97, 0.22);
-            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.10), inset 0 1px 0 rgba(255, 243, 184, 0.14);
+            border: 1px solid rgba(245, 208, 97, 0.28);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.12), inset 0 1px 0 rgba(255, 243, 184, 0.16);
         }
         .theme-input {
-            background-color: rgba(20, 25, 36, 0.85);
+            background-color: rgba(18, 22, 32, 0.9);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             color: #FFFFFF;
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38);
             transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .theme-input:focus {
-            background-color: rgba(25, 32, 46, 0.95);
-            border-color: rgba(245, 208, 97, 0.32);
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(245, 208, 97, 0.12);
+            background-color: rgba(23, 29, 42, 0.96);
+            border-color: rgba(245, 208, 97, 0.36);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38), 0 0 0 3px rgba(245, 208, 97, 0.12);
         }
         .header-logo-clean {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             object-fit: cover;
             border-radius: 50%;
-            box-shadow: 0 4px 16px rgba(245, 208, 97, 0.22);
+            box-shadow: 0 4px 16px rgba(245, 208, 97, 0.24);
         }
 
-        /* WhatsApp-inspired Soft Luxury Wallpaper Background */
-        .whatsapp-glass-wallpaper {
-            background-color: #05070B;
+        /* Luxury Dark Obsidian Wallpaper */
+        .luxury-chat-wallpaper {
+            background-color: #040508;
             background-image:
-                radial-gradient(circle at 18% 22%, rgba(245, 208, 97, 0.055) 0%, transparent 45%),
-                radial-gradient(circle at 82% 78%, rgba(56, 189, 248, 0.045) 0%, transparent 48%),
-                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.026' stroke-width='1'%3E%3Cpath d='M16 18h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 4v-4h-1a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z'/%3E%3Ccircle cx='58' cy='22' r='5'/%3E%3Cpath d='M52 54l5-5 5 5-5 5z'/%3E%3Cpath d='M18 58c3-3 7-3 10 0'/%3E%3C/g%3E%3C/svg%3E");
+                radial-gradient(circle at 18% 20%, rgba(245, 208, 97, 0.05) 0%, transparent 45%),
+                radial-gradient(circle at 82% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 48%),
+                url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F5D061' stroke-opacity='0.025' stroke-width='1'%3E%3Cpath d='M16 18h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 4v-4h-1a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z'/%3E%3Ccircle cx='54' cy='22' r='4'/%3E%3Cpath d='M48 52l4-4 4 4-4 4z'/%3E%3C/g%3E%3C/svg%3E");
             background-repeat: repeat;
         }
 
-        /* Sender Bubble (Right) - Soft Warm Golden-Emerald Glass */
+        /* Sender Bubble (Right - Customer): Deep Obsidian Black with Luxury Gold Accent & Crisp White Text */
         .chat-bubble-me {
-            background: linear-gradient(135deg, rgba(46, 39, 22, 0.86) 0%, rgba(26, 23, 15, 0.90) 100%);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(245, 208, 97, 0.24);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 243, 184, 0.14);
+            background: linear-gradient(145deg, #17140D 0%, #0B0C10 100%);
+            border: 1px solid rgba(245, 208, 97, 0.34);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 243, 184, 0.16);
         }
 
-        /* Receiver Bubble (Left) - Soft Frosted Cool Slate Glass */
+        /* Receiver Bubble (Left - Admin / Support): Metallic Gold-Tinted Charcoal Glass with Pure White Text */
         .chat-bubble-them {
-            background: linear-gradient(135deg, rgba(22, 29, 42, 0.85) 0%, rgba(14, 19, 29, 0.90) 100%);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            background: linear-gradient(145deg, #161B24 0%, #0E1219 100%);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
-        /* Product Customization Reference Card */
+        /* Product Link & SKU Card */
         .product-ref-card {
-            background: linear-gradient(135deg, rgba(245, 208, 97, 0.12) 0%, rgba(15, 20, 30, 0.88) 100%);
-            border: 1px solid rgba(245, 208, 97, 0.28);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 243, 184, 0.16);
+            background: linear-gradient(135deg, rgba(245, 208, 97, 0.13) 0%, rgba(12, 15, 22, 0.94) 100%);
+            border: 1px solid rgba(245, 208, 97, 0.32);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Custom Audio Player Dark Styling */
+        audio.luxury-audio {
+            height: 34px;
+            border-radius: 9999px;
+            filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
         }
 
         .pb-safe {
             padding-bottom: max(0.7rem, env(safe-area-inset-bottom));
         }
         ::-webkit-scrollbar {
-            width: 4px;
+            width: 3px;
         }
         ::-webkit-scrollbar-track {
             background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(245, 208, 97, 0.22);
+            background: rgba(245, 208, 97, 0.24);
             border-radius: 9999px;
         }
     </style>
@@ -235,23 +236,23 @@
         <div class="verify-card space-y-5 text-center">
             <div id="verifyStep1" class="space-y-4 text-left">
                 <div class="text-center pb-1">
-                    <div class="shimmer-box rounded-full mx-auto mb-3 p-0.5" style="width: 76px; height: 76px; background: var(--gold-gradient);">
+                    <div class="shimmer-box rounded-full mx-auto mb-3 p-0.5" style="width: 72px; height: 72px; background: var(--gold-gradient);">
                         <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="w-full h-full rounded-full object-cover">
                     </div>
                     <h1 class="brand-title-font text-2xl font-extrabold gold-gradient-text">MESSAGE</h1>
-                    <p class="text-[10px] text-white/80 tracking-[0.2em] uppercase mt-1">Direct Custom Product & Support</p>
+                    <p class="text-[10px] text-white/75 tracking-[0.2em] uppercase mt-1">Direct Custom Order & Live Concierge</p>
                 </div>
 
-                <!-- Dynamic Product Context Preview from Wholesale / Retail Link -->
-                <div id="verifyProductContextBox" class="hidden product-ref-card rounded-2xl p-3 space-y-2.5"></div>
+                <!-- Dynamic Product Context Preview from Website Link / SKU -->
+                <div id="verifyProductContextBox" class="hidden product-ref-card rounded-2xl p-3"></div>
 
                 <div class="space-y-1.5 pt-1">
-                    <label class="text-[11px] font-bold tracking-wider gold-gradient-text uppercase">YOUR FULL NAME <span class="text-pink-400">*</span></label>
-                    <input type="text" id="vFullName" placeholder="Full name" class="w-full theme-input text-xs px-4 py-3.5 rounded-2xl text-white font-medium">
+                    <label class="text-[11px] font-bold tracking-wider gold-gradient-text uppercase">YOUR FULL NAME <span class="text-amber-400">*</span></label>
+                    <input type="text" id="vFullName" placeholder="Enter your full name" class="w-full theme-input text-xs px-4 py-3.5 rounded-2xl text-white font-medium">
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="text-[11px] font-bold tracking-wider gold-gradient-text uppercase">MOBILE NUMBER <span class="text-pink-400">*</span></label>
+                    <label class="text-[11px] font-bold tracking-wider gold-gradient-text uppercase">MOBILE NUMBER <span class="text-amber-400">*</span></label>
                     <div class="relative w-full">
                         <div class="flex items-center w-full theme-input rounded-2xl">
                             <button type="button" id="countryDropdownBtn" onclick="toggleCountryDropdownModal()" class="flex items-center space-x-2 pl-3.5 pr-3 py-3.5 hover:bg-white/5 rounded-l-2xl cursor-pointer shrink-0">
@@ -281,32 +282,31 @@
                 </div>
 
                 <button type="button" id="btnStep1Continue" onclick="submitVerifyStep1()" class="shimmer-box w-full py-4 gold-btn text-xs rounded-2xl cursor-pointer mt-2 font-extrabold flex items-center justify-center space-x-2 uppercase tracking-wider">
-                    <span>CONTINUE TO VERIFY</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    <span>CONTINUE TO CHAT</span> <i class="fa-solid fa-arrow-right text-xs"></i>
                 </button>
             </div>
 
             <div id="verifyStep2" class="space-y-4 text-left hidden">
                 <div class="space-y-2 text-center pt-1">
-                    <div class="shimmer-box rounded-full mx-auto mb-2 p-0.5" style="width: 68px; height: 68px; background: var(--gold-gradient);">
+                    <div class="shimmer-box rounded-full mx-auto mb-2 p-0.5" style="width: 66px; height: 66px; background: var(--gold-gradient);">
                         <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="w-full h-full rounded-full object-cover">
                     </div>
                     <h2 class="brand-title-font text-2xl font-bold gold-gradient-text">Verify Code</h2>
-                    <label class="text-[11px] font-bold tracking-widest text-white/90 block uppercase">ENTER 6-DIGIT VERIFICATION CODE <span class="text-emerald-400">✓</span></label>
+                    <label class="text-[11px] font-bold tracking-widest text-white/90 block uppercase">ENTER 6-DIGIT CODE <span class="text-emerald-400">✓</span></label>
                     <input type="text" id="vOtpInput" placeholder="000000" maxlength="6"
                         oninput="this.value=this.value.replace(/[^0-9]/g,'')"
                         onkeypress="if(event.key==='Enter') submitVerifyStep2()"
                         class="w-full theme-input text-center text-2xl font-extrabold tracking-[12px] px-4 py-4 rounded-2xl text-white">
                 </div>
                 <button type="button" id="btnStep2Verify" onclick="submitVerifyStep2()" class="shimmer-box w-full py-4 gold-btn text-xs rounded-2xl cursor-pointer mt-3 font-extrabold flex items-center justify-center space-x-2 uppercase tracking-wider">
-                    <span>VERIFY & START CHAT</span> <i class="fa-solid fa-check text-xs"></i>
+                    <span>START DIRECT CHAT</span> <i class="fa-solid fa-check text-xs"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Top Header: Left = Logo & MESSAGE | Right = 24/7 Live + Domain Link (rorraxy.com) -->
+    <!-- Top Header -->
     <header class="theme-surface border-b px-4 py-3 flex justify-between items-center shrink-0 z-30">
-        <!-- Left Side: Logo + Brand -->
         <div class="flex items-center space-x-3 min-w-0">
             <div class="shimmer-box header-logo-clean shrink-0">
                 <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="w-full h-full object-cover rounded-full">
@@ -320,14 +320,13 @@
             </div>
         </div>
 
-        <!-- Right Opposite Side: 24/7 Live + Domain Link -->
         <div class="flex items-center space-x-3 shrink-0">
             <div class="text-right">
                 <div class="flex items-center justify-end space-x-1.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span class="text-[10px] font-bold pink-gradient-text tracking-wider uppercase">24/7 Live</span>
+                    <span class="text-[10px] font-bold gold-gradient-text tracking-wider uppercase">24/7 Live</span>
                 </div>
-                <a href="https://rorraxy.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-[11px] font-semibold gold-gradient-text hover:opacity-85 transition mt-0.5">
+                <a href="https://rorraxy.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-[11px] font-semibold text-white/85 hover:text-amber-300 transition mt-0.5">
                     <span>rorraxy.com</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-[9px] gold-icon"></i>
                 </a>
@@ -341,16 +340,16 @@
 
     <!-- Main Content Workspace -->
     <div class="flex flex-1 overflow-hidden relative min-h-0 w-full">
-        <!-- Left Sidebar (Custom Product & Support Team List) -->
-        <div id="sidebarSection" class="w-full md:w-[385px] theme-surface border-r flex flex-col justify-between shrink-0 z-20 h-full min-h-0 pb-16">
+        <!-- Left Sidebar -->
+        <div id="sidebarSection" class="w-full md:w-[375px] theme-surface border-r flex flex-col justify-between shrink-0 z-20 h-full min-h-0 pb-16">
             <div class="flex flex-col flex-1 overflow-hidden min-h-0">
                 <div id="sidebarContentList" class="flex-1 overflow-y-auto space-y-1.5 p-3 pb-24"></div>
             </div>
         </div>
 
         <!-- Right / Fullscreen Active Chat Workspace -->
-        <div id="workspaceSection" class="hidden md:flex flex-col flex-1 overflow-hidden h-full min-h-0 z-10 relative w-full whatsapp-glass-wallpaper">
-            <!-- Active Chat Header with Seamless Desk Switcher -->
+        <div id="workspaceSection" class="hidden md:flex flex-col flex-1 overflow-hidden h-full min-h-0 z-10 relative w-full luxury-chat-wallpaper">
+            <!-- Active Chat Header -->
             <div id="activeChatHeader" class="theme-surface border-b px-3.5 py-2.5 hidden items-center justify-between shrink-0 z-20 w-full gap-2">
                 <div class="flex items-center space-x-2.5 min-w-0 flex-1">
                     <button type="button" onclick="backToSidebarMobile()" class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center shrink-0 cursor-pointer transition" title="All Desks">
@@ -358,24 +357,20 @@
                     </button>
                     <div id="activeChatAvatarBox" class="shrink-0"></div>
                     <div class="min-w-0 flex-1 pr-1">
-                        <div class="flex items-center space-x-1.5">
-                            <span id="activeChatTitle" class="font-bold gold-gradient-text text-xs tracking-wide block truncate">Custom Product & Order Desk</span>
-                            <span id="activeChatBadge" class="text-[8px] px-2 py-0.5 rounded-full bg-pink-500/15 pink-gradient-text font-bold uppercase shrink-0">Direct Admin</span>
-                        </div>
+                        <span id="activeChatTitle" class="font-bold gold-gradient-text text-xs tracking-wide block truncate">Custom Product & Order Desk</span>
                         <span id="activeChatStatus" class="text-[10px] text-emerald-400 flex items-center gap-1 truncate mt-0.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
-                            <span>24/7 Live • Direct Custom Order & Admin Chat</span>
+                            <span>24/7 Live • Direct Admin Response</span>
                         </span>
                     </div>
                 </div>
 
-                <!-- Auto Switch Button Between Custom Product (666666) & Support Team (999999) -->
                 <div class="flex items-center space-x-1.5 shrink-0">
-                    <button type="button" id="quickDeskSwitchBtn" onclick="toggleOrderAndSupportDesk()" class="shimmer-box px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 text-[10px] font-bold gold-gradient-text flex items-center space-x-1.5 cursor-pointer transition shadow-md">
+                    <button type="button" id="quickDeskSwitchBtn" onclick="toggleOrderAndSupportDesk()" class="shimmer-box px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-amber-400/20 text-[10px] font-bold gold-gradient-text flex items-center space-x-1.5 cursor-pointer transition shadow-md">
                         <i class="fa-solid fa-arrows-rotate text-[10px] gold-icon"></i>
                         <span id="quickDeskSwitchLabel">Support Team</span>
                     </button>
-                    <button type="button" onclick="deleteAllChatMessages()" class="w-8 h-8 rounded-full bg-white/[0.05] hover:bg-rose-500/20 flex items-center justify-center cursor-pointer transition shrink-0" title="Clear Chat">
+                    <button type="button" onclick="deleteAllChatMessages()" class="w-8 h-8 rounded-full bg-white/[0.05] hover:bg-white/10 flex items-center justify-center cursor-pointer transition shrink-0" title="Clear Chat">
                         <i class="fa-solid fa-trash-can gold-icon text-xs"></i>
                     </button>
                 </div>
@@ -384,13 +379,13 @@
             <!-- Messages Scroll Feed -->
             <div id="chatMessages" class="flex-1 min-h-0 overflow-y-auto px-3.5 py-4 space-y-2.5 flex flex-col justify-start w-full"></div>
 
-            <!-- Bottom Input Bar (Image + PDF + Voice + Text) -->
+            <!-- Bottom Input Bar (Photo + PDF + Voice + Text) -->
             <div id="chatInputBar" class="theme-surface border-t px-3 py-2.5 pb-safe hidden items-center shrink-0 z-20 w-full"></div>
         </div>
     </div>
 
-    <!-- Bottom 5-Item Navigation Bar: Profile | Discover | Chats | B2C | B2B -->
-    <nav id="bottomNavBar" class="fixed bottom-0 left-0 right-0 md:w-[385px] theme-surface border-t border-r flex justify-center items-center py-2.5 shrink-0 z-40">
+    <!-- Bottom 5-Item Navigation Bar -->
+    <nav id="bottomNavBar" class="fixed bottom-0 left-0 right-0 md:w-[375px] theme-surface border-t border-r flex justify-center items-center py-2.5 shrink-0 z-40">
         <div class="grid grid-cols-5 items-center w-full px-1">
             <button type="button" onclick="switchTab('profile')" id="tabProfile" class="flex flex-col items-center justify-center space-y-1 py-0.5 cursor-pointer transition-transform hover:scale-105">
                 <i id="iconProfile" class="fa-regular fa-user gold-icon text-base"></i>
@@ -441,6 +436,8 @@
             name: "Support Team",
             iconClass: "fa-solid fa-headset"
         };
+
+        const DESK_PHONES = new Set(["666666", "999999"]);
 
         const GLOBAL_COUNTRIES = [
             { flag: "🇦🇫", name: "Afghanistan", code: "93" }, { flag: "🇦🇱", name: "Albania", code: "355" },
@@ -581,48 +578,65 @@
             return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
         }
 
+        function extractSkuFromUrl(urlStr) {
+            if (!urlStr) return '';
+            try {
+                const u = new URL(urlStr, 'https://rorraxy.com');
+                const paramSku = u.searchParams.get('sku') || u.searchParams.get('id') || u.searchParams.get('pid') || u.searchParams.get('code');
+                if (paramSku) return paramSku.trim();
+                const segments = u.pathname.split('/').filter(Boolean);
+                const lastSeg = segments[segments.length - 1] || '';
+                const skuMatch = lastSeg.match(/(?:sku[-_]?|item[-_]?|p[-_]?)([a-z0-9\-]+)/i);
+                if (skuMatch) return skuMatch[1].toUpperCase();
+                if (lastSeg && lastSeg.length <= 28) return lastSeg;
+            } catch (e) {}
+            return '';
+        }
+
         function parseIncomingProductContext() {
             try {
                 const params = new URLSearchParams(window.location.search);
                 const hasCustomizeParam =
-                    params.has('customize') || params.has('pid') || params.has('product') ||
+                    params.has('customize') || params.has('pid') || params.has('sku') || params.has('product') ||
                     params.has('product_title') || params.has('title') || params.has('name') ||
                     params.has('img') || params.has('image') || params.has('product_img') ||
                     params.has('thumbnail') || params.has('url') || params.has('product_url') ||
                     params.has('link') || params.has('ref_url') || params.has('source') ||
                     params.has('channel') || params.has('type');
 
-                if (!hasCustomizeParam) {
+                const refUrl = (!params.toString() && document.referrer && !document.referrer.includes(window.location.hostname))
+                    ? document.referrer.trim()
+                    : '';
+
+                if (!hasCustomizeParam && !refUrl) {
                     sessionStorage.removeItem('rorraxy_product_context_v1');
                     return null;
                 }
 
                 const rawTitle = params.get('title') || params.get('product') || params.get('product_title') || params.get('name') || '';
                 const rawImg = params.get('img') || params.get('image') || params.get('product_img') || params.get('thumbnail') || '';
-                const rawUrl = params.get('url') || params.get('product_url') || params.get('link') || params.get('ref_url') || '';
+                const rawUrl = params.get('url') || params.get('product_url') || params.get('link') || params.get('ref_url') || refUrl || '';
+                const rawSku = params.get('sku') || params.get('pid') || params.get('code') || '';
                 const rawSource = (params.get('source') || params.get('channel') || params.get('type') || '').toLowerCase();
 
-                let resolvedUrl = rawUrl.trim();
-                if (!resolvedUrl && document.referrer && !document.referrer.includes(window.location.hostname)) {
-                    resolvedUrl = document.referrer.trim();
-                }
+                let resolvedUrl = decodeURIComponent(rawUrl).trim();
+                let resolvedSku = decodeURIComponent(rawSku).trim() || extractSkuFromUrl(resolvedUrl);
 
-                let channelType = '';
+                let channelType = 'Retail (B2C)';
                 if (rawSource.includes('wholesale') || rawSource.includes('b2b') || resolvedUrl.includes('/wholesale')) {
                     channelType = 'Wholesale (B2B)';
-                } else if (rawSource.includes('retail') || rawSource.includes('b2c') || resolvedUrl.includes('rorraxy.com')) {
-                    channelType = 'Retail (B2C)';
                 }
 
                 const cleanTitle = decodeURIComponent(rawTitle).replace(/\+/g, ' ').trim();
                 const cleanImg = decodeURIComponent(rawImg).trim();
 
-                if (cleanTitle || cleanImg || resolvedUrl || channelType) {
+                if (cleanTitle || cleanImg || resolvedUrl || resolvedSku) {
                     const ctxObj = {
-                        title: cleanTitle || (channelType.includes('Wholesale') ? 'Wholesale Custom Product' : 'Retail Custom Product'),
+                        title: cleanTitle || (resolvedSku ? `SKU: ${resolvedSku}` : `${channelType} Inquiry`),
+                        sku: resolvedSku,
                         image: cleanImg,
-                        url: resolvedUrl || '',
-                        channel: channelType || 'rorraxy.com'
+                        url: resolvedUrl,
+                        channel: channelType
                     };
                     sessionStorage.setItem('rorraxy_product_context_v1', JSON.stringify(ctxObj));
                     return ctxObj;
@@ -641,13 +655,19 @@
             }
 
             const imgHtml = incomingProductContext.image
-                ? `<img src="${escapeHtml(incomingProductContext.image)}" alt="${escapeHtml(incomingProductContext.title)}" onerror="this.style.display='none'" class="w-full max-h-40 rounded-xl object-cover border border-white/10 bg-black/40">`
+                ? `<img src="${escapeHtml(incomingProductContext.image)}" alt="Product" onerror="this.style.display='none'" class="w-12 h-12 rounded-xl object-cover border border-amber-400/20 bg-black/50 shrink-0">`
                 : '';
+            const skuBadge = incomingProductContext.sku
+                ? `<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300">SKU: ${escapeHtml(incomingProductContext.sku)}</span>`
+                : `<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300">${escapeHtml(incomingProductContext.channel)}</span>`;
 
             box.innerHTML = `
-                <div class="space-y-2">
+                <div class="flex items-center space-x-3">
                     ${imgHtml}
-                    <p class="text-xs font-bold pink-gradient-text leading-snug">${escapeHtml(incomingProductContext.title)}</p>
+                    <div class="min-w-0 flex-1 space-y-1">
+                        <div class="flex items-center space-x-1.5">${skuBadge}</div>
+                        <p class="text-xs font-semibold text-white truncate">${escapeHtml(incomingProductContext.title)}</p>
+                    </div>
                 </div>
             `;
             box.classList.remove('hidden');
@@ -655,7 +675,7 @@
 
         async function dispatchProductCustomizationToDesk(prodCtx) {
             if (!prodCtx) return;
-            const refSignature = `${prodCtx.channel}|${prodCtx.title}|${prodCtx.url}|${prodCtx.image}`;
+            const refSignature = `${prodCtx.channel}|${prodCtx.sku}|${prodCtx.title}|${prodCtx.url}|${prodCtx.image}`;
             if (autoSentProductRefKey === refSignature) return;
             autoSentProductRefKey = refSignature;
 
@@ -664,12 +684,14 @@
             if (!localMessageStore[key]) localMessageStore[key] = [];
 
             const alreadyExists = localMessageStore[key].some(
-                m => m.type === 'product_ref' && m.product_ref && m.product_ref.title === prodCtx.title && m.product_ref.image === prodCtx.image
+                m => m.type === 'product_ref' && m.product_ref && m.product_ref.url === prodCtx.url && m.product_ref.title === prodCtx.title
             );
             if (alreadyExists) return;
 
             const msgId = 'msg_prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-            const summaryText = prodCtx.title;
+            const skuPrefix = prodCtx.sku ? `[SKU: ${prodCtx.sku}] ` : '';
+            const linkSuffix = prodCtx.url ? ` ${prodCtx.url}` : '';
+            const summaryText = `${skuPrefix}${prodCtx.title}${linkSuffix}`.trim();
 
             const msg = {
                 id: msgId,
@@ -679,6 +701,7 @@
                 type: 'product_ref',
                 product_ref: {
                     title: prodCtx.title,
+                    sku: prodCtx.sku || '',
                     image: prodCtx.image || '',
                     url: prodCtx.url || '',
                     channel: prodCtx.channel
@@ -724,7 +747,7 @@
             banner.classList.remove('hidden');
             banner.style.display = 'flex';
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => { banner.classList.add('hidden'); banner.style.display = 'none'; }, 2800);
+            window._toastTimer = setTimeout(() => { banner.classList.add('hidden'); banner.style.display = 'none'; }, 2600);
         }
 
         async function fetchWithTimeout(url, options = {}, timeoutMs = 4000) {
@@ -751,13 +774,13 @@
 
         function renderAvatarBadge(name, avatarUrl, sizeClass = "w-10 h-10 text-sm", customIconClass = "") {
             if (customIconClass) {
-                return `<div class="${sizeClass} rounded-full bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0 shadow-md"><i class="${customIconClass} gold-icon text-sm"></i></div>`;
+                return `<div class="${sizeClass} rounded-full bg-white/[0.07] border border-amber-400/20 flex items-center justify-center shrink-0 shadow-md"><i class="${customIconClass} gold-icon text-sm"></i></div>`;
             }
             const initial = (name || 'U').trim().charAt(0).toUpperCase();
             if (avatarUrl && avatarUrl.trim() !== '') {
                 return `<img src="${avatarUrl}" class="${sizeClass} rounded-full object-cover bg-black shrink-0 shadow-md">`;
             }
-            return `<div class="${sizeClass} rounded-full bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0 shadow-md"><span class="font-extrabold gold-gradient-text select-none ${sizeClass.includes('text-3xl') ? 'text-3xl' : sizeClass.includes('text-xs') ? 'text-xs' : 'text-sm'}">${initial}</span></div>`;
+            return `<div class="${sizeClass} rounded-full bg-white/[0.07] border border-amber-400/20 flex items-center justify-center shrink-0 shadow-md"><span class="font-extrabold gold-gradient-text select-none ${sizeClass.includes('text-3xl') ? 'text-3xl' : sizeClass.includes('text-xs') ? 'text-xs' : 'text-sm'}">${initial}</span></div>`;
         }
 
         function renderChatHistoryList() {
@@ -765,11 +788,6 @@
             if (!listContainer) return;
 
             const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
-            const systemPhones = new Set([
-                normPhone(CUSTOM_ORDER_DESK.phone),
-                normPhone(SUPPORT_TEAM_DESK.phone)
-            ]);
-
             const isCustomSelected = activeDeskId === CUSTOM_ORDER_DESK.id;
             const isSupportSelected = activeDeskId === SUPPORT_TEAM_DESK.id;
 
@@ -777,12 +795,15 @@
                 <div onclick="openChat('${CUSTOM_ORDER_DESK.phone}', '${CUSTOM_ORDER_DESK.name.replace(/'/g, "\\'")}', '', '${CUSTOM_ORDER_DESK.id}', '${CUSTOM_ORDER_DESK.iconClass}')"
                     class="flex justify-between items-center px-4 py-3.5 rounded-2xl cursor-pointer transition ${isCustomSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
                     <div class="flex items-center space-x-3 min-w-0 flex-1">
-                        <div class="w-9 h-9 rounded-full bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-full bg-white/[0.07] border border-amber-400/20 flex items-center justify-center shrink-0">
                             <i class="${CUSTOM_ORDER_DESK.iconClass} gold-icon text-sm"></i>
                         </div>
-                        <p class="text-xs font-bold gold-gradient-text truncate">${CUSTOM_ORDER_DESK.name}</p>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold gold-gradient-text truncate">${CUSTOM_ORDER_DESK.name}</p>
+                            <p class="text-[10px] text-white/55 truncate">Direct Customization & Link Desk</p>
+                        </div>
                     </div>
-                    ${!isCustomSelected ? `<span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.06] shrink-0 ml-2">Chat</span>` : ''}
+                    <span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.06] shrink-0 ml-2">Live</span>
                 </div>
             `;
 
@@ -790,16 +811,19 @@
                 <div onclick="openChat('${SUPPORT_TEAM_DESK.phone}', '${SUPPORT_TEAM_DESK.name.replace(/'/g, "\\'")}', '', '${SUPPORT_TEAM_DESK.id}', '${SUPPORT_TEAM_DESK.iconClass}')"
                     class="flex justify-between items-center px-4 py-3.5 my-2 rounded-2xl cursor-pointer transition ${isSupportSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
                     <div class="flex items-center space-x-3 min-w-0 flex-1">
-                        <div class="w-9 h-9 rounded-full bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-full bg-white/[0.07] border border-amber-400/20 flex items-center justify-center shrink-0">
                             <i class="${SUPPORT_TEAM_DESK.iconClass} gold-icon text-sm"></i>
                         </div>
-                        <p class="text-xs font-bold gold-gradient-text truncate">${SUPPORT_TEAM_DESK.name}</p>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold gold-gradient-text truncate">${SUPPORT_TEAM_DESK.name}</p>
+                            <p class="text-[10px] text-white/55 truncate">24/7 Instant Admin Assistance</p>
+                        </div>
                     </div>
-                    ${!isSupportSelected ? `<span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.06] shrink-0 ml-2">Chat</span>` : ''}
+                    <span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.06] shrink-0 ml-2">Live</span>
                 </div>
             `;
 
-            const chatKeys = Object.keys(localMessageStore).filter(k => (localMessageStore[k] || []).length > 0 && !systemPhones.has(normPhone(k)));
+            const chatKeys = Object.keys(localMessageStore).filter(k => (localMessageStore[k] || []).length > 0 && !DESK_PHONES.has(normPhone(k)));
             const userChatsHtml = chatKeys.map(key => {
                 const msgs = localMessageStore[key] || [];
                 const lastMsg = msgs[msgs.length - 1] || {};
@@ -810,7 +834,7 @@
 
                 const previewText = lastMsg.type === 'image' ? 'Photo'
                     : lastMsg.type === 'audio' ? 'Voice Note'
-                    : lastMsg.type === 'pdf' ? 'PDF Document'
+                    : lastMsg.type === 'pdf' ? 'PDF File'
                     : lastMsg.message_text;
 
                 return `
@@ -819,10 +843,10 @@
                         ${avatarEl}
                         <div class="min-w-0 flex-1">
                             <div class="flex justify-between items-center">
-                                <p class="text-xs font-semibold text-white truncate">${contact.name}</p>
-                                <span class="text-[9px] text-gray-400 shrink-0 ml-2">${lastTime}</span>
+                                <p class="text-xs font-semibold text-white truncate">${escapeHtml(contact.name)}</p>
+                                <span class="text-[9px] text-white/45 shrink-0 ml-2">${lastTime}</span>
                             </div>
-                            <p class="text-[10px] text-white/65 truncate mt-0.5">${escapeHtml(previewText || '')}</p>
+                            <p class="text-[10px] text-white/60 truncate mt-0.5">${escapeHtml(previewText || '')}</p>
                         </div>
                     </div>
                 </div>`;
@@ -834,7 +858,7 @@
                     ${supportDeskHtml}
                     ${userChatsHtml ? `
                     <div class="pt-2">
-                        <h3 class="text-[10px] font-bold gold-gradient-text uppercase tracking-widest px-1 mb-1.5">Direct Messages</h3>
+                        <h3 class="text-[10px] font-bold gold-gradient-text uppercase tracking-widest px-1 mb-1.5">Recent Chats</h3>
                         ${userChatsHtml}
                     </div>` : ''}
                 </div>
@@ -850,7 +874,7 @@
             if (workspace) {
                 workspace.classList.remove('hidden');
                 if (window.innerWidth < 768) {
-                    workspace.className = "fixed inset-0 z-40 flex flex-col whatsapp-glass-wallpaper h-[100dvh]";
+                    workspace.className = "fixed inset-0 z-40 flex flex-col luxury-chat-wallpaper h-[100dvh]";
                 } else {
                     workspace.style.display = 'flex';
                     workspace.classList.add('flex-col');
@@ -866,14 +890,11 @@
             const titleEl = document.getElementById('activeChatTitle');
             if (titleEl) titleEl.innerText = name;
 
-            const badgeEl = document.getElementById('activeChatBadge');
             const statusEl = document.getElementById('activeChatStatus');
             const switchLabelEl = document.getElementById('quickDeskSwitchLabel');
 
-            if (badgeEl) badgeEl.classList.add('hidden');
-
             if (activeDeskId === CUSTOM_ORDER_DESK.id) {
-                if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span><span>Online • Direct Order Concierge</span>`;
+                if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span><span>Online • Direct Admin Response</span>`;
                 if (switchLabelEl) switchLabelEl.innerText = SUPPORT_TEAM_DESK.name;
             } else if (activeDeskId === SUPPORT_TEAM_DESK.id) {
                 if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span><span>Online • 24/7 Support Desk</span>`;
@@ -957,7 +978,7 @@
             if (!chatInputBar) return;
             chatInputBar.innerHTML = `
                 <div class="flex items-center w-full theme-input rounded-full px-2 py-1.5 space-x-1.5">
-                    <label class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Send Image">
+                    <label class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Send Photo">
                         <i class="fa-regular fa-image gold-icon text-sm"></i>
                         <input type="file" accept="image/*" multiple class="hidden" onchange="handleUniversalFileUpload(this)">
                     </label>
@@ -1025,15 +1046,20 @@
                     const existing = localMessageStore[chatPartner].find(m => String(m.id) === msgId);
 
                     if (!existing) {
+                        const rawTxt = item.message_text || '';
+                        const urlMatch = rawTxt.match(/https?:\/\/[^\s)]+/i);
+                        const skuMatch = rawTxt.match(/\[SKU:\s*([^\]]+)\]/i);
                         const msgObj = {
                             id: msgId,
                             phone_number: sender,
-                            message_text: item.message_text || '',
+                            message_text: rawTxt,
                             media_url: item.media_url || '',
                             type: msgType,
                             product_ref: msgType === 'product_ref' ? {
-                                title: item.message_text || '',
-                                image: item.media_url || ''
+                                title: rawTxt.replace(/\[SKU:\s*[^\]]+\]\s*/i, '').replace(urlMatch ? urlMatch[0] : '', '').trim(),
+                                sku: skuMatch ? skuMatch[1] : (urlMatch ? extractSkuFromUrl(urlMatch[0]) : ''),
+                                image: item.media_url || '',
+                                url: urlMatch ? urlMatch[0] : ''
                             } : undefined,
                             status: 'delivered',
                             timestamp: item.timestamp ? Number(item.timestamp) : (item.created_at ? new Date(item.created_at).getTime() : Date.now())
@@ -1042,7 +1068,7 @@
                         hasNew = true;
                         if (sender !== me) {
                             if (activePeer && chatPartner === activePeer) hasNewForActive = true;
-                            else triggerPushAlert('New Message', msgObj.type === 'text' ? msgObj.message_text : `New ${msgObj.type}`, sender);
+                            else triggerPushAlert('New Reply', msgObj.type === 'text' ? msgObj.message_text : `New ${msgObj.type}`, sender);
                         }
                     } else if (existing.status !== 'delivered') {
                         existing.status = 'delivered';
@@ -1169,7 +1195,7 @@
                 let fileType = '';
                 if (file.type.startsWith('image/')) fileType = 'image';
                 else if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) fileType = 'pdf';
-                else { showToast("Only image or PDF files are supported", true); continue; }
+                else { showToast("Only photo or PDF files are supported", true); continue; }
 
                 try {
                     let finalDataUrl = '';
@@ -1188,7 +1214,7 @@
                     const key = normPhone(window.currentActiveRecipient.phone);
                     if (!localMessageStore[key]) localMessageStore[key] = [];
                     const msgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-                    const msg = { id: msgId, phone_number: me, message_text: file.name, media_url: finalDataUrl, type: fileType, status: 'sending', timestamp: Date.now() };
+                    const msg = { id: msgId, phone_number: me, message_text: '', media_url: finalDataUrl, type: fileType, status: 'sending', timestamp: Date.now() };
                     localMessageStore[key].push(msg);
                     loadMessages();
                     persistMessages();
@@ -1196,7 +1222,7 @@
                     const res = await fetch('/api/chat?action=send_chat_message', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ id: msgId, sender_phone: me, receiver_phone: key, message_text: file.name, media_url: finalDataUrl, message_type: fileType, timestamp: msg.timestamp })
+                        body: JSON.stringify({ id: msgId, sender_phone: me, receiver_phone: key, message_text: '', media_url: finalDataUrl, message_type: fileType, timestamp: msg.timestamp })
                     });
                     if (res.ok) { msg.status = 'delivered'; persistMessages(); loadMessages(); }
                 } catch (err) { showToast("Failed to send file", true); }
@@ -1214,7 +1240,7 @@
             const modal = document.createElement('div');
             modal.id = 'mediaLightboxModal';
             modal.className = 'fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4';
-            const viewerContent = msg.type === 'image'
+            const viewerContent = (msg.type === 'image' || msg.type === 'product_ref')
                 ? `<img src="${msg.media_url}" class="max-w-full max-h-[82vh] rounded-2xl object-contain mx-auto shadow-2xl">`
                 : `<iframe src="${msg.media_url}" class="w-full h-[82vh] rounded-2xl bg-white shadow-2xl"></iframe>`;
 
@@ -1224,7 +1250,7 @@
                 </div>
                 <div class="flex-1 flex items-center justify-center overflow-hidden my-2">${viewerContent}</div>
                 <div class="flex items-center justify-center space-x-3 pb-4">
-                    <a href="${msg.media_url}" download="${escapeHtml(msg.message_text || 'rorraxy_file')}" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold flex items-center space-x-2 transition"><i class="fa-solid fa-download gold-icon"></i> <span>Download</span></a>
+                    <a href="${msg.media_url}" download="rorraxy_${msg.type === 'pdf' ? 'document.pdf' : 'photo.jpg'}" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold flex items-center space-x-2 transition"><i class="fa-solid fa-download gold-icon"></i> <span>Download</span></a>
                     <button onclick="document.getElementById('mediaLightboxModal').remove()" class="shimmer-box px-5 py-2.5 rounded-full gold-btn text-xs font-extrabold cursor-pointer">Close</button>
                 </div>
             `;
@@ -1262,7 +1288,7 @@
                 loadMessages();
                 if (activeTabName === 'chat') renderChatHistoryList();
             }
-            showToast("Message deleted");
+            showToast("Deleted");
             try {
                 await fetch('/api/chat?action=delete_message', {
                     method: 'POST',
@@ -1283,11 +1309,11 @@
             modal.className = 'fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4';
             modal.innerHTML = `
                 <div class="theme-card rounded-3xl p-5 w-full max-w-xs text-center space-y-4">
-                    <i class="fa-solid fa-trash-can text-2xl text-rose-500"></i>
+                    <i class="fa-solid fa-trash-can text-2xl gold-icon"></i>
                     <h4 class="text-sm font-bold text-white">Clear Chat History?</h4>
                     <div class="flex space-x-2 pt-1">
                         <button onclick="document.getElementById('allDeleteConfirmModal').remove()" class="flex-1 py-2.5 rounded-2xl bg-white/10 text-gray-200 text-xs font-semibold cursor-pointer">Cancel</button>
-                        <button onclick="confirmDeleteAllChat()" class="flex-1 py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-bold cursor-pointer">Clear All</button>
+                        <button onclick="confirmDeleteAllChat()" class="flex-1 py-2.5 rounded-2xl gold-btn text-xs font-bold cursor-pointer">Clear All</button>
                     </div>
                 </div>`;
             document.body.appendChild(modal);
@@ -1306,6 +1332,13 @@
             showToast("Chat cleared");
         }
 
+        function formatMessageTextWithLinks(text) {
+            const escaped = escapeHtml(text || '');
+            return escaped.replace(/(https?:\/\/[^\s<]+)/gi, (url) => {
+                return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="underline text-amber-300 hover:text-amber-200 break-all">${url}</a>`;
+            });
+        }
+
         function loadMessages() {
             const container = document.getElementById('chatMessages');
             if (!container || !window.currentActiveRecipient) return;
@@ -1315,11 +1348,12 @@
             if (msgs.length === 0) {
                 const isCustom = activeDeskId === CUSTOM_ORDER_DESK.id;
                 container.innerHTML = `
-                    <div class="m-auto text-center space-y-3 px-6 max-w-xs">
-                        <div class="shimmer-box w-14 h-14 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center mx-auto shadow-xl">
+                    <div class="m-auto text-center space-y-2.5 px-6 max-w-xs">
+                        <div class="shimmer-box w-14 h-14 rounded-full bg-white/[0.06] border border-amber-400/20 flex items-center justify-center mx-auto shadow-xl">
                             <i class="${isCustom ? CUSTOM_ORDER_DESK.iconClass : SUPPORT_TEAM_DESK.iconClass} gold-icon text-xl"></i>
                         </div>
                         <p class="text-sm font-bold gold-gradient-text">${escapeHtml(window.currentActiveRecipient.name)}</p>
+                        <p class="text-[11px] text-white/55">Send your message, photo, voice note or PDF for instant assistance.</p>
                     </div>`;
                 return;
             }
@@ -1327,54 +1361,66 @@
             container.innerHTML = msgs.map(m => {
                 const isMe = normPhone(m.phone_number) === normPhone(getActiveProfile().phone);
                 const timeStr = new Date(m.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                const tickHtml = isMe ? (m.status === 'delivered' ? `<span class="text-[8px] text-amber-300 font-bold leading-none">✓✓</span>` : `<span class="text-[8px] text-white/45 leading-none">✓</span>`) : '';
+                const tickHtml = isMe ? (m.status === 'delivered' ? `<span class="text-[8px] text-amber-300 font-bold leading-none">✓✓</span>` : `<span class="text-[8px] text-white/40 leading-none">✓</span>`) : '';
 
-                let contentHtml = `<p class="text-[13px] pink-gradient-text font-medium break-words leading-relaxed">${escapeHtml(m.message_text || '')}</p>`;
+                // Single-line compact top metadata bar (Time + Tick + Delete) so main text never wraps awkwardly
+                const topMetaRow = `
+                    <div class="flex items-center justify-end space-x-1.5 mb-1 leading-none whitespace-nowrap">
+                        <span class="text-[8px] text-white/45 tracking-tight">${escapeHtml(timeStr)}</span>
+                        ${tickHtml}
+                        <button type="button" onclick="event.stopPropagation(); deleteSingleMessage('${escapeHtml(m.id)}')"
+                            class="w-3.5 h-3.5 rounded-full hover:bg-white/10 text-white/40 hover:text-amber-300 flex items-center justify-center cursor-pointer transition"
+                            title="Delete">
+                            <i class="fa-solid fa-xmark text-[8px]"></i>
+                        </button>
+                    </div>
+                `;
+
+                let contentHtml = `<p class="text-[13px] text-white font-normal break-words leading-snug">${formatMessageTextWithLinks(m.message_text || '')}</p>`;
 
                 if (m.type === 'product_ref') {
                     const ref = m.product_ref || {};
                     const pTitle = ref.title || m.message_text || '';
                     const pImg = ref.image || m.media_url || '';
+                    const pSku = ref.sku || '';
+                    const pUrl = ref.url || '';
                     contentHtml = `
-                        <div class="product-ref-card rounded-xl p-2 space-y-2 min-w-[200px] max-w-[250px]">
-                            ${pImg ? `<img src="${escapeHtml(pImg)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-lg w-full h-36 object-cover cursor-pointer border border-white/10 bg-black/40">` : ''}
-                            ${pTitle ? `<p class="text-xs font-bold pink-gradient-text leading-snug">${escapeHtml(pTitle)}</p>` : ''}
+                        <div class="product-ref-card rounded-xl p-2 space-y-1.5 min-w-[190px] max-w-[240px]">
+                            ${pImg ? `<img src="${escapeHtml(pImg)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-lg w-full h-32 object-cover cursor-pointer border border-amber-400/20 bg-black/50">` : ''}
+                            ${pSku ? `<span class="inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400/15 text-amber-300">SKU: ${escapeHtml(pSku)}</span>` : ''}
+                            ${pTitle ? `<p class="text-xs font-semibold text-white leading-snug">${escapeHtml(pTitle)}</p>` : ''}
+                            ${pUrl ? `<a href="${escapeHtml(pUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-[10px] font-semibold gold-gradient-text hover:underline"><i class="fa-solid fa-link text-[9px] gold-icon"></i><span class="truncate max-w-[190px]">${escapeHtml(pUrl)}</span></a>` : ''}
                         </div>
                     `;
                 } else if (m.media_url && m.type === 'image') {
+                    // Clean photo without any extra title/filename
                     contentHtml = `
-                        <img src="${escapeHtml(m.media_url)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-xl w-full max-w-[245px] max-h-64 object-cover cursor-pointer transition hover:opacity-95">
+                        <img src="${escapeHtml(m.media_url)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-xl w-full max-w-[235px] max-h-60 object-cover cursor-pointer transition hover:opacity-95">
                     `;
                 } else if (m.media_url && m.type === 'audio') {
                     contentHtml = `
-                        <audio src="${escapeHtml(m.media_url)}" controls class="w-full min-w-[215px] h-9 rounded-lg"></audio>
+                        <audio src="${escapeHtml(m.media_url)}" controls class="luxury-audio w-full min-w-[205px]"></audio>
                     `;
                 } else if (m.media_url && m.type === 'pdf') {
+                    // Clean PDF card without raw filename clutter
                     contentHtml = `
-                        <div onclick="openMediaLightbox('${escapeHtml(m.id)}')" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl bg-black/30 hover:bg-black/45 border border-white/10 cursor-pointer transition">
-                            <div class="w-9 h-9 rounded-lg bg-rose-500/15 flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-file-pdf text-rose-400 text-lg"></i>
+                        <div onclick="openMediaLightbox('${escapeHtml(m.id)}')" class="flex items-center space-x-2.5 px-3 py-2 rounded-xl bg-black/40 hover:bg-black/60 border border-amber-400/25 cursor-pointer transition">
+                            <div class="w-8 h-8 rounded-lg bg-amber-400/15 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-file-pdf gold-icon text-sm"></i>
                             </div>
-                            <span class="text-xs font-medium pink-gradient-text truncate max-w-[165px]">${escapeHtml(m.message_text || 'Document.pdf')}</span>
+                            <span class="text-xs font-semibold gold-gradient-text whitespace-nowrap">PDF Document</span>
+                            <i class="fa-solid fa-eye text-[10px] text-white/60 ml-1"></i>
                         </div>
                     `;
                 }
 
                 return `
-                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} my-1 px-1 select-none group msg-animate"
+                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} my-0.5 px-1 select-none group msg-animate"
                      ontouchstart="handleMsgTouchStart('${escapeHtml(m.id)}', event)" ontouchend="handleMsgTouchEnd()"
                      onmousedown="handleMsgTouchStart('${escapeHtml(m.id)}', event)" onmouseup="handleMsgTouchEnd()" onmouseleave="handleMsgTouchEnd()">
-                    <div class="max-w-[82%] sm:max-w-[70%] px-3.5 py-2.5 rounded-2xl ${isMe ? 'chat-bubble-me rounded-br-sm' : 'chat-bubble-them rounded-bl-sm'} transition">
+                    <div class="max-w-[82%] sm:max-w-[68%] px-3 py-2 rounded-2xl ${isMe ? 'chat-bubble-me rounded-br-sm' : 'chat-bubble-them rounded-bl-sm'} transition">
+                        ${topMetaRow}
                         ${contentHtml}
-                        <div class="flex items-center justify-end space-x-1.5 mt-1">
-                            <span class="text-[8px] text-white/45 leading-none">${escapeHtml(timeStr)}</span>
-                            ${tickHtml}
-                            <button type="button" onclick="event.stopPropagation(); deleteSingleMessage('${escapeHtml(m.id)}')"
-                                class="w-4 h-4 rounded-full bg-pink-500/10 hover:bg-pink-500/25 text-pink-300/75 hover:text-pink-200 flex items-center justify-center cursor-pointer transition opacity-75 group-hover:opacity-100"
-                                title="Delete">
-                                <i class="fa-regular fa-trash-can text-[8px]"></i>
-                            </button>
-                        </div>
                     </div>
                 </div>`;
             }).join('');
@@ -1648,7 +1694,7 @@
 
                         data.users.forEach(u => {
                             const phone = normPhone(u.phone_number);
-                            if (!phone) return;
+                            if (!phone || DESK_PHONES.has(phone)) return;
                             if (phone === myPhone && savedProfiles[0]) {
                                 savedProfiles[0].name = u.display_name || savedProfiles[0].name;
                                 savedProfiles[0].username = u.username || savedProfiles[0].username;
@@ -1694,12 +1740,10 @@
                 return 0;
             }).filter(c => c.name.toLowerCase().includes(q));
 
-            const cardsHtml = sortedCountries.map((country, idx) => {
+            const cardsHtml = sortedCountries.map((country) => {
                 const liveCount = allUsers.filter(u => normPhone(u.phone).startsWith(country.code)).length;
-                const baseSeed = ((idx * 7 + country.name.length * 3) % 16) + 5;
-                const displayCount = baseSeed + liveCount;
                 const isLocal = country.name.toLowerCase() === myProfileCountry.toLowerCase();
-                const badgeText = isLocal ? `Active • ${displayCount}` : `${displayCount} Members`;
+                const badgeText = liveCount > 0 ? `${liveCount} Live` : 'Concierge';
 
                 return `
                     <div onclick="openDiscoverCountry('${country.flag}', '${country.name.replace(/'/g, "\\'")}', '${country.code}')"
@@ -1745,39 +1789,37 @@
             const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
             const realUsers = allUsers.filter(u => normPhone(u.phone).startsWith(countryObj.code));
 
-            const sampleNames = ["Arif", "Nadia", "Tariq", "Samira", "Rohan", "Mim"];
-            const sampleList = sampleNames.map((n, i) => ({
-                name: n,
-                phone: countryObj.code + "5500" + (10 + i),
-                username: n.toLowerCase() + "_" + countryObj.code,
-                avatar: "",
-                isOnline: i % 2 === 0
-            }));
-
-            const matchedUsers = [...realUsers, ...sampleList];
-
-            const usersHtml = matchedUsers.map(c => {
-                const isOnline = c.isOnline === true || c.isOnline === 1;
-                const avatarHtml = renderAvatarBadge(c.name, c.avatar, "w-10 h-10 text-sm");
-                const safeName = c.name.replace(/'/g, "\\'");
-                return `
-                <div class="flex justify-between items-center px-3.5 py-3 my-1.5 hover:bg-white/[0.07] rounded-2xl theme-card cursor-pointer transition" onclick="openChat('${c.phone}', '${safeName}', '${c.avatar || ''}', 'user_${c.phone}')">
-                    <div class="flex items-center space-x-3 flex-1 min-w-0">
-                        <div class="relative shrink-0 flex items-center justify-center w-10 h-10">
-                            ${avatarHtml}
-                            ${isOnline ? `<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>` : ''}
-                        </div>
-                        <div class="min-w-0 flex-1 pr-2">
-                            <div class="flex items-center space-x-1.5">
-                                <span class="text-xs font-semibold gold-gradient-text truncate">${escapeHtml(c.name)}</span>
-                                <span class="text-sm emoji-flag shrink-0">${countryObj.flag}</span>
+            const usersHtml = realUsers.length > 0
+                ? realUsers.map(c => {
+                    const isOnline = c.isOnline === true || c.isOnline === 1;
+                    const avatarHtml = renderAvatarBadge(c.name, c.avatar, "w-10 h-10 text-sm");
+                    const safeName = c.name.replace(/'/g, "\\'");
+                    return `
+                    <div class="flex justify-between items-center px-3.5 py-3 my-1.5 hover:bg-white/[0.07] rounded-2xl theme-card cursor-pointer transition" onclick="openChat('${c.phone}', '${safeName}', '${c.avatar || ''}', 'user_${c.phone}')">
+                        <div class="flex items-center space-x-3 flex-1 min-w-0">
+                            <div class="relative shrink-0 flex items-center justify-center w-10 h-10">
+                                ${avatarHtml}
+                                ${isOnline ? `<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>` : ''}
                             </div>
-                            <p class="text-[10px] text-white/55 truncate">@${escapeHtml(c.username || 'member')}</p>
+                            <div class="min-w-0 flex-1 pr-2">
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="text-xs font-semibold gold-gradient-text truncate">${escapeHtml(c.name)}</span>
+                                    <span class="text-sm emoji-flag shrink-0">${countryObj.flag}</span>
+                                </div>
+                                <p class="text-[10px] text-white/55 truncate">@${escapeHtml(c.username || 'member')}</p>
+                            </div>
                         </div>
-                    </div>
-                    <i class="fa-regular fa-comment-dots gold-icon text-sm shrink-0"></i>
+                        <i class="fa-regular fa-comment-dots gold-icon text-sm shrink-0"></i>
+                    </div>`;
+                }).join('')
+                : `
+                <div class="p-5 rounded-2xl theme-card text-center space-y-3">
+                    <p class="text-xs text-white/75">Direct support is available 24/7 for ${escapeHtml(countryObj.name)}.</p>
+                    <button onclick="openChat('${CUSTOM_ORDER_DESK.phone}', '${CUSTOM_ORDER_DESK.name.replace(/'/g, "\\'")}', '', '${CUSTOM_ORDER_DESK.id}', '${CUSTOM_ORDER_DESK.iconClass}')"
+                        class="shimmer-box px-4 py-2.5 rounded-xl gold-btn text-xs font-extrabold cursor-pointer">
+                        Chat with Official Desk
+                    </button>
                 </div>`;
-            }).join('');
 
             listContainer.innerHTML = `
                 <div class="pb-16 p-1.5 space-y-3">
@@ -1789,10 +1831,10 @@
                             <span class="text-2xl emoji-flag">${countryObj.flag}</span>
                             <div>
                                 <h3 class="text-xs font-bold gold-gradient-text">${escapeHtml(countryObj.name)}</h3>
-                                <p class="text-[9px] text-white/55">Direct chat</p>
+                                <p class="text-[9px] text-white/55">Verified Network</p>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold gold-gradient-text">${matchedUsers.length} Members</span>
+                        <span class="text-[10px] font-bold gold-gradient-text">${realUsers.length} Active</span>
                     </div>
                     ${usersHtml}
                 </div>
