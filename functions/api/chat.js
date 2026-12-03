@@ -55,6 +55,105 @@ async function ensureSchema(env) {
     }
 }
 
+function b64uToBytes(base64Url) {
+    const clean = String(base64Url || '').replace(/-/g, '+').replace(/_/g, '/');
+    const padLen = (4 - (clean.length % 4)) % 4;
+    const padded = clean + '='.repeat(padLen);
+    const binary = atob(padded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+}
+
+function bytesToB64u(bytes) {
+    const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    let binary = '';
+    for (let i = 0; i < arr.length; i++) binary += String.fromCharCode(arr[i]);
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function concatBytes(...arrays) {
+    const totalLength = arrays.reduce((sum, a) => sum + a.length, 0);
+    const out = new Uint8Array(totalLength);
+    let offset = 0;
+    for (const a of arrays) {
+        out.set(a, offset);
+        offset += a.length;
+    }
+    return out;
+}
+
+async function sendWebPushNotification(env, subscription, payloadObj) {
+    if (!subscription || !subscription.endpoint || !subscription.keys?.p256dh || !subscription.keys?.auth) return;
+    if (!env || !env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY) return;
+
+    try {
+        const pubBytes = b64uToBytes(env.VAPID_PUBLIC_KEY);
+        const privBytes = b64uToBytes(env.VAPID_PRIVATE_KEY);
+        if (pubBytes.length !== 65 || pubBytes[0] !== 0x04 || privBytes.length !== 32) return;
+
+        const privateKey = await crypto.subtle.importKey(
+            'jwk',
+            {
+                kty: 'EC', crv: 'P-256',
+                x: bytesToB64u(pubBytes.slice(1, 33)),
+                y: bytesToB64u(pubBytes.slice(33, 65)),
+                d: bytesToB64u(privBytes), ext: true
+            },
+            { name: 'ECDSA', namedCurve: 'P-256' },
+            false,
+            ['sign']
+        );
+
+        const aud = new URL(subscription.endpoint).origin;
+        const header = bytesToB64u(new TextEncoder().encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+        const payload = bytesToB64u(new TextEncoder().encode(JSON.stringify({
+            aud, exp: Math.floor(Date.now() / 1000) + 43200,
+            sub: env.VAPID_SUBJECT || 'mailto:admin@rorraxy.com'
+        })));
+        const unsignedToken = `${header}.${payload}`;
+        const sigBuffer = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, privateKey, new TextEncoder().encode(unsignedToken));
+        const jwt = `${unsignedToken}.${bytesToB64u(new Uint8Array(sigBuffer))}`;
+
+        const clientPubBytes = b64uToBytes(subscription.keys.p256dh);
+        const authSecret = b64uToBytes(subscription.keys.auth);
+        const serverKeyPair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+        const clientKey = await crypto.subtle.importKey('raw', clientPubBytes, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+        const sharedSecret = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: clientKey }, serverKeyPair.privateKey, 256));
+        const serverPubRaw = new Uint8Array(await crypto.subtle.exportKey('raw', serverKeyPair.publicKey));
+
+        const hkdfDerive = async (salt, ikm, info, len) => {
+            const km = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
+            return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: salt.length ? salt : new Uint8Array(32), info }, km, len * 8));
+        };
+
+        const prk = await hkdfDerive(authSecret, sharedSecret, concatBytes(new TextEncoder().encode('WebPush: info\0'), clientPubBytes, serverPubRaw), 32);
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const cek = await hkdfDerive(salt, prk, new TextEncoder().encode('Content-Encoding: aes128gcm\0'), 16);
+        const nonce = await hkdfDerive(salt, prk, new TextEncoder().encode('Content-Encoding: nonce\0'), 12);
+
+        const paddedPlaintext = concatBytes(new TextEncoder().encode(JSON.stringify(payloadObj || {})), new Uint8Array([2]));
+        const aesKey = await crypto.subtle.importKey('raw', cek, { name: 'AES-GCM' }, false, ['encrypt']);
+        const cipherBytes = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, aesKey, paddedPlaintext));
+
+        const rs = new Uint8Array(4);
+        new DataView(rs.buffer).setUint32(0, 4096, false);
+        const body = concatBytes(salt, rs, new Uint8Array([serverPubRaw.length]), serverPubRaw, cipherBytes);
+
+        await fetch(subscription.endpoint, {
+            method: 'POST',
+            headers: {
+                'Authorization': `vapid t=${jwt}, k=${bytesToB64u(pubBytes)}`,
+                'Content-Encoding': 'aes128gcm',
+                'Content-Type': 'application/octet-stream',
+                'TTL': '60',
+                'Urgency': 'high'
+            },
+            body
+        });
+    } catch (e) {}
+}
+
 async function handleApiRequest(request, env, ctx) {
     const corsHeaders = {
         'Access-Control-Allow-Origin': '*',
@@ -239,6 +338,15 @@ async function handleApiRequest(request, env, ctx) {
                     return jsonResponse({ success: false, error: 'Message text or media is required' }, corsHeaders, 400);
                 }
 
+                // ইউজার প্রোফাইল না থাকলে স্বয়ংক্রিয়ভাবে তৈরি করে নেবে যাতে অ্যাডমিন প্যানেলে নাম দেখায়
+                if (senderPhone !== '666666' && senderPhone !== '999999') {
+                    await env.chat.prepare(`
+                        INSERT OR IGNORE INTO chat_master_system (
+                            id, record_type, phone_number, display_name, username, is_verified, is_online, updated_at
+                        ) VALUES (?, 'user_profile', ?, ?, ?, 1, 1, datetime('now'))
+                    `).bind(`usr_${senderPhone}`, senderPhone, `Member ${senderPhone.slice(-4)}`, `user_${senderPhone}`).run();
+                }
+
                 try {
                     await env.chat.prepare(`
                         INSERT OR REPLACE INTO chat_master_system (
@@ -246,7 +354,6 @@ async function handleApiRequest(request, env, ctx) {
                         ) VALUES (?, 'chat_msg', ?, ?, ?, ?, ?, 'delivered', ?, datetime('now'), datetime('now'))
                     `).bind(msgId, senderPhone, receiverPhone, messageText, mediaUrl, messageType, String(ts)).run();
                 } catch (insertErr) {
-                    // যদি পুরনো টেবিলে message_type কলাম না থাকে, তবে fallback হিসেবে এটি রান হবে
                     await env.chat.prepare(`
                         INSERT OR REPLACE INTO chat_master_system (
                             id, record_type, phone_number, recipient_phone, message_text, media_url, message_status, magic_code, created_at, updated_at
@@ -270,7 +377,7 @@ async function handleApiRequest(request, env, ctx) {
 
                                 const title = senderInfo?.display_name || (senderPhone === '666666' ? 'Custom Order Desk' : senderPhone === '999999' ? 'Support Team' : 'New Message');
                                 const preview = messageType === 'text' ? messageText : `Sent a ${messageType}`;
-                                await sendPush(env, subObj, { title, body: preview, sender_phone: senderPhone });
+                                await sendWebPushNotification(env, subObj, { title, body: preview, sender_phone: senderPhone });
                             }
                         } catch (e) {}
                     })());
