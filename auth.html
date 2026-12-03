@@ -151,6 +151,11 @@
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
         }
 
+        .admin-custom-card {
+            background: linear-gradient(135deg, rgba(245, 208, 97, 0.14) 0%, rgba(15, 20, 30, 0.92) 100%);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 243, 184, 0.16);
+        }
+
         ::-webkit-scrollbar {
             width: 3px;
             height: 3px;
@@ -365,10 +370,18 @@
             <!-- Reply Input Bar -->
             <div id="adminReplyBar" class="theme-surface px-3 py-2.5 hidden items-center shrink-0 z-20 w-full">
                 <div class="flex items-center w-full theme-input rounded-full px-2.5 py-1 space-x-2">
+                    <button
+                        type="button"
+                        onclick="insertCustomResponseTemplate()"
+                        class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition"
+                        title="Insert Customization Response Template"
+                    >
+                        <i class="fa-solid fa-wand-magic-sparkles gold-icon text-xs"></i>
+                    </button>
                     <input
                         type="text"
                         id="adminReplyInput"
-                        placeholder="Write reply"
+                        placeholder="Write reply or customization response"
                         onkeypress="if(event.key==='Enter') sendAdminReply()"
                         class="flex-1 min-w-0 bg-transparent text-xs px-2 py-2 text-white"
                     >
@@ -425,6 +438,46 @@
         function isSafeUrl(url) {
             const val = String(url || "").trim();
             return /^https?:\/\//i.test(val) || /^data:(image|audio|application\/pdf)\//i.test(val);
+        }
+
+        function extractCustomizationDetails(msg) {
+            const rawText = String(msg.message_text || "").trim();
+            const safeMedia = isSafeUrl(msg.media_url) ? String(msg.media_url).trim() : "";
+            const urlMatch = rawText.match(/https?:\/\/[^\s)]+/i);
+            const foundUrl = urlMatch ? urlMatch[0] : "";
+
+            const isWholesale = /wholesale|b2b/i.test(rawText) || /\/wholesale/i.test(foundUrl);
+            const isRetail = /retail|b2c/i.test(rawText) || /rorraxy\.com/i.test(foundUrl);
+            const channelLabel = isWholesale ? "Wholesale (B2B)" : (isRetail ? "Retail (B2C)" : "Custom Inquiry");
+
+            const isCustomType = msg.message_type === "product_ref" || /^Customization Request/i.test(rawText);
+            if (!isCustomType && !foundUrl) return null;
+
+            let cleanTitle = rawText
+                .replace(/^Customization Request\s*\([^)]*\)\s*:\s*/i, "")
+                .replace(foundUrl, "")
+                .replace(/\s*[—\-|]+\s*$/, "")
+                .trim();
+
+            if (!cleanTitle) {
+                cleanTitle = `${channelLabel} Product Customization`;
+            }
+
+            return {
+                title: cleanTitle,
+                image: safeMedia,
+                url: foundUrl,
+                channel: channelLabel
+            };
+        }
+
+        function insertCustomResponseTemplate() {
+            const inputEl = document.getElementById("adminReplyInput");
+            if (!inputEl) return;
+            const current = inputEl.value.trim();
+            const template = "Customization update: Please share your target quantity, size/spec & branding details—our team will confirm pricing & timeline right away.";
+            inputEl.value = current ? `${current} ${template}` : template;
+            inputEl.focus();
         }
 
         function showAdminToast(message, isError = false) {
@@ -588,30 +641,6 @@
                 }
             }
             renderAdminSidebar();
-        }
-
-        function detectDeskCategoryFromText(text, deskCode) {
-            const lower = String(text || "").toLowerCase();
-            if (deskCode === "666666") {
-                return "custom";
-            }
-            if (lower.includes("custom") || lower.includes("order") || lower.includes("product")) {
-                return "custom";
-            }
-            if (
-                lower.includes("seller") ||
-                lower.includes("affiliate") ||
-                lower.includes("partner") ||
-                lower.includes("wholesale")
-            ) {
-                return "seller_affiliate";
-            }
-            if (deskCode === "555555") return "europe";
-            if (deskCode === "444444") return "north_america";
-            if (deskCode === "333333") return "south_america";
-            if (deskCode === "222222") return "africa";
-            if (deskCode === "111111") return "oceania";
-            return "global";
         }
 
         function messageMatchesSelectedDesk(msg) {
@@ -947,7 +976,27 @@
 
                 let mediaHtml = `<p class="text-xs text-white break-words leading-relaxed">${escapeText(m.message_text)}</p>`;
 
-                if (m.media_url && isSafeUrl(m.media_url)) {
+                const customRef = extractCustomizationDetails(m);
+                if (customRef) {
+                    const linkHtml = customRef.url && isSafeUrl(customRef.url)
+                        ? `<a href="${escapeText(customRef.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 text-[10px] font-semibold gold-gradient-text hover:underline pt-0.5"><i class="fa-solid fa-arrow-up-right-from-square text-[9px] gold-icon"></i><span class="truncate max-w-[200px]">${escapeText(customRef.url)}</span></a>`
+                        : "";
+                    const imgHtml = customRef.image
+                        ? `<img src="${escapeText(customRef.image)}" alt="${escapeText(customRef.title)}" class="rounded-xl w-full max-w-[230px] max-h-44 object-cover bg-black">`
+                        : "";
+
+                    mediaHtml = `
+                        <div class="admin-custom-card rounded-2xl p-2.5 space-y-2 min-w-[210px] max-w-[260px]">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200">${escapeText(customRef.channel)}</span>
+                                <span class="text-[9px] text-emerald-300 font-semibold">Custom Link</span>
+                            </div>
+                            ${imgHtml}
+                            <p class="text-xs font-bold text-white leading-snug">${escapeText(customRef.title)}</p>
+                            ${linkHtml}
+                        </div>
+                    `;
+                } else if (m.media_url && isSafeUrl(m.media_url)) {
                     const safeUrl = escapeText(m.media_url);
                     if (m.message_type === "image") {
                         mediaHtml = `<img src="${safeUrl}" alt="Attachment" class="rounded-xl max-w-[240px] max-h-60 object-cover">`;
