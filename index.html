@@ -113,15 +113,14 @@
             line-height: 1;
         }
         .verify-card {
-            background: linear-gradient(180deg, rgba(14, 18, 26, 0.95) 0%, rgba(6, 8, 12, 0.98) 100%);
+            background: linear-gradient(180deg, rgba(14, 18, 26, 0.96) 0%, rgba(6, 8, 12, 0.99) 100%);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(245, 208, 97, 0.18);
             border-radius: 30px;
             padding: 32px 24px;
             max-width: 420px;
             width: 100%;
-            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.94), 0 0 40px rgba(245, 208, 97, 0.07);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.94), 0 0 40px rgba(245, 208, 97, 0.06);
         }
         .gold-btn {
             background: var(--gold-gradient);
@@ -137,36 +136,31 @@
             background-color: var(--surface);
             backdrop-filter: blur(22px);
             -webkit-backdrop-filter: blur(22px);
-            border-color: rgba(255, 255, 255, 0.06);
             box-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
         }
         .theme-card {
             background-color: var(--card);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
         }
         .active-desk-card {
             background: var(--gold-soft-surface);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(245, 208, 97, 0.28);
-            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.12), inset 0 1px 0 rgba(255, 243, 184, 0.16);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.14), inset 0 1px 0 rgba(255, 243, 184, 0.14);
         }
         .theme-input {
-            background-color: rgba(18, 22, 32, 0.9);
+            background-color: rgba(18, 22, 32, 0.92);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
             color: #FFFFFF;
             box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38);
-            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
         }
         .theme-input:focus {
-            background-color: rgba(23, 29, 42, 0.96);
-            border-color: rgba(245, 208, 97, 0.36);
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38), 0 0 0 3px rgba(245, 208, 97, 0.12);
+            background-color: rgba(23, 29, 42, 0.98);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38), 0 0 0 2px rgba(245, 208, 97, 0.20);
         }
         .header-logo-clean {
             width: 40px;
@@ -186,25 +180,35 @@
             background-repeat: repeat;
         }
 
-        /* Sender Bubble (Right - Customer): Deep Obsidian Black with Luxury Gold Accent & Crisp White Text */
+        /* Borderless Soft Glass Bubbles */
         .chat-bubble-me {
-            background: linear-gradient(145deg, #17140D 0%, #0B0C10 100%);
-            border: 1px solid rgba(245, 208, 97, 0.34);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 243, 184, 0.16);
+            background: linear-gradient(145deg, #19160E 0%, #0C0E13 100%);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 243, 184, 0.14);
         }
 
-        /* Receiver Bubble (Left - Admin / Support): Metallic Gold-Tinted Charcoal Glass with Pure White Text */
         .chat-bubble-them {
-            background: linear-gradient(145deg, #161B24 0%, #0E1219 100%);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            background: linear-gradient(145deg, #161B25 0%, #0E121A 100%);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
         }
 
-        /* Product Link & SKU Card */
+        /* Product Link & SKU Card (Borderless Soft) */
         .product-ref-card {
-            background: linear-gradient(135deg, rgba(245, 208, 97, 0.13) 0%, rgba(12, 15, 22, 0.94) 100%);
-            border: 1px solid rgba(245, 208, 97, 0.32);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, rgba(245, 208, 97, 0.12) 0%, rgba(12, 15, 22, 0.95) 100%);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(245, 208, 97, 0.18);
+        }
+
+        /* Live Voice Recording Up-Down Wave Animation */
+        @keyframes voiceWaveBounce {
+            0%, 100% { transform: scaleY(0.28); }
+            50% { transform: scaleY(1); }
+        }
+        .voice-wave-bar {
+            width: 3px;
+            height: 16px;
+            border-radius: 9999px;
+            background: var(--gold-gradient);
+            transform-origin: center;
+            animation: voiceWaveBounce 0.72s ease-in-out infinite;
         }
 
         /* Custom Audio Player Dark Styling */
@@ -306,7 +310,7 @@
     </div>
 
     <!-- Top Header -->
-    <header class="theme-surface border-b px-4 py-3 flex justify-between items-center shrink-0 z-30">
+    <header class="theme-surface px-4 py-3 flex justify-between items-center shrink-0 z-30">
         <div class="flex items-center space-x-3 min-w-0">
             <div class="shimmer-box header-logo-clean shrink-0">
                 <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="w-full h-full object-cover rounded-full">
@@ -341,7 +345,7 @@
     <!-- Main Content Workspace -->
     <div class="flex flex-1 overflow-hidden relative min-h-0 w-full">
         <!-- Left Sidebar -->
-        <div id="sidebarSection" class="w-full md:w-[375px] theme-surface border-r flex flex-col justify-between shrink-0 z-20 h-full min-h-0 pb-16">
+        <div id="sidebarSection" class="w-full md:w-[375px] theme-surface flex flex-col justify-between shrink-0 z-20 h-full min-h-0 pb-16">
             <div class="flex flex-col flex-1 overflow-hidden min-h-0">
                 <div id="sidebarContentList" class="flex-1 overflow-y-auto space-y-1.5 p-3 pb-24"></div>
             </div>
@@ -349,26 +353,26 @@
 
         <!-- Right / Fullscreen Active Chat Workspace -->
         <div id="workspaceSection" class="hidden md:flex flex-col flex-1 overflow-hidden h-full min-h-0 z-10 relative w-full luxury-chat-wallpaper">
-            <!-- Active Chat Header -->
-            <div id="activeChatHeader" class="theme-surface border-b px-3.5 py-2.5 hidden items-center justify-between shrink-0 z-20 w-full gap-2">
+            <!-- Active Chat Header (Clean Two-Line Mobile & Desktop Layout) -->
+            <div id="activeChatHeader" class="theme-surface px-3 py-2.5 hidden items-center justify-between shrink-0 z-20 w-full gap-2">
                 <div class="flex items-center space-x-2.5 min-w-0 flex-1">
                     <button type="button" onclick="backToSidebarMobile()" class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center shrink-0 cursor-pointer transition" title="All Desks">
                         <i class="fa-solid fa-bars-staggered gold-icon text-xs"></i>
                     </button>
                     <div id="activeChatAvatarBox" class="shrink-0"></div>
-                    <div class="min-w-0 flex-1 pr-1">
-                        <span id="activeChatTitle" class="font-bold gold-gradient-text text-xs tracking-wide block truncate">Custom Product & Order Desk</span>
-                        <span id="activeChatStatus" class="text-[10px] text-emerald-400 flex items-center gap-1 truncate mt-0.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
-                            <span>24/7 Live • Direct Admin Response</span>
+                    <div class="min-w-0 flex-1">
+                        <span id="activeChatTitle" class="font-bold gold-gradient-text text-xs tracking-wide block truncate leading-tight">Support Team</span>
+                        <span id="activeChatStatus" class="text-[10px] text-emerald-400 flex items-center gap-1 truncate mt-0.5 leading-tight">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block shrink-0"></span>
+                            <span class="truncate">24/7 Live • Direct Admin Response</span>
                         </span>
                     </div>
                 </div>
 
                 <div class="flex items-center space-x-1.5 shrink-0">
-                    <button type="button" id="quickDeskSwitchBtn" onclick="toggleOrderAndSupportDesk()" class="shimmer-box px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-amber-400/20 text-[10px] font-bold gold-gradient-text flex items-center space-x-1.5 cursor-pointer transition shadow-md">
-                        <i class="fa-solid fa-arrows-rotate text-[10px] gold-icon"></i>
-                        <span id="quickDeskSwitchLabel">Support Team</span>
+                    <button type="button" id="quickDeskSwitchBtn" onclick="toggleOrderAndSupportDesk()" class="shimmer-box px-2.5 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-[10px] font-bold gold-gradient-text flex items-center space-x-1 cursor-pointer transition shadow-md">
+                        <i class="fa-solid fa-arrows-rotate text-[9px] gold-icon"></i>
+                        <span id="quickDeskSwitchLabel" class="truncate max-w-[85px] sm:max-w-none">Custom Order</span>
                     </button>
                     <button type="button" onclick="deleteAllChatMessages()" class="w-8 h-8 rounded-full bg-white/[0.05] hover:bg-white/10 flex items-center justify-center cursor-pointer transition shrink-0" title="Clear Chat">
                         <i class="fa-solid fa-trash-can gold-icon text-xs"></i>
@@ -380,12 +384,12 @@
             <div id="chatMessages" class="flex-1 min-h-0 overflow-y-auto px-3.5 py-4 space-y-2.5 flex flex-col justify-start w-full"></div>
 
             <!-- Bottom Input Bar (Photo + PDF + Voice + Text) -->
-            <div id="chatInputBar" class="theme-surface border-t px-3 py-2.5 pb-safe hidden items-center shrink-0 z-20 w-full"></div>
+            <div id="chatInputBar" class="theme-surface px-3 py-2.5 pb-safe hidden items-center shrink-0 z-20 w-full"></div>
         </div>
     </div>
 
     <!-- Bottom 5-Item Navigation Bar -->
-    <nav id="bottomNavBar" class="fixed bottom-0 left-0 right-0 md:w-[375px] theme-surface border-t border-r flex justify-center items-center py-2.5 shrink-0 z-40">
+    <nav id="bottomNavBar" class="fixed bottom-0 left-0 right-0 md:w-[375px] theme-surface flex justify-center items-center py-2.5 shrink-0 z-40">
         <div class="grid grid-cols-5 items-center w-full px-1">
             <button type="button" onclick="switchTab('profile')" id="tabProfile" class="flex flex-col items-center justify-center space-y-1 py-0.5 cursor-pointer transition-transform hover:scale-105">
                 <i id="iconProfile" class="fa-regular fa-user gold-icon text-base"></i>
@@ -553,7 +557,7 @@
         let selectedCountryData = { flag: "🇧🇩", name: "Bangladesh", code: "880" };
         let userDetectedCountryName = "";
         let selectedDiscoverCountry = null;
-        let activeDeskId = CUSTOM_ORDER_DESK.id;
+        let activeDeskId = SUPPORT_TEAM_DESK.id;
 
         let generatedOtpCode = "", tempVerifyPhone = "", tempVerifyName = "", userDeviceIp = "Unknown";
         let existingCloudAccount = null;
@@ -774,13 +778,13 @@
 
         function renderAvatarBadge(name, avatarUrl, sizeClass = "w-10 h-10 text-sm", customIconClass = "") {
             if (customIconClass) {
-                return `<div class="${sizeClass} rounded-full bg-white/[0.07] border border-amber-400/20 flex items-center justify-center shrink-0 shadow-md"><i class="${customIconClass} gold-icon text-sm"></i></div>`;
+                return `<div class="${sizeClass} rounded-full bg-white/[0.07] flex items-center justify-center shrink-0 shadow-md"><i class="${customIconClass} gold-icon text-sm"></i></div>`;
             }
             const initial = (name || 'U').trim().charAt(0).toUpperCase();
             if (avatarUrl && avatarUrl.trim() !== '') {
                 return `<img src="${avatarUrl}" class="${sizeClass} rounded-full object-cover bg-black shrink-0 shadow-md">`;
             }
-            return `<div class="${sizeClass} rounded-full bg-white/[0.07] border border-amber-400/20 flex items-center justify-center shrink-0 shadow-md"><span class="font-extrabold gold-gradient-text select-none ${sizeClass.includes('text-3xl') ? 'text-3xl' : sizeClass.includes('text-xs') ? 'text-xs' : 'text-sm'}">${initial}</span></div>`;
+            return `<div class="${sizeClass} rounded-full bg-white/[0.07] flex items-center justify-center shrink-0 shadow-md"><span class="font-extrabold gold-gradient-text select-none ${sizeClass.includes('text-3xl') ? 'text-3xl' : sizeClass.includes('text-xs') ? 'text-xs' : 'text-sm'}">${initial}</span></div>`;
         }
 
         function renderChatHistoryList() {
@@ -788,35 +792,37 @@
             if (!listContainer) return;
 
             const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
-            const isCustomSelected = activeDeskId === CUSTOM_ORDER_DESK.id;
             const isSupportSelected = activeDeskId === SUPPORT_TEAM_DESK.id;
+            const isCustomSelected = activeDeskId === CUSTOM_ORDER_DESK.id;
 
-            const customDeskHtml = `
-                <div onclick="openChat('${CUSTOM_ORDER_DESK.phone}', '${CUSTOM_ORDER_DESK.name.replace(/'/g, "\\'")}', '', '${CUSTOM_ORDER_DESK.id}', '${CUSTOM_ORDER_DESK.iconClass}')"
-                    class="flex justify-between items-center px-4 py-3.5 rounded-2xl cursor-pointer transition ${isCustomSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
+            // 1st Line: Support Team
+            const supportDeskHtml = `
+                <div onclick="openChat('${SUPPORT_TEAM_DESK.phone}', '${SUPPORT_TEAM_DESK.name.replace(/'/g, "\\'")}', '', '${SUPPORT_TEAM_DESK.id}', '${SUPPORT_TEAM_DESK.iconClass}')"
+                    class="flex justify-between items-center px-4 py-3.5 rounded-2xl cursor-pointer transition ${isSupportSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
                     <div class="flex items-center space-x-3 min-w-0 flex-1">
-                        <div class="w-9 h-9 rounded-full bg-white/[0.07] border border-amber-400/20 flex items-center justify-center shrink-0">
-                            <i class="${CUSTOM_ORDER_DESK.iconClass} gold-icon text-sm"></i>
+                        <div class="w-9 h-9 rounded-full bg-white/[0.07] flex items-center justify-center shrink-0">
+                            <i class="${SUPPORT_TEAM_DESK.iconClass} gold-icon text-sm"></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs font-bold gold-gradient-text truncate">${CUSTOM_ORDER_DESK.name}</p>
-                            <p class="text-[10px] text-white/55 truncate">Direct Customization & Link Desk</p>
+                            <p class="text-xs font-bold gold-gradient-text truncate">${SUPPORT_TEAM_DESK.name}</p>
+                            <p class="text-[10px] text-white/55 truncate">24/7 Instant Admin Assistance</p>
                         </div>
                     </div>
                     <span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.06] shrink-0 ml-2">Live</span>
                 </div>
             `;
 
-            const supportDeskHtml = `
-                <div onclick="openChat('${SUPPORT_TEAM_DESK.phone}', '${SUPPORT_TEAM_DESK.name.replace(/'/g, "\\'")}', '', '${SUPPORT_TEAM_DESK.id}', '${SUPPORT_TEAM_DESK.iconClass}')"
-                    class="flex justify-between items-center px-4 py-3.5 my-2 rounded-2xl cursor-pointer transition ${isSupportSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
+            // 2nd Line: Custom Product & Order Desk
+            const customDeskHtml = `
+                <div onclick="openChat('${CUSTOM_ORDER_DESK.phone}', '${CUSTOM_ORDER_DESK.name.replace(/'/g, "\\'")}', '', '${CUSTOM_ORDER_DESK.id}', '${CUSTOM_ORDER_DESK.iconClass}')"
+                    class="flex justify-between items-center px-4 py-3.5 my-2 rounded-2xl cursor-pointer transition ${isCustomSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
                     <div class="flex items-center space-x-3 min-w-0 flex-1">
-                        <div class="w-9 h-9 rounded-full bg-white/[0.07] border border-amber-400/20 flex items-center justify-center shrink-0">
-                            <i class="${SUPPORT_TEAM_DESK.iconClass} gold-icon text-sm"></i>
+                        <div class="w-9 h-9 rounded-full bg-white/[0.07] flex items-center justify-center shrink-0">
+                            <i class="${CUSTOM_ORDER_DESK.iconClass} gold-icon text-sm"></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs font-bold gold-gradient-text truncate">${SUPPORT_TEAM_DESK.name}</p>
-                            <p class="text-[10px] text-white/55 truncate">24/7 Instant Admin Assistance</p>
+                            <p class="text-xs font-bold gold-gradient-text truncate">${CUSTOM_ORDER_DESK.name}</p>
+                            <p class="text-[10px] text-white/55 truncate">Direct Customization & Link Desk</p>
                         </div>
                     </div>
                     <span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.06] shrink-0 ml-2">Live</span>
@@ -854,8 +860,8 @@
 
             listContainer.innerHTML = `
                 <div class="p-1 space-y-2 pb-20">
-                    ${customDeskHtml}
                     ${supportDeskHtml}
+                    ${customDeskHtml}
                     ${userChatsHtml ? `
                     <div class="pt-2">
                         <h3 class="text-[10px] font-bold gold-gradient-text uppercase tracking-widest px-1 mb-1.5">Recent Chats</h3>
@@ -894,14 +900,14 @@
             const switchLabelEl = document.getElementById('quickDeskSwitchLabel');
 
             if (activeDeskId === CUSTOM_ORDER_DESK.id) {
-                if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span><span>Online • Direct Admin Response</span>`;
-                if (switchLabelEl) switchLabelEl.innerText = SUPPORT_TEAM_DESK.name;
+                if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block shrink-0"></span><span class="truncate">Online • Direct Custom Order Desk</span>`;
+                if (switchLabelEl) switchLabelEl.innerText = "Support Team";
             } else if (activeDeskId === SUPPORT_TEAM_DESK.id) {
-                if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span><span>Online • 24/7 Support Desk</span>`;
-                if (switchLabelEl) switchLabelEl.innerText = CUSTOM_ORDER_DESK.name;
+                if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block shrink-0"></span><span class="truncate">Online • 24/7 Support Team</span>`;
+                if (switchLabelEl) switchLabelEl.innerText = "Custom Order";
             } else {
-                if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span><span>Online</span>`;
-                if (switchLabelEl) switchLabelEl.innerText = CUSTOM_ORDER_DESK.name;
+                if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block shrink-0"></span><span class="truncate">Online</span>`;
+                if (switchLabelEl) switchLabelEl.innerText = "Support Team";
             }
 
             const avatarBox = document.getElementById('activeChatAvatarBox');
@@ -978,23 +984,56 @@
             if (!chatInputBar) return;
             chatInputBar.innerHTML = `
                 <div class="flex items-center w-full theme-input rounded-full px-2 py-1.5 space-x-1.5">
-                    <label class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Send Photo">
+                    <label id="photoUploadLabel" class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Send Photo">
                         <i class="fa-regular fa-image gold-icon text-sm"></i>
                         <input type="file" accept="image/*" multiple class="hidden" onchange="handleUniversalFileUpload(this)">
                     </label>
-                    <label class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Send PDF">
+                    <label id="pdfUploadLabel" class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Send PDF">
                         <i class="fa-regular fa-file-pdf gold-icon text-sm"></i>
                         <input type="file" accept=".pdf,application/pdf" multiple class="hidden" onchange="handleUniversalFileUpload(this)">
                     </label>
-                    <input type="text" id="messageInput" placeholder="Write a message..." onkeypress="if(event.key==='Enter') sendTextMessage()" class="flex-1 min-w-0 bg-transparent text-xs px-2 py-2 text-white">
-                    <button type="button" id="voiceRecordBtn" onclick="toggleVoiceRecording()" class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Voice Note">
+
+                    <!-- Live Up-Down Wave Animation Bar while Recording -->
+                    <div id="voiceWaveVisualizer" class="hidden flex-1 items-center justify-between px-3 py-1.5 rounded-full bg-white/[0.05]">
+                        <div class="flex items-center space-x-1">
+                            <span class="voice-wave-bar" style="animation-delay: 0.0s"></span>
+                            <span class="voice-wave-bar" style="animation-delay: 0.12s"></span>
+                            <span class="voice-wave-bar" style="animation-delay: 0.24s"></span>
+                            <span class="voice-wave-bar" style="animation-delay: 0.36s"></span>
+                            <span class="voice-wave-bar" style="animation-delay: 0.18s"></span>
+                            <span class="voice-wave-bar" style="animation-delay: 0.08s"></span>
+                            <span class="voice-wave-bar" style="animation-delay: 0.28s"></span>
+                            <span class="voice-wave-bar" style="animation-delay: 0.42s"></span>
+                        </div>
+                        <span id="voiceTimerLabel" class="text-[11px] font-bold gold-gradient-text ml-2 tabular-nums">0:00</span>
+                    </div>
+
+                    <input type="text" id="messageInput" placeholder="Write a message..." onkeypress="if(event.key==='Enter') handlePrimarySendAction()" class="flex-1 min-w-0 bg-transparent text-xs px-2 py-2 text-white">
+
+                    <button type="button" id="voiceRecordBtn" onclick="toggleVoiceRecording()" class="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center cursor-pointer shrink-0 transition" title="Record / Send Voice">
                         <i id="voiceRecordIcon" class="fa-solid fa-microphone gold-icon text-sm"></i>
                     </button>
-                    <button type="button" id="sendBtn" onclick="sendTextMessage()" class="shimmer-box w-9 h-9 gold-btn rounded-full flex items-center justify-center cursor-pointer shrink-0">
+                    <button type="button" id="sendBtn" onclick="handlePrimarySendAction()" class="shimmer-box w-9 h-9 gold-btn rounded-full flex items-center justify-center cursor-pointer shrink-0" title="Send">
                         <i class="fa-solid fa-paper-plane text-xs"></i>
                     </button>
                 </div>
             `;
+        }
+
+        function handlePrimarySendAction() {
+            if (isRecordingVoice) {
+                toggleVoiceRecording();
+            } else {
+                sendTextMessage();
+            }
+        }
+
+        function formatMessageTextWithLinks(rawText) {
+            const escaped = escapeHtml(rawText);
+            return escaped.replace(
+                /(https?:\/\/[^\s<]+)/gi,
+                (match) => `<a href="${match}" target="_blank" rel="noopener noreferrer" class="underline gold-gradient-text font-semibold break-all">${match}</a>`
+            );
         }
 
         function triggerPushAlert(title, body, senderPhone) {
@@ -1046,20 +1085,15 @@
                     const existing = localMessageStore[chatPartner].find(m => String(m.id) === msgId);
 
                     if (!existing) {
-                        const rawTxt = item.message_text || '';
-                        const urlMatch = rawTxt.match(/https?:\/\/[^\s)]+/i);
-                        const skuMatch = rawTxt.match(/\[SKU:\s*([^\]]+)\]/i);
                         const msgObj = {
                             id: msgId,
                             phone_number: sender,
-                            message_text: rawTxt,
+                            message_text: item.message_text || '',
                             media_url: item.media_url || '',
                             type: msgType,
                             product_ref: msgType === 'product_ref' ? {
-                                title: rawTxt.replace(/\[SKU:\s*[^\]]+\]\s*/i, '').replace(urlMatch ? urlMatch[0] : '', '').trim(),
-                                sku: skuMatch ? skuMatch[1] : (urlMatch ? extractSkuFromUrl(urlMatch[0]) : ''),
-                                image: item.media_url || '',
-                                url: urlMatch ? urlMatch[0] : ''
+                                title: item.message_text || '',
+                                image: item.media_url || ''
                             } : undefined,
                             status: 'delivered',
                             timestamp: item.timestamp ? Number(item.timestamp) : (item.created_at ? new Date(item.created_at).getTime() : Date.now())
@@ -1068,7 +1102,7 @@
                         hasNew = true;
                         if (sender !== me) {
                             if (activePeer && chatPartner === activePeer) hasNewForActive = true;
-                            else triggerPushAlert('New Reply', msgObj.type === 'text' ? msgObj.message_text : `New ${msgObj.type}`, sender);
+                            else triggerPushAlert('New Message', msgObj.type === 'text' ? msgObj.message_text : `New ${msgObj.type}`, sender);
                         }
                     } else if (existing.status !== 'delivered') {
                         existing.status = 'delivered';
@@ -1094,7 +1128,7 @@
 
         async function sendTextMessage() {
             if (!window.currentActiveRecipient) {
-                openChat(CUSTOM_ORDER_DESK.phone, CUSTOM_ORDER_DESK.name, '', CUSTOM_ORDER_DESK.id, CUSTOM_ORDER_DESK.iconClass);
+                openChat(SUPPORT_TEAM_DESK.phone, SUPPORT_TEAM_DESK.name, '', SUPPORT_TEAM_DESK.id, SUPPORT_TEAM_DESK.iconClass);
             }
             const inp = document.getElementById('messageInput');
             const text = inp ? inp.value.trim() : '';
@@ -1122,21 +1156,39 @@
             } catch (e) {}
         }
 
+        function resetVoiceRecordingUI() {
+            const micBtn = document.getElementById('voiceRecordBtn');
+            const micIcon = document.getElementById('voiceRecordIcon');
+            const msgInp = document.getElementById('messageInput');
+            const waveBox = document.getElementById('voiceWaveVisualizer');
+            const photoLbl = document.getElementById('photoUploadLabel');
+            const pdfLbl = document.getElementById('pdfUploadLabel');
+
+            if (waveBox) { waveBox.classList.add('hidden'); waveBox.classList.remove('flex'); }
+            if (msgInp) { msgInp.classList.remove('hidden'); msgInp.placeholder = "Write a message..."; msgInp.disabled = false; }
+            if (photoLbl) photoLbl.classList.remove('hidden');
+            if (pdfLbl) pdfLbl.classList.remove('hidden');
+            if (micBtn) micBtn.classList.remove('bg-rose-500/20', 'animate-pulse');
+            if (micIcon) { micIcon.className = 'fa-solid fa-microphone gold-icon text-sm'; }
+        }
+
         async function toggleVoiceRecording() {
             if (!window.currentActiveRecipient) {
-                openChat(CUSTOM_ORDER_DESK.phone, CUSTOM_ORDER_DESK.name, '', CUSTOM_ORDER_DESK.id, CUSTOM_ORDER_DESK.iconClass);
+                openChat(SUPPORT_TEAM_DESK.phone, SUPPORT_TEAM_DESK.name, '', SUPPORT_TEAM_DESK.id, SUPPORT_TEAM_DESK.iconClass);
             }
             const micBtn = document.getElementById('voiceRecordBtn');
             const micIcon = document.getElementById('voiceRecordIcon');
             const msgInp = document.getElementById('messageInput');
+            const waveBox = document.getElementById('voiceWaveVisualizer');
+            const timerLbl = document.getElementById('voiceTimerLabel');
+            const photoLbl = document.getElementById('photoUploadLabel');
+            const pdfLbl = document.getElementById('pdfUploadLabel');
 
             if (isRecordingVoice && mediaRecorder) {
                 mediaRecorder.stop();
                 isRecordingVoice = false;
                 clearInterval(voiceRecordTimer);
-                if (msgInp) { msgInp.placeholder = "Write a message..."; msgInp.disabled = false; }
-                if (micBtn) micBtn.classList.remove('bg-red-600', 'text-white', 'animate-pulse');
-                if (micIcon) { micIcon.className = 'fa-solid fa-microphone gold-icon text-sm'; }
+                resetVoiceRecordingUI();
                 return;
             }
 
@@ -1174,13 +1226,20 @@
                 mediaRecorder.start();
                 isRecordingVoice = true;
                 voiceSeconds = 0;
-                if (msgInp) { msgInp.value = ""; msgInp.placeholder = "Recording 0:00..."; msgInp.disabled = true; }
+
+                if (msgInp) { msgInp.value = ""; msgInp.classList.add('hidden'); }
+                if (photoLbl) photoLbl.classList.add('hidden');
+                if (pdfLbl) pdfLbl.classList.add('hidden');
+                if (waveBox) { waveBox.classList.remove('hidden'); waveBox.classList.add('flex'); }
+                if (timerLbl) timerLbl.textContent = "0:00";
+
                 voiceRecordTimer = setInterval(() => {
                     voiceSeconds++;
-                    if (msgInp) msgInp.placeholder = `Recording ${Math.floor(voiceSeconds / 60)}:${String(voiceSeconds % 60).padStart(2, '0')}...`;
+                    if (timerLbl) timerLbl.textContent = `${Math.floor(voiceSeconds / 60)}:${String(voiceSeconds % 60).padStart(2, '0')}`;
                 }, 1000);
-                if (micBtn) micBtn.classList.add('bg-red-600', 'text-white', 'animate-pulse');
-                if (micIcon) { micIcon.className = 'fa-solid fa-stop text-sm'; }
+
+                if (micBtn) micBtn.classList.add('bg-rose-500/20', 'animate-pulse');
+                if (micIcon) { micIcon.className = 'fa-solid fa-paper-plane pink-icon text-sm'; }
             } catch (err) { showToast("Microphone access denied", true); }
         }
 
@@ -1188,14 +1247,14 @@
             const files = fileInputElem.files;
             if (!files || files.length === 0) return;
             if (!window.currentActiveRecipient) {
-                openChat(CUSTOM_ORDER_DESK.phone, CUSTOM_ORDER_DESK.name, '', CUSTOM_ORDER_DESK.id, CUSTOM_ORDER_DESK.iconClass);
+                openChat(SUPPORT_TEAM_DESK.phone, SUPPORT_TEAM_DESK.name, '', SUPPORT_TEAM_DESK.id, SUPPORT_TEAM_DESK.iconClass);
             }
 
             for (const file of Array.from(files)) {
                 let fileType = '';
                 if (file.type.startsWith('image/')) fileType = 'image';
                 else if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) fileType = 'pdf';
-                else { showToast("Only photo or PDF files are supported", true); continue; }
+                else { showToast("Only image or PDF files are supported", true); continue; }
 
                 try {
                     let finalDataUrl = '';
@@ -1214,7 +1273,7 @@
                     const key = normPhone(window.currentActiveRecipient.phone);
                     if (!localMessageStore[key]) localMessageStore[key] = [];
                     const msgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-                    const msg = { id: msgId, phone_number: me, message_text: '', media_url: finalDataUrl, type: fileType, status: 'sending', timestamp: Date.now() };
+                    const msg = { id: msgId, phone_number: me, message_text: fileType === 'pdf' ? 'PDF Document' : file.name, media_url: finalDataUrl, type: fileType, status: 'sending', timestamp: Date.now() };
                     localMessageStore[key].push(msg);
                     loadMessages();
                     persistMessages();
@@ -1222,7 +1281,7 @@
                     const res = await fetch('/api/chat?action=send_chat_message', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ id: msgId, sender_phone: me, receiver_phone: key, message_text: '', media_url: finalDataUrl, message_type: fileType, timestamp: msg.timestamp })
+                        body: JSON.stringify({ id: msgId, sender_phone: me, receiver_phone: key, message_text: msg.message_text, media_url: finalDataUrl, message_type: fileType, timestamp: msg.timestamp })
                     });
                     if (res.ok) { msg.status = 'delivered'; persistMessages(); loadMessages(); }
                 } catch (err) { showToast("Failed to send file", true); }
@@ -1240,13 +1299,13 @@
             const modal = document.createElement('div');
             modal.id = 'mediaLightboxModal';
             modal.className = 'fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4';
-            const viewerContent = (msg.type === 'image' || msg.type === 'product_ref')
+            const viewerContent = msg.type === 'image'
                 ? `<img src="${msg.media_url}" class="max-w-full max-h-[82vh] rounded-2xl object-contain mx-auto shadow-2xl">`
                 : `<iframe src="${msg.media_url}" class="w-full h-[82vh] rounded-2xl bg-white shadow-2xl"></iframe>`;
 
             modal.innerHTML = `
                 <div class="flex items-center justify-end py-2">
-                    <button onclick="document.getElementById('mediaLightboxModal').remove()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition"><i class="fa-solid fa-xmark"></i></button>
+                    <button onclick="document.getElementById('mediaLightboxModal').remove()" class="w-9 h-9 rounded-full bg-rose-500/20 hover:bg-rose-500/35 text-pink-300 flex items-center justify-center cursor-pointer transition"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div class="flex-1 flex items-center justify-center overflow-hidden my-2">${viewerContent}</div>
                 <div class="flex items-center justify-center space-x-3 pb-4">
@@ -1288,7 +1347,7 @@
                 loadMessages();
                 if (activeTabName === 'chat') renderChatHistoryList();
             }
-            showToast("Deleted");
+            showToast("Message deleted");
             try {
                 await fetch('/api/chat?action=delete_message', {
                     method: 'POST',
@@ -1309,11 +1368,11 @@
             modal.className = 'fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4';
             modal.innerHTML = `
                 <div class="theme-card rounded-3xl p-5 w-full max-w-xs text-center space-y-4">
-                    <i class="fa-solid fa-trash-can text-2xl gold-icon"></i>
+                    <i class="fa-solid fa-trash-can text-2xl text-rose-500"></i>
                     <h4 class="text-sm font-bold text-white">Clear Chat History?</h4>
                     <div class="flex space-x-2 pt-1">
                         <button onclick="document.getElementById('allDeleteConfirmModal').remove()" class="flex-1 py-2.5 rounded-2xl bg-white/10 text-gray-200 text-xs font-semibold cursor-pointer">Cancel</button>
-                        <button onclick="confirmDeleteAllChat()" class="flex-1 py-2.5 rounded-2xl gold-btn text-xs font-bold cursor-pointer">Clear All</button>
+                        <button onclick="confirmDeleteAllChat()" class="flex-1 py-2.5 rounded-2xl bg-rose-600 text-white text-xs font-bold cursor-pointer">Clear All</button>
                     </div>
                 </div>`;
             document.body.appendChild(modal);
@@ -1332,13 +1391,6 @@
             showToast("Chat cleared");
         }
 
-        function formatMessageTextWithLinks(text) {
-            const escaped = escapeHtml(text || '');
-            return escaped.replace(/(https?:\/\/[^\s<]+)/gi, (url) => {
-                return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="underline text-amber-300 hover:text-amber-200 break-all">${url}</a>`;
-            });
-        }
-
         function loadMessages() {
             const container = document.getElementById('chatMessages');
             if (!container || !window.currentActiveRecipient) return;
@@ -1348,12 +1400,11 @@
             if (msgs.length === 0) {
                 const isCustom = activeDeskId === CUSTOM_ORDER_DESK.id;
                 container.innerHTML = `
-                    <div class="m-auto text-center space-y-2.5 px-6 max-w-xs">
-                        <div class="shimmer-box w-14 h-14 rounded-full bg-white/[0.06] border border-amber-400/20 flex items-center justify-center mx-auto shadow-xl">
+                    <div class="m-auto text-center space-y-3 px-6 max-w-xs">
+                        <div class="shimmer-box w-14 h-14 rounded-full bg-white/[0.06] flex items-center justify-center mx-auto shadow-xl">
                             <i class="${isCustom ? CUSTOM_ORDER_DESK.iconClass : SUPPORT_TEAM_DESK.iconClass} gold-icon text-xl"></i>
                         </div>
                         <p class="text-sm font-bold gold-gradient-text">${escapeHtml(window.currentActiveRecipient.name)}</p>
-                        <p class="text-[11px] text-white/55">Send your message, photo, voice note or PDF for instant assistance.</p>
                     </div>`;
                 return;
             }
@@ -1361,15 +1412,15 @@
             container.innerHTML = msgs.map(m => {
                 const isMe = normPhone(m.phone_number) === normPhone(getActiveProfile().phone);
                 const timeStr = new Date(m.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                const tickHtml = isMe ? (m.status === 'delivered' ? `<span class="text-[8px] text-amber-300 font-bold leading-none">✓✓</span>` : `<span class="text-[8px] text-white/40 leading-none">✓</span>`) : '';
+                const tickHtml = isMe ? (m.status === 'delivered' ? `<span class="text-[8px] text-amber-300 font-bold leading-none">✓✓</span>` : `<span class="text-[8px] text-white/45 leading-none">✓</span>`) : '';
 
-                // Single-line compact top metadata bar (Time + Tick + Delete) so main text never wraps awkwardly
+                // Single-line compact top metadata bar with Pink/Red Delete Cross
                 const topMetaRow = `
                     <div class="flex items-center justify-end space-x-1.5 mb-1 leading-none whitespace-nowrap">
                         <span class="text-[8px] text-white/45 tracking-tight">${escapeHtml(timeStr)}</span>
                         ${tickHtml}
                         <button type="button" onclick="event.stopPropagation(); deleteSingleMessage('${escapeHtml(m.id)}')"
-                            class="w-3.5 h-3.5 rounded-full hover:bg-white/10 text-white/40 hover:text-amber-300 flex items-center justify-center cursor-pointer transition"
+                            class="w-3.5 h-3.5 rounded-full bg-rose-500/15 hover:bg-rose-500/30 text-pink-400 hover:text-rose-300 flex items-center justify-center cursor-pointer transition"
                             title="Delete">
                             <i class="fa-solid fa-xmark text-[8px]"></i>
                         </button>
@@ -1386,14 +1437,13 @@
                     const pUrl = ref.url || '';
                     contentHtml = `
                         <div class="product-ref-card rounded-xl p-2 space-y-1.5 min-w-[190px] max-w-[240px]">
-                            ${pImg ? `<img src="${escapeHtml(pImg)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-lg w-full h-32 object-cover cursor-pointer border border-amber-400/20 bg-black/50">` : ''}
+                            ${pImg ? `<img src="${escapeHtml(pImg)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-lg w-full h-32 object-cover cursor-pointer bg-black/50">` : ''}
                             ${pSku ? `<span class="inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400/15 text-amber-300">SKU: ${escapeHtml(pSku)}</span>` : ''}
                             ${pTitle ? `<p class="text-xs font-semibold text-white leading-snug">${escapeHtml(pTitle)}</p>` : ''}
                             ${pUrl ? `<a href="${escapeHtml(pUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1 text-[10px] font-semibold gold-gradient-text hover:underline"><i class="fa-solid fa-link text-[9px] gold-icon"></i><span class="truncate max-w-[190px]">${escapeHtml(pUrl)}</span></a>` : ''}
                         </div>
                     `;
                 } else if (m.media_url && m.type === 'image') {
-                    // Clean photo without any extra title/filename
                     contentHtml = `
                         <img src="${escapeHtml(m.media_url)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-xl w-full max-w-[235px] max-h-60 object-cover cursor-pointer transition hover:opacity-95">
                     `;
@@ -1402,23 +1452,20 @@
                         <audio src="${escapeHtml(m.media_url)}" controls class="luxury-audio w-full min-w-[205px]"></audio>
                     `;
                 } else if (m.media_url && m.type === 'pdf') {
-                    // Clean PDF card without raw filename clutter
                     contentHtml = `
-                        <div onclick="openMediaLightbox('${escapeHtml(m.id)}')" class="flex items-center space-x-2.5 px-3 py-2 rounded-xl bg-black/40 hover:bg-black/60 border border-amber-400/25 cursor-pointer transition">
-                            <div class="w-8 h-8 rounded-lg bg-amber-400/15 flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-file-pdf gold-icon text-sm"></i>
-                            </div>
+                        <div onclick="openMediaLightbox('${escapeHtml(m.id)}')" class="flex items-center space-x-2.5 py-1 px-1.5 rounded-xl hover:bg-white/[0.04] cursor-pointer transition">
+                            <i class="fa-solid fa-file-pdf pink-icon text-lg shrink-0"></i>
                             <span class="text-xs font-semibold gold-gradient-text whitespace-nowrap">PDF Document</span>
-                            <i class="fa-solid fa-eye text-[10px] text-white/60 ml-1"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-white/55"></i>
                         </div>
                     `;
                 }
 
                 return `
-                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} my-0.5 px-1 select-none group msg-animate"
+                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} my-1 px-1 select-none msg-animate"
                      ontouchstart="handleMsgTouchStart('${escapeHtml(m.id)}', event)" ontouchend="handleMsgTouchEnd()"
                      onmousedown="handleMsgTouchStart('${escapeHtml(m.id)}', event)" onmouseup="handleMsgTouchEnd()" onmouseleave="handleMsgTouchEnd()">
-                    <div class="max-w-[82%] sm:max-w-[68%] px-3 py-2 rounded-2xl ${isMe ? 'chat-bubble-me rounded-br-sm' : 'chat-bubble-them rounded-bl-sm'} transition">
+                    <div class="max-w-[82%] sm:max-w-[70%] px-3.5 py-2 rounded-2xl ${isMe ? 'chat-bubble-me rounded-br-sm' : 'chat-bubble-them rounded-bl-sm'} transition">
                         ${topMetaRow}
                         ${contentHtml}
                     </div>
@@ -1788,12 +1835,12 @@
 
             const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
             const realUsers = allUsers.filter(u => normPhone(u.phone).startsWith(countryObj.code));
-
-            const usersHtml = realUsers.length > 0
+                    const usersHtml = realUsers.length > 0
                 ? realUsers.map(c => {
                     const isOnline = c.isOnline === true || c.isOnline === 1;
                     const avatarHtml = renderAvatarBadge(c.name, c.avatar, "w-10 h-10 text-sm");
                     const safeName = c.name.replace(/'/g, "\\'");
+                    const upperUsername = String(c.username || 'MEMBER').toUpperCase();
                     return `
                     <div class="flex justify-between items-center px-3.5 py-3 my-1.5 hover:bg-white/[0.07] rounded-2xl theme-card cursor-pointer transition" onclick="openChat('${c.phone}', '${safeName}', '${c.avatar || ''}', 'user_${c.phone}')">
                         <div class="flex items-center space-x-3 flex-1 min-w-0">
@@ -1806,7 +1853,7 @@
                                     <span class="text-xs font-semibold gold-gradient-text truncate">${escapeHtml(c.name)}</span>
                                     <span class="text-sm emoji-flag shrink-0">${countryObj.flag}</span>
                                 </div>
-                                <p class="text-[10px] text-white/55 truncate">@${escapeHtml(c.username || 'member')}</p>
+                                <p class="text-[10px] text-white/60 font-semibold tracking-wider truncate">@${escapeHtml(upperUsername)}</p>
                             </div>
                         </div>
                         <i class="fa-regular fa-comment-dots gold-icon text-sm shrink-0"></i>
@@ -1815,9 +1862,9 @@
                 : `
                 <div class="p-5 rounded-2xl theme-card text-center space-y-3">
                     <p class="text-xs text-white/75">Direct support is available 24/7 for ${escapeHtml(countryObj.name)}.</p>
-                    <button onclick="openChat('${CUSTOM_ORDER_DESK.phone}', '${CUSTOM_ORDER_DESK.name.replace(/'/g, "\\'")}', '', '${CUSTOM_ORDER_DESK.id}', '${CUSTOM_ORDER_DESK.iconClass}')"
+                    <button onclick="openChat('${SUPPORT_TEAM_DESK.phone}', '${SUPPORT_TEAM_DESK.name.replace(/'/g, "\\'")}', '', '${SUPPORT_TEAM_DESK.id}', '${SUPPORT_TEAM_DESK.iconClass}')"
                         class="shimmer-box px-4 py-2.5 rounded-xl gold-btn text-xs font-extrabold cursor-pointer">
-                        Chat with Official Desk
+                        Chat with Support Team
                     </button>
                 </div>`;
 
@@ -1847,7 +1894,7 @@
 
             const profile = getActiveProfile();
             const displayName = profile.name || 'User';
-            const username = profile.username || ('user_' + normPhone(profile.phone));
+            const username = (profile.username || ('user_' + normPhone(profile.phone))).toUpperCase();
             const avatarUrl = profile.avatar || '';
             const countryInfo = getCountryInfo(profile.phone);
             const avatarHtml = renderAvatarBadge(displayName, avatarUrl, "w-20 h-20 text-3xl mx-auto");
@@ -1978,16 +2025,23 @@
 
             switchTab('chat');
 
-            openChat(
-                CUSTOM_ORDER_DESK.phone,
-                CUSTOM_ORDER_DESK.name,
-                '',
-                CUSTOM_ORDER_DESK.id,
-                CUSTOM_ORDER_DESK.iconClass
-            );
-
             if (incomingProductContext) {
+                openChat(
+                    CUSTOM_ORDER_DESK.phone,
+                    CUSTOM_ORDER_DESK.name,
+                    '',
+                    CUSTOM_ORDER_DESK.id,
+                    CUSTOM_ORDER_DESK.iconClass
+                );
                 await dispatchProductCustomizationToDesk(incomingProductContext);
+            } else {
+                openChat(
+                    SUPPORT_TEAM_DESK.phone,
+                    SUPPORT_TEAM_DESK.name,
+                    '',
+                    SUPPORT_TEAM_DESK.id,
+                    SUPPORT_TEAM_DESK.iconClass
+                );
             }
 
             await fetchCloudContacts();
