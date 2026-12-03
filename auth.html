@@ -256,7 +256,7 @@
         <aside id="adminSidebar" class="w-full md:w-[390px] theme-surface flex flex-col shrink-0 z-20 h-full min-h-0">
 
             <!-- Primary Two Desks Switcher: Custom Order (666666) & Support Team (999999) -->
-            <div id="primaryTwoDesksBar" class="grid grid-cols-2 gap-2 px-3 pt-3 pb-1.5 shrink-0">
+            <div id="primaryTwoDesksBar" class="grid grid-cols-2 gap-2 px-3 pt-3 pb-2 shrink-0">
                 <button
                     type="button"
                     id="quickDeskCustomBtn"
@@ -276,9 +276,6 @@
                     <span class="truncate">Support Team</span>
                 </button>
             </div>
-
-            <!-- Desk Category Selector -->
-            <div id="deskFilterBar" class="flex items-center space-x-1.5 overflow-x-auto px-3 py-2 shrink-0"></div>
 
             <!-- View Mode Tabs -->
             <div class="grid grid-cols-2 gap-2 px-3 pb-2 shrink-0">
@@ -396,18 +393,10 @@
     <script>
         const ADMIN_DESKS = [
             { id: "custom", label: "Custom Order", code: "666666", icon: "fa-solid fa-wand-magic-sparkles" },
-            { id: "global", label: "Support Team", code: "999999", icon: "fa-solid fa-headset" },
-            { id: "all", label: "All", code: "", icon: "fa-solid fa-layer-group" },
-            { id: "seller_affiliate", label: "Seller & Affiliate", code: "999999", icon: "fa-solid fa-handshake" },
-            { id: "asia", label: "Asia", code: "666666", icon: "fa-solid fa-earth-asia" },
-            { id: "europe", label: "Europe", code: "555555", icon: "fa-solid fa-earth-europe" },
-            { id: "north_america", label: "N. America", code: "444444", icon: "fa-solid fa-earth-americas" },
-            { id: "south_america", label: "S. America", code: "333333", icon: "fa-solid fa-earth-americas" },
-            { id: "africa", label: "Africa", code: "222222", icon: "fa-solid fa-earth-africa" },
-            { id: "oceania", label: "Oceania", code: "111111", icon: "fa-solid fa-earth-oceania" }
+            { id: "global", label: "Support Team", code: "999999", icon: "fa-solid fa-headset" }
         ];
 
-        const DESK_PHONES = new Set(["999999", "666666", "555555", "444444", "333333", "222222", "111111"]);
+        const DESK_PHONES = new Set(["666666", "999999"]);
         const ADMIN_ACCESS_KEY = "rorraxy2026";
         const STORAGE_UNLOCK_KEY = "rorraxy_admin_unlocked";
 
@@ -525,10 +514,10 @@
         }
 
         function updateDeskSwitcherVisuals() {
-            const deskObj = ADMIN_DESKS.find((d) => d.id === selectedDeskId);
+            const deskObj = ADMIN_DESKS.find((d) => d.id === selectedDeskId) || ADMIN_DESKS[0];
             const headerLabel = document.getElementById("activeDeskHeaderLabel");
             if (headerLabel && deskObj) {
-                headerLabel.textContent = deskObj.code ? `${deskObj.label} • +${deskObj.code}` : "All Desks • Live";
+                headerLabel.textContent = `${deskObj.label} • +${deskObj.code}`;
             }
 
             const customBtn = document.getElementById("quickDeskCustomBtn");
@@ -553,28 +542,6 @@
         }
 
         function renderDeskFilterBar() {
-            const bar = document.getElementById("deskFilterBar");
-            if (!bar) return;
-
-            bar.innerHTML = ADMIN_DESKS.map((desk) => {
-                const isSelected = desk.id === selectedDeskId;
-                const btnClasses = isSelected
-                    ? "bg-white/10 pink-gradient-text"
-                    : "bg-white/[0.05] gold-gradient-text hover:bg-white/10";
-                const iconClasses = isSelected ? "pink-icon" : "gold-icon";
-
-                return `
-                    <button
-                        type="button"
-                        onclick="selectAdminDesk('${desk.id}')"
-                        class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 cursor-pointer transition ${btnClasses}"
-                    >
-                        <i class="${desk.icon} ${iconClasses} text-[10px]"></i>
-                        <span>${escapeText(desk.label)}</span>
-                    </button>
-                `;
-            }).join("");
-
             updateDeskSwitcherVisuals();
         }
 
@@ -648,32 +615,14 @@
         }
 
         function messageMatchesSelectedDesk(msg) {
-            if (selectedDeskId === "all") return true;
             const sender = cleanNum(msg.sender_phone);
             const receiver = cleanNum(msg.receiver_phone);
-            const deskObj = ADMIN_DESKS.find((d) => d.id === selectedDeskId);
-            if (!deskObj) return true;
-
+            const deskObj = ADMIN_DESKS.find((d) => d.id === selectedDeskId) || ADMIN_DESKS[0];
             const involvedDeskCode = DESK_PHONES.has(sender)
                 ? sender
                 : (DESK_PHONES.has(receiver) ? receiver : "");
 
-            if (selectedDeskId === "custom") {
-                return involvedDeskCode === "666666";
-            }
-
-            if (deskObj.code && involvedDeskCode !== deskObj.code) return false;
-
-            if (
-                selectedDeskId === "seller_affiliate" ||
-                selectedDeskId === "global"
-            ) {
-                if (involvedDeskCode !== "999999") return false;
-                const category = detectDeskCategoryFromText(msg.message_text, involvedDeskCode);
-                if (selectedDeskId === "seller_affiliate") return category === "seller_affiliate";
-                return true;
-            }
-            return true;
+            return involvedDeskCode === deskObj.code;
         }
 
         async function syncAdminData(showSpin = false) {
