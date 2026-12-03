@@ -315,16 +315,24 @@
     <script>
         const VAPID_PUBLIC_KEY = 'BCBiWUjGgLLCZe0Ft--JrJLyFPFqsSVfu9dsCQDN1bG2_wT4TBFq7s1SvHPPRKhTGUMGpA2QAQJ29K2fEdabU6Q';
 
+        /**
+         * Support desks aligned with user preferences:
+         * - Brand name always lowercase ("rorraxy")
+         * - "Global Support" without "Rorraxy" prefix
+         * - "24/7" and "Custom" rendered in pink gradient
+         * - Seller & Affiliate uses a dedicated badge/logo instead of "Support"
+         * - Continents display matching flag/emblem on the side without redundant sub-text
+         */
         const RORRAXY_SUPPORT_DESKS = [
-            { phone: "999999", name: "Rorraxy Global Support", tag: "24/7", iconClass: "fa-solid fa-headset", sub: "+999999" },
-            { phone: "999999", name: "Custom Product & Order Desk", tag: "Custom", iconClass: "fa-solid fa-wand-magic-sparkles", sub: "+999999" },
-            { phone: "999999", name: "Seller & Affiliate Support", tag: "Support", iconClass: "fa-solid fa-handshake", sub: "+999999" },
-            { phone: "666666", name: "Asia Support", tag: "Asia", iconClass: "fa-solid fa-earth-asia", sub: "+666666" },
-            { phone: "555555", name: "Europe Support", tag: "Europe", iconClass: "fa-solid fa-earth-europe", sub: "+555555" },
-            { phone: "444444", name: "North America Support", tag: "N. America", iconClass: "fa-solid fa-earth-americas", sub: "+444444" },
-            { phone: "333333", name: "South America Support", tag: "S. America", iconClass: "fa-solid fa-earth-americas", sub: "+333333" },
-            { phone: "222222", name: "Africa Support", tag: "Africa", iconClass: "fa-solid fa-earth-africa", sub: "+222222" },
-            { phone: "111111", name: "Oceania Support", tag: "Oceania", iconClass: "fa-solid fa-earth-oceania", sub: "+111111" }
+            { phone: "999999", name: "Global Support", tag: "24/7", tagPink: true, iconClass: "fa-solid fa-headset", sub: "" },
+            { phone: "999999", name: "Custom Product & Order Desk", tag: "Custom", tagPink: true, iconClass: "fa-solid fa-wand-magic-sparkles", sub: "" },
+            { phone: "999999", name: "Seller & Affiliate", tag: "", tagPink: false, isSellerLogo: true, iconClass: "fa-solid fa-store", sub: "" },
+            { phone: "666666", name: "Asia", flag: "🌏", tagPink: false, iconClass: "fa-solid fa-earth-asia", sub: "" },
+            { phone: "555555", name: "Europe", flag: "🇪🇺", tagPink: false, iconClass: "fa-solid fa-earth-europe", sub: "" },
+            { phone: "444444", name: "North America", flag: "🇺🇸", tagPink: false, iconClass: "fa-solid fa-earth-americas", sub: "" },
+            { phone: "333333", name: "South America", flag: "🇧🇷", tagPink: false, iconClass: "fa-solid fa-earth-americas", sub: "" },
+            { phone: "222222", name: "Africa", flag: "🌍", tagPink: false, iconClass: "fa-solid fa-earth-africa", sub: "" },
+            { phone: "111111", name: "Oceania", flag: "🇦🇺", tagPink: false, iconClass: "fa-solid fa-earth-oceania", sub: "" }
         ];
 
         const GLOBAL_COUNTRIES = [
@@ -1030,16 +1038,24 @@
                 const lastMsg = msgs[msgs.length - 1];
                 const subLine = lastMsg ? escapeHtml(lastMsg.message_text || 'Media') : desk.sub;
 
+                const rightSideHtml = desk.isSellerLogo
+                    ? `<span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center shrink-0 ml-2"><i class="fa-solid fa-gem pink-icon text-[11px]"></i></span>`
+                    : desk.flag
+                        ? `<span class="text-base emoji-flag shrink-0 ml-2">${desk.flag}</span>`
+                        : desk.tag
+                            ? `<span class="text-[9px] ${desk.tagPink ? 'pink-gradient-text' : 'gold-gradient-text'} font-bold shrink-0 ml-2">${desk.tag}</span>`
+                            : '';
+
                 return `
                 <div onclick="openChat('${desk.phone}', '${safeName}', '')" class="flex justify-between items-center px-3.5 py-3 my-1.5 hover:bg-white/10 rounded-2xl theme-card cursor-pointer transition">
                     <div class="flex items-center space-x-3 min-w-0 flex-1">
                         <i class="${desk.iconClass} gold-icon text-lg shrink-0 w-6 text-center"></i>
                         <div class="min-w-0 flex-1">
                             <p class="text-xs font-bold gold-gradient-text truncate">${desk.name}</p>
-                            <p class="text-[10px] text-gray-400 truncate mt-0.5">${subLine}</p>
+                            ${subLine ? `<p class="text-[10px] text-gray-400 truncate mt-0.5">${subLine}</p>` : ''}
                         </div>
                     </div>
-                    <span class="text-[9px] gold-gradient-text font-bold shrink-0 ml-2">${desk.tag}</span>
+                    ${rightSideHtml}
                 </div>`;
             }).join('');
 
@@ -1076,7 +1092,7 @@
                 <div class="p-1.5 space-y-3 pb-20">
                     <div>
                         <div class="flex items-center justify-between px-1 mb-1.5">
-                            <h3 class="text-[11px] font-bold gold-gradient-text uppercase tracking-wider">Rorraxy Support</h3>
+                            <h3 class="text-[11px] font-bold gold-gradient-text uppercase tracking-wider">rorraxy support</h3>
                             <span class="text-[9px] text-emerald-400 font-semibold">● Live</span>
                         </div>
                         ${supportHtml}
