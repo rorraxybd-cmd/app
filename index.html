@@ -20,60 +20,21 @@
     <style>
         :root {
             --bg-main: #030407;
-            --surface: rgba(10, 13, 19, 0.88);
-            --card: rgba(16, 20, 29, 0.78);
+            --surface: rgba(10, 13, 19, 0.90);
+            --card: rgba(16, 20, 29, 0.80);
             --gold-gradient: linear-gradient(135deg, #F5D061 0%, #FFF3B8 32%, #D4AF37 64%, #FCE694 86%, #AA771C 100%);
-            --gold-soft-surface: linear-gradient(135deg, rgba(245, 208, 97, 0.16) 0%, rgba(212, 175, 55, 0.05) 100%);
+            --gold-soft-surface: linear-gradient(135deg, rgba(245, 208, 97, 0.18) 0%, rgba(212, 175, 55, 0.06) 100%);
             --pink-gradient: linear-gradient(135deg, #F472B6 0%, #EC4899 50%, #DB2777 100%);
         }
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-            outline: none !important;
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-main);
-            color: #F8FAFC;
-            margin: 0;
-            padding: 0;
-            -webkit-font-smoothing: antialiased;
-        }
-        input, textarea {
-            color: #FFFFFF !important;
-            caret-color: #F5D061;
-        }
-        input::placeholder, textarea::placeholder {
-            color: rgba(255, 255, 255, 0.30) !important;
-            opacity: 1 !important;
-            font-weight: 300;
-        }
-        .brand-title-font {
-            font-family: 'Cinzel', serif;
-            letter-spacing: 0.16em;
-        }
-        .gold-gradient-text {
-            background: var(--gold-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .pink-gradient-text {
-            background: var(--pink-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .gold-icon {
-            background: var(--gold-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-        }
-        .pink-icon {
-            background: var(--pink-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none !important; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-main); color: #F8FAFC; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+        input, textarea { color: #FFFFFF !important; caret-color: #F5D061; }
+        input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.30) !important; opacity: 1 !important; font-weight: 300; }
+        .brand-title-font { font-family: 'Cinzel', serif; letter-spacing: 0.16em; }
+        .gold-gradient-text { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .pink-gradient-text { background: var(--pink-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-icon { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .pink-icon { background: var(--pink-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
 
         @keyframes goldShimmerSweep {
             0% { transform: translateX(-160%) skewX(-24deg); opacity: 0; }
@@ -81,96 +42,35 @@
             80% { opacity: 1; }
             100% { transform: translateX(260%) skewX(-24deg); opacity: 0; }
         }
-        .shimmer-box {
-            position: relative;
-            overflow: hidden;
-        }
+        .shimmer-box { position: relative; overflow: hidden; }
         .shimmer-box::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 248, 220, 0.32), transparent);
-            animation: goldShimmerSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-            pointer-events: none;
+            content: ""; position: absolute; top: 0; left: 0; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 248, 220, 0.30), transparent);
+            animation: goldShimmerSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; pointer-events: none;
         }
 
         @keyframes msgPopIn {
             0% { opacity: 0; transform: translateY(6px) scale(0.985); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .msg-animate {
-            animation: msgPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        .msg-animate { animation: msgPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-        .emoji-flag {
-            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif !important;
-            -webkit-text-fill-color: initial !important;
-            background: none !important;
-            font-style: normal;
-            line-height: 1;
-        }
+        .emoji-flag { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif !important; -webkit-text-fill-color: initial !important; background: none !important; font-style: normal; line-height: 1; }
         .verify-card {
             background: linear-gradient(180deg, rgba(14, 18, 26, 0.96) 0%, rgba(6, 8, 12, 0.99) 100%);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-radius: 30px;
-            padding: 32px 24px;
-            max-width: 420px;
-            width: 100%;
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-radius: 30px; padding: 30px 24px; max-width: 420px; width: 100%;
             box-shadow: 0 32px 80px rgba(0, 0, 0, 0.94), 0 0 40px rgba(245, 208, 97, 0.06);
         }
-        .gold-btn {
-            background: var(--gold-gradient);
-            color: #050608;
-            font-weight: 700;
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
-            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
-        }
-        .gold-btn:active {
-            transform: scale(0.96);
-        }
-        .theme-surface {
-            background-color: var(--surface);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            box-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
-        }
-        .theme-card {
-            background-color: var(--card);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
-        }
-        .active-desk-card {
-            background: var(--gold-soft-surface);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.14), inset 0 1px 0 rgba(255, 243, 184, 0.14);
-        }
-        .theme-input {
-            background-color: rgba(18, 22, 32, 0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            color: #FFFFFF;
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38);
-            transition: background-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .theme-input:focus {
-            background-color: rgba(23, 29, 42, 0.98);
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38), 0 0 0 2px rgba(245, 208, 97, 0.20);
-        }
-        .header-logo-clean {
-            width: 40px;
-            height: 40px;
-            object-fit: cover;
-            border-radius: 50%;
-            box-shadow: 0 4px 16px rgba(245, 208, 97, 0.24);
-        }
+        .gold-btn { background: var(--gold-gradient); color: #050608; font-weight: 700; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22); }
+        .gold-btn:active { transform: scale(0.96); }
+        .theme-surface { background-color: var(--surface); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: 0 4px 28px rgba(0, 0, 0, 0.55); }
+        .theme-card { background-color: var(--card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42); }
+        .active-desk-card { background: var(--gold-soft-surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 12px 32px rgba(212, 175, 55, 0.16), inset 0 1px 0 rgba(255, 243, 184, 0.20); }
+        .theme-input { background-color: rgba(18, 22, 32, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #FFFFFF; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38); transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+        .theme-input:focus { background-color: rgba(23, 29, 42, 0.98); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.38), 0 0 0 2px rgba(245, 208, 97, 0.20); }
+        .header-logo-clean { width: 38px; height: 38px; object-fit: cover; border-radius: 50%; box-shadow: 0 4px 16px rgba(245, 208, 97, 0.24); }
 
-        /* Luxury Dark Obsidian Wallpaper */
         .luxury-chat-wallpaper {
             background-color: #040508;
             background-image:
@@ -179,58 +79,17 @@
                 url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F5D061' stroke-opacity='0.025' stroke-width='1'%3E%3Cpath d='M16 18h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-5 4v-4h-1a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3z'/%3E%3Ccircle cx='54' cy='22' r='4'/%3E%3Cpath d='M48 52l4-4 4 4-4 4z'/%3E%3C/g%3E%3C/svg%3E");
             background-repeat: repeat;
         }
+        .chat-bubble-me { background: linear-gradient(145deg, #19160E 0%, #0C0E13 100%); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 243, 184, 0.14); }
+        .chat-bubble-them { background: linear-gradient(145deg, #161B25 0%, #0E121A 100%); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07); }
+        .product-ref-card { background: linear-gradient(135deg, rgba(245, 208, 97, 0.12) 0%, rgba(12, 15, 22, 0.95) 100%); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(245, 208, 97, 0.18); }
 
-        /* Borderless Soft Glass Bubbles */
-        .chat-bubble-me {
-            background: linear-gradient(145deg, #19160E 0%, #0C0E13 100%);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 243, 184, 0.14);
-        }
-
-        .chat-bubble-them {
-            background: linear-gradient(145deg, #161B25 0%, #0E121A 100%);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-        }
-
-        /* Product Link & SKU Card (Borderless Soft) */
-        .product-ref-card {
-            background: linear-gradient(135deg, rgba(245, 208, 97, 0.12) 0%, rgba(12, 15, 22, 0.95) 100%);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(245, 208, 97, 0.18);
-        }
-
-        /* Live Voice Recording Up-Down Wave Animation */
-        @keyframes voiceWaveBounce {
-            0%, 100% { transform: scaleY(0.28); }
-            50% { transform: scaleY(1); }
-        }
-        .voice-wave-bar {
-            width: 3px;
-            height: 16px;
-            border-radius: 9999px;
-            background: var(--gold-gradient);
-            transform-origin: center;
-            animation: voiceWaveBounce 0.72s ease-in-out infinite;
-        }
-
-        /* Custom Audio Player Dark Styling */
-        audio.luxury-audio {
-            height: 34px;
-            border-radius: 9999px;
-            filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
-        }
-
-        .pb-safe {
-            padding-bottom: max(0.7rem, env(safe-area-inset-bottom));
-        }
-        ::-webkit-scrollbar {
-            width: 3px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(245, 208, 97, 0.24);
-            border-radius: 9999px;
-        }
+        @keyframes voiceWaveBounce { 0%, 100% { transform: scaleY(0.28); } 50% { transform: scaleY(1); } }
+        .voice-wave-bar { width: 3px; height: 16px; border-radius: 9999px; background: var(--gold-gradient); transform-origin: center; animation: voiceWaveBounce 0.72s ease-in-out infinite; }
+        audio.luxury-audio { height: 34px; border-radius: 9999px; filter: invert(0.92) hue-rotate(180deg) contrast(0.95); }
+        .pb-safe { padding-bottom: max(0.7rem, env(safe-area-inset-bottom)); }
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(245, 208, 97, 0.24); border-radius: 9999px; }
     </style>
 </head>
 <body class="h-[100dvh] w-full flex flex-col overflow-hidden fixed inset-0">
@@ -240,14 +99,13 @@
         <div class="verify-card space-y-5 text-center">
             <div id="verifyStep1" class="space-y-4 text-left">
                 <div class="text-center pb-1">
-                    <div class="shimmer-box rounded-full mx-auto mb-3 p-0.5" style="width: 72px; height: 72px; background: var(--gold-gradient);">
+                    <div class="shimmer-box rounded-full mx-auto mb-3 p-0.5" style="width: 70px; height: 70px; background: var(--gold-gradient);">
                         <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="w-full h-full rounded-full object-cover">
                     </div>
                     <h1 class="brand-title-font text-2xl font-extrabold gold-gradient-text">MESSAGE</h1>
                     <p class="text-[10px] text-white/75 tracking-[0.2em] uppercase mt-1">Direct Custom Order & Live Concierge</p>
                 </div>
 
-                <!-- Dynamic Product Context Preview from Website Link / SKU -->
                 <div id="verifyProductContextBox" class="hidden product-ref-card rounded-2xl p-3"></div>
 
                 <div class="space-y-1.5 pt-1">
@@ -309,8 +167,8 @@
         </div>
     </div>
 
-    <!-- Top Header -->
-    <header class="theme-surface px-4 py-3 flex justify-between items-center shrink-0 z-30">
+    <!-- Clean 2-Line Top Header -->
+    <header class="theme-surface px-4 py-2.5 flex justify-between items-center shrink-0 z-30">
         <div class="flex items-center space-x-3 min-w-0">
             <div class="shimmer-box header-logo-clean shrink-0">
                 <img src="https://pub-508ef1e45bab487aadde85a1dba202c4.r2.dev/im1024.jpg" alt="Logo" class="w-full h-full object-cover rounded-full">
@@ -342,7 +200,7 @@
         </div>
     </header>
 
-    <!-- Main Content Workspace -->
+    <!-- Main Workspace -->
     <div class="flex flex-1 overflow-hidden relative min-h-0 w-full">
         <!-- Left Sidebar -->
         <div id="sidebarSection" class="w-full md:w-[375px] theme-surface flex flex-col justify-between shrink-0 z-20 h-full min-h-0 pb-16">
@@ -353,26 +211,26 @@
 
         <!-- Right / Fullscreen Active Chat Workspace -->
         <div id="workspaceSection" class="hidden md:flex flex-col flex-1 overflow-hidden h-full min-h-0 z-10 relative w-full luxury-chat-wallpaper">
-            <!-- Active Chat Header (Clean Two-Line Mobile & Desktop Layout) -->
+            <!-- Active Chat Header (Clean 2-Line Layout + Easy Desk Switcher) -->
             <div id="activeChatHeader" class="theme-surface px-3 py-2.5 hidden items-center justify-between shrink-0 z-20 w-full gap-2">
                 <div class="flex items-center space-x-2.5 min-w-0 flex-1">
-                    <button type="button" onclick="backToSidebarMobile()" class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center shrink-0 cursor-pointer transition" title="All Desks">
+                    <button type="button" onclick="backToSidebarMobile()" class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/10 flex items-center justify-center shrink-0 cursor-pointer transition" title="Desks & Chats">
                         <i class="fa-solid fa-bars-staggered gold-icon text-xs"></i>
                     </button>
                     <div id="activeChatAvatarBox" class="shrink-0"></div>
                     <div class="min-w-0 flex-1">
-                        <span id="activeChatTitle" class="font-bold gold-gradient-text text-xs tracking-wide block truncate leading-tight">Support Team</span>
+                        <span id="activeChatTitle" class="font-bold gold-gradient-text text-xs tracking-wide block truncate leading-tight">Custom Product & Order Desk</span>
                         <span id="activeChatStatus" class="text-[10px] text-emerald-400 flex items-center gap-1 truncate mt-0.5 leading-tight">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block shrink-0"></span>
-                            <span class="truncate">24/7 Live • Direct Admin Response</span>
+                            <span class="truncate">Online • Direct Custom Order Desk</span>
                         </span>
                     </div>
                 </div>
 
-                <div class="flex items-center space-x-1.5 shrink-0">
-                    <button type="button" id="quickDeskSwitchBtn" onclick="toggleOrderAndSupportDesk()" class="shimmer-box px-2.5 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] text-[10px] font-bold gold-gradient-text flex items-center space-x-1 cursor-pointer transition shadow-md">
+                <div class="flex items-center space-x-2 shrink-0">
+                    <button type="button" id="quickDeskSwitchBtn" onclick="toggleOrderAndSupportDesk()" class="shimmer-box px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-[10px] font-bold gold-gradient-text flex items-center space-x-1.5 cursor-pointer transition shadow-md">
                         <i class="fa-solid fa-arrows-rotate text-[9px] gold-icon"></i>
-                        <span id="quickDeskSwitchLabel" class="truncate max-w-[85px] sm:max-w-none">Custom Order</span>
+                        <span id="quickDeskSwitchLabel" class="truncate max-w-[90px] sm:max-w-none">Support Team</span>
                     </button>
                     <button type="button" onclick="deleteAllChatMessages()" class="w-8 h-8 rounded-full bg-white/[0.05] hover:bg-white/10 flex items-center justify-center cursor-pointer transition shrink-0" title="Clear Chat">
                         <i class="fa-solid fa-trash-can gold-icon text-xs"></i>
@@ -383,7 +241,7 @@
             <!-- Messages Scroll Feed -->
             <div id="chatMessages" class="flex-1 min-h-0 overflow-y-auto px-3.5 py-4 space-y-2.5 flex flex-col justify-start w-full"></div>
 
-            <!-- Bottom Input Bar (Photo + PDF + Voice + Text) -->
+            <!-- Bottom Input Bar -->
             <div id="chatInputBar" class="theme-surface px-3 py-2.5 pb-safe hidden items-center shrink-0 z-20 w-full"></div>
         </div>
     </div>
@@ -557,7 +415,7 @@
         let selectedCountryData = { flag: "🇧🇩", name: "Bangladesh", code: "880" };
         let userDetectedCountryName = "";
         let selectedDiscoverCountry = null;
-        let activeDeskId = SUPPORT_TEAM_DESK.id;
+        let activeDeskId = CUSTOM_ORDER_DESK.id;
 
         let generatedOtpCode = "", tempVerifyPhone = "", tempVerifyName = "", userDeviceIp = "Unknown";
         let existingCloudAccount = null;
@@ -792,40 +650,40 @@
             if (!listContainer) return;
 
             const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
-            const isSupportSelected = activeDeskId === SUPPORT_TEAM_DESK.id;
             const isCustomSelected = activeDeskId === CUSTOM_ORDER_DESK.id;
+            const isSupportSelected = activeDeskId === SUPPORT_TEAM_DESK.id;
 
-            // 1st Line: Support Team
-            const supportDeskHtml = `
-                <div onclick="openChat('${SUPPORT_TEAM_DESK.phone}', '${SUPPORT_TEAM_DESK.name.replace(/'/g, "\\'")}', '', '${SUPPORT_TEAM_DESK.id}', '${SUPPORT_TEAM_DESK.iconClass}')"
-                    class="flex justify-between items-center px-4 py-3.5 rounded-2xl cursor-pointer transition ${isSupportSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
-                    <div class="flex items-center space-x-3 min-w-0 flex-1">
-                        <div class="w-9 h-9 rounded-full bg-white/[0.07] flex items-center justify-center shrink-0">
-                            <i class="${SUPPORT_TEAM_DESK.iconClass} gold-icon text-sm"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p class="text-xs font-bold gold-gradient-text truncate">${SUPPORT_TEAM_DESK.name}</p>
-                            <p class="text-[10px] text-white/55 truncate">24/7 Instant Admin Assistance</p>
-                        </div>
-                    </div>
-                    <span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.06] shrink-0 ml-2">Live</span>
-                </div>
-            `;
-
-            // 2nd Line: Custom Product & Order Desk
+            // 1st Line: Custom Product & Order Desk (Default Selected)
             const customDeskHtml = `
                 <div onclick="openChat('${CUSTOM_ORDER_DESK.phone}', '${CUSTOM_ORDER_DESK.name.replace(/'/g, "\\'")}', '', '${CUSTOM_ORDER_DESK.id}', '${CUSTOM_ORDER_DESK.iconClass}')"
-                    class="flex justify-between items-center px-4 py-3.5 my-2 rounded-2xl cursor-pointer transition ${isCustomSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
+                    class="flex justify-between items-center px-4 py-3.5 rounded-2xl cursor-pointer transition ${isCustomSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
                     <div class="flex items-center space-x-3 min-w-0 flex-1">
-                        <div class="w-9 h-9 rounded-full bg-white/[0.07] flex items-center justify-center shrink-0">
+                        <div class="w-9 h-9 rounded-full bg-white/[0.08] flex items-center justify-center shrink-0">
                             <i class="${CUSTOM_ORDER_DESK.iconClass} gold-icon text-sm"></i>
                         </div>
                         <div class="min-w-0">
                             <p class="text-xs font-bold gold-gradient-text truncate">${CUSTOM_ORDER_DESK.name}</p>
-                            <p class="text-[10px] text-white/55 truncate">Direct Customization & Link Desk</p>
+                            <p class="text-[10px] text-white/60 truncate">Direct Customization & Link Desk</p>
                         </div>
                     </div>
-                    <span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.06] shrink-0 ml-2">Live</span>
+                    <span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.07] shrink-0 ml-2">Live</span>
+                </div>
+            `;
+
+            // 2nd Line: Support Team
+            const supportDeskHtml = `
+                <div onclick="openChat('${SUPPORT_TEAM_DESK.phone}', '${SUPPORT_TEAM_DESK.name.replace(/'/g, "\\'")}', '', '${SUPPORT_TEAM_DESK.id}', '${SUPPORT_TEAM_DESK.iconClass}')"
+                    class="flex justify-between items-center px-4 py-3.5 my-2 rounded-2xl cursor-pointer transition ${isSupportSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
+                    <div class="flex items-center space-x-3 min-w-0 flex-1">
+                        <div class="w-9 h-9 rounded-full bg-white/[0.08] flex items-center justify-center shrink-0">
+                            <i class="${SUPPORT_TEAM_DESK.iconClass} gold-icon text-sm"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold gold-gradient-text truncate">${SUPPORT_TEAM_DESK.name}</p>
+                            <p class="text-[10px] text-white/60 truncate">24/7 Instant Admin Assistance</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.07] shrink-0 ml-2">Live</span>
                 </div>
             `;
 
@@ -860,8 +718,8 @@
 
             listContainer.innerHTML = `
                 <div class="p-1 space-y-2 pb-20">
-                    ${supportDeskHtml}
                     ${customDeskHtml}
+                    ${supportDeskHtml}
                     ${userChatsHtml ? `
                     <div class="pt-2">
                         <h3 class="text-[10px] font-bold gold-gradient-text uppercase tracking-widest px-1 mb-1.5">Recent Chats</h3>
@@ -907,7 +765,7 @@
                 if (switchLabelEl) switchLabelEl.innerText = "Custom Order";
             } else {
                 if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block shrink-0"></span><span class="truncate">Online</span>`;
-                if (switchLabelEl) switchLabelEl.innerText = "Support Team";
+                if (switchLabelEl) switchLabelEl.innerText = "Custom Order";
             }
 
             const avatarBox = document.getElementById('activeChatAvatarBox');
@@ -964,10 +822,7 @@
                         canvas.width = width;
                         canvas.height = height;
                         const ctx = canvas.getContext('2d');
-                        if (!ctx) {
-                            reject(new Error('Canvas context unavailable'));
-                            return;
-                        }
+                        if (!ctx) { reject(new Error('Canvas context unavailable')); return; }
                         ctx.drawImage(img, 0, 0, width, height);
                         resolve(canvas.toDataURL('image/jpeg', quality));
                     };
@@ -993,7 +848,6 @@
                         <input type="file" accept=".pdf,application/pdf" multiple class="hidden" onchange="handleUniversalFileUpload(this)">
                     </label>
 
-                    <!-- Live Up-Down Wave Animation Bar while Recording -->
                     <div id="voiceWaveVisualizer" class="hidden flex-1 items-center justify-between px-3 py-1.5 rounded-full bg-white/[0.05]">
                         <div class="flex items-center space-x-1">
                             <span class="voice-wave-bar" style="animation-delay: 0.0s"></span>
@@ -1021,11 +875,8 @@
         }
 
         function handlePrimarySendAction() {
-            if (isRecordingVoice) {
-                toggleVoiceRecording();
-            } else {
-                sendTextMessage();
-            }
+            if (isRecordingVoice) toggleVoiceRecording();
+            else sendTextMessage();
         }
 
         function formatMessageTextWithLinks(rawText) {
@@ -1128,7 +979,7 @@
 
         async function sendTextMessage() {
             if (!window.currentActiveRecipient) {
-                openChat(SUPPORT_TEAM_DESK.phone, SUPPORT_TEAM_DESK.name, '', SUPPORT_TEAM_DESK.id, SUPPORT_TEAM_DESK.iconClass);
+                openChat(CUSTOM_ORDER_DESK.phone, CUSTOM_ORDER_DESK.name, '', CUSTOM_ORDER_DESK.id, CUSTOM_ORDER_DESK.iconClass);
             }
             const inp = document.getElementById('messageInput');
             const text = inp ? inp.value.trim() : '';
@@ -1174,7 +1025,7 @@
 
         async function toggleVoiceRecording() {
             if (!window.currentActiveRecipient) {
-                openChat(SUPPORT_TEAM_DESK.phone, SUPPORT_TEAM_DESK.name, '', SUPPORT_TEAM_DESK.id, SUPPORT_TEAM_DESK.iconClass);
+                openChat(CUSTOM_ORDER_DESK.phone, CUSTOM_ORDER_DESK.name, '', CUSTOM_ORDER_DESK.id, CUSTOM_ORDER_DESK.iconClass);
             }
             const micBtn = document.getElementById('voiceRecordBtn');
             const micIcon = document.getElementById('voiceRecordIcon');
@@ -1247,7 +1098,7 @@
             const files = fileInputElem.files;
             if (!files || files.length === 0) return;
             if (!window.currentActiveRecipient) {
-                openChat(SUPPORT_TEAM_DESK.phone, SUPPORT_TEAM_DESK.name, '', SUPPORT_TEAM_DESK.id, SUPPORT_TEAM_DESK.iconClass);
+                openChat(CUSTOM_ORDER_DESK.phone, CUSTOM_ORDER_DESK.name, '', CUSTOM_ORDER_DESK.id, CUSTOM_ORDER_DESK.iconClass);
             }
 
             for (const file of Array.from(files)) {
@@ -1414,7 +1265,6 @@
                 const timeStr = new Date(m.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 const tickHtml = isMe ? (m.status === 'delivered' ? `<span class="text-[8px] text-amber-300 font-bold leading-none">✓✓</span>` : `<span class="text-[8px] text-white/45 leading-none">✓</span>`) : '';
 
-                // Single-line compact top metadata bar with Pink/Red Delete Cross
                 const topMetaRow = `
                     <div class="flex items-center justify-end space-x-1.5 mb-1 leading-none whitespace-nowrap">
                         <span class="text-[8px] text-white/45 tracking-tight">${escapeHtml(timeStr)}</span>
@@ -1444,13 +1294,9 @@
                         </div>
                     `;
                 } else if (m.media_url && m.type === 'image') {
-                    contentHtml = `
-                        <img src="${escapeHtml(m.media_url)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-xl w-full max-w-[235px] max-h-60 object-cover cursor-pointer transition hover:opacity-95">
-                    `;
+                    contentHtml = `<img src="${escapeHtml(m.media_url)}" onclick="openMediaLightbox('${escapeHtml(m.id)}')" onerror="this.style.display='none'" class="rounded-xl w-full max-w-[235px] max-h-60 object-cover cursor-pointer transition hover:opacity-95">`;
                 } else if (m.media_url && m.type === 'audio') {
-                    contentHtml = `
-                        <audio src="${escapeHtml(m.media_url)}" controls class="luxury-audio w-full min-w-[205px]"></audio>
-                    `;
+                    contentHtml = `<audio src="${escapeHtml(m.media_url)}" controls class="luxury-audio w-full min-w-[205px]"></audio>`;
                 } else if (m.media_url && m.type === 'pdf') {
                     contentHtml = `
                         <div onclick="openMediaLightbox('${escapeHtml(m.id)}')" class="flex items-center space-x-2.5 py-1 px-1.5 rounded-xl hover:bg-white/[0.04] cursor-pointer transition">
@@ -1835,7 +1681,7 @@
 
             const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
             const realUsers = allUsers.filter(u => normPhone(u.phone).startsWith(countryObj.code));
-                    const usersHtml = realUsers.length > 0
+            const usersHtml = realUsers.length > 0
                 ? realUsers.map(c => {
                     const isOnline = c.isOnline === true || c.isOnline === 1;
                     const avatarHtml = renderAvatarBadge(c.name, c.avatar, "w-10 h-10 text-sm");
@@ -1862,9 +1708,9 @@
                 : `
                 <div class="p-5 rounded-2xl theme-card text-center space-y-3">
                     <p class="text-xs text-white/75">Direct support is available 24/7 for ${escapeHtml(countryObj.name)}.</p>
-                    <button onclick="openChat('${SUPPORT_TEAM_DESK.phone}', '${SUPPORT_TEAM_DESK.name.replace(/'/g, "\\'")}', '', '${SUPPORT_TEAM_DESK.id}', '${SUPPORT_TEAM_DESK.iconClass}')"
+                    <button onclick="openChat('${CUSTOM_ORDER_DESK.phone}', '${CUSTOM_ORDER_DESK.name.replace(/'/g, "\\'")}', '', '${CUSTOM_ORDER_DESK.id}', '${CUSTOM_ORDER_DESK.iconClass}')"
                         class="shimmer-box px-4 py-2.5 rounded-xl gold-btn text-xs font-extrabold cursor-pointer">
-                        Chat with Support Team
+                        Chat with Order Desk
                     </button>
                 </div>`;
 
@@ -2025,23 +1871,17 @@
 
             switchTab('chat');
 
+            // Always open Custom Product & Order Desk directly as selected default
+            openChat(
+                CUSTOM_ORDER_DESK.phone,
+                CUSTOM_ORDER_DESK.name,
+                '',
+                CUSTOM_ORDER_DESK.id,
+                CUSTOM_ORDER_DESK.iconClass
+            );
+
             if (incomingProductContext) {
-                openChat(
-                    CUSTOM_ORDER_DESK.phone,
-                    CUSTOM_ORDER_DESK.name,
-                    '',
-                    CUSTOM_ORDER_DESK.id,
-                    CUSTOM_ORDER_DESK.iconClass
-                );
                 await dispatchProductCustomizationToDesk(incomingProductContext);
-            } else {
-                openChat(
-                    SUPPORT_TEAM_DESK.phone,
-                    SUPPORT_TEAM_DESK.name,
-                    '',
-                    SUPPORT_TEAM_DESK.id,
-                    SUPPORT_TEAM_DESK.iconClass
-                );
             }
 
             await fetchCloudContacts();
