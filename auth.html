@@ -18,12 +18,13 @@
             --gold-gradient: linear-gradient(135deg, #F5D061 0%, #FCF6BA 35%, #D4AF37 65%, #FBF5B7 85%, #AA771C 100%);
             --pink-gradient: linear-gradient(135deg, #F472B6 0%, #EC4899 50%, #DB2777 100%);
         }
+
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
-            border: none !important;
             outline: none;
         }
+
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-main);
@@ -31,47 +32,59 @@
             margin: 0;
             padding: 0;
         }
-        input, textarea {
-            color: #ffffff !important;
+
+        input,
+        textarea {
+            color: #ffffff;
             caret-color: #F5D061;
         }
-        input::placeholder, textarea::placeholder {
-            color: rgba(255, 255, 255, 0.4) !important;
+
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.42);
         }
+
         .brand-title-font {
             font-family: 'Cinzel', serif;
             letter-spacing: 0.16em;
         }
+
         .gold-gradient-text {
             background: var(--gold-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
         .pink-gradient-text {
             background: var(--pink-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
         .gold-icon {
             background: var(--gold-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: inline-block;
         }
+
         .pink-icon {
             background: var(--pink-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: inline-block;
         }
+
         @keyframes goldShimmerSweep {
             0% { transform: translateX(-140%) skewX(-20deg); }
             100% { transform: translateX(240%) skewX(-20deg); }
         }
+
         .shimmer-box {
             position: relative;
             overflow: hidden;
         }
+
         .shimmer-box::after {
             content: "";
             position: absolute;
@@ -83,41 +96,51 @@
             animation: goldShimmerSweep 2.8s ease-in-out infinite;
             pointer-events: none;
         }
+
         .gold-btn {
             background: var(--gold-gradient);
             color: #030305;
             font-weight: 700;
             transition: transform 0.18s ease, opacity 0.18s ease;
         }
+
         .gold-btn:active {
             transform: scale(0.97);
         }
+
         .theme-surface {
             background-color: var(--surface);
         }
+
         .theme-card {
             background-color: var(--card);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
         }
+
         .theme-input {
-            background-color: rgba(255, 255, 255, 0.055);
+            background-color: rgba(255, 255, 255, 0.06);
             color: #ffffff;
         }
+
         .chat-bubble-admin {
             background: linear-gradient(135deg, #0d2616 0%, #06130b 100%);
         }
+
         .chat-bubble-user {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.055);
         }
+
         ::-webkit-scrollbar {
             width: 3px;
             height: 3px;
         }
+
         ::-webkit-scrollbar-track {
             background: transparent;
         }
+
         ::-webkit-scrollbar-thumb {
-            background: rgba(245, 208, 97, 0.22);
+            background: rgba(245, 208, 97, 0.24);
             border-radius: 9999px;
         }
     </style>
@@ -135,14 +158,27 @@
                 <p class="text-[10px] text-gray-400 tracking-[0.2em] uppercase mt-1">rorraxy.com</p>
             </div>
             <div class="space-y-3 text-left">
-                <input type="text" id="adminPhoneInput" inputmode="numeric" placeholder="Admin Desk Code (e.g. 999999)"
+                <input
+                    type="text"
+                    id="adminPhoneInput"
+                    inputmode="numeric"
+                    placeholder="Admin Desk Code (e.g. 999999)"
                     onkeypress="if(event.key==='Enter') unlockAdminDesk()"
-                    class="w-full theme-input text-xs px-4 py-3.5 rounded-2xl text-white">
-                <input type="password" id="adminPinInput" placeholder="Access Key"
+                    class="w-full theme-input text-xs px-4 py-3.5 rounded-2xl text-white"
+                >
+                <input
+                    type="password"
+                    id="adminPinInput"
+                    placeholder="Access Key"
                     onkeypress="if(event.key==='Enter') unlockAdminDesk()"
-                    class="w-full theme-input text-xs px-4 py-3.5 rounded-2xl text-white">
+                    class="w-full theme-input text-xs px-4 py-3.5 rounded-2xl text-white"
+                >
             </div>
-            <button type="button" onclick="unlockAdminDesk()" class="shimmer-box w-full py-3.5 rounded-2xl gold-btn text-xs font-extrabold uppercase tracking-wider cursor-pointer">
+            <button
+                type="button"
+                onclick="unlockAdminDesk()"
+                class="shimmer-box w-full py-3.5 rounded-2xl gold-btn text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+            >
                 Enter Desk
             </button>
         </div>
@@ -163,10 +199,19 @@
             </div>
         </div>
         <div class="flex items-center space-x-2">
-            <button type="button" onclick="syncAdminData(true)" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs cursor-pointer" title="Refresh">
+            <button
+                type="button"
+                onclick="syncAdminData(true)"
+                class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs cursor-pointer"
+                title="Refresh"
+            >
                 <i id="refreshSpinIcon" class="fa-solid fa-rotate gold-icon"></i>
             </button>
-            <button type="button" onclick="lockAdminDesk()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[10px] font-bold gold-gradient-text cursor-pointer">
+            <button
+                type="button"
+                onclick="lockAdminDesk()"
+                class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[10px] font-bold gold-gradient-text cursor-pointer"
+            >
                 Lock
             </button>
         </div>
@@ -178,15 +223,25 @@
         <!-- Left Sidebar: Desks, Segments & User Threads -->
         <aside id="adminSidebar" class="w-full md:w-[390px] theme-surface flex flex-col shrink-0 z-20 h-full min-h-0">
 
-            <!-- Desk Category Selector (Scrollable Strip) -->
+            <!-- Desk Category Selector -->
             <div id="deskFilterBar" class="flex items-center space-x-1.5 overflow-x-auto px-3 py-2.5 shrink-0"></div>
 
-            <!-- View Mode Tabs: Threads | Users -->
+            <!-- View Mode Tabs -->
             <div class="grid grid-cols-2 gap-2 px-3 pb-2 shrink-0">
-                <button type="button" id="modeBtnThreads" onclick="setAdminMode('threads')" class="py-2 rounded-2xl text-xs font-bold bg-white/10 pink-gradient-text cursor-pointer">
+                <button
+                    type="button"
+                    id="modeBtnThreads"
+                    onclick="setAdminMode('threads')"
+                    class="py-2 rounded-2xl text-xs font-bold bg-white/10 pink-gradient-text cursor-pointer"
+                >
                     Messages
                 </button>
-                <button type="button" id="modeBtnUsers" onclick="setAdminMode('users')" class="py-2 rounded-2xl text-xs font-semibold bg-white/5 gold-gradient-text cursor-pointer">
+                <button
+                    type="button"
+                    id="modeBtnUsers"
+                    onclick="setAdminMode('users')"
+                    class="py-2 rounded-2xl text-xs font-semibold bg-white/5 gold-gradient-text cursor-pointer"
+                >
                     Users
                 </button>
             </div>
@@ -194,7 +249,13 @@
             <!-- Search Input -->
             <div class="px-3 pb-2 shrink-0">
                 <div class="flex items-center space-x-2 theme-input px-3.5 py-2 rounded-2xl">
-                    <input type="text" id="adminSearchInput" placeholder="Search name or message..." oninput="renderAdminSidebar()" class="w-full bg-transparent text-xs text-white">
+                    <input
+                        type="text"
+                        id="adminSearchInput"
+                        placeholder="Search name or message..."
+                        oninput="renderAdminSidebar()"
+                        class="w-full bg-transparent text-xs text-white"
+                    >
                     <i class="fa-solid fa-magnifying-glass gold-icon text-xs"></i>
                 </div>
             </div>
@@ -209,7 +270,11 @@
             <!-- Active User Chat Header -->
             <div id="adminActiveHeader" class="theme-surface px-4 py-2.5 hidden items-center justify-between shrink-0 z-20 w-full">
                 <div class="flex items-center space-x-3 min-w-0 flex-1">
-                    <button type="button" onclick="backToAdminSidebarMobile()" class="md:hidden w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0">
+                    <button
+                        type="button"
+                        onclick="backToAdminSidebarMobile()"
+                        class="md:hidden w-8 h-8 rounded-full flex items-center justify-center cursor-pointer shrink-0"
+                    >
                         <i class="fa-solid fa-chevron-left gold-icon text-sm"></i>
                     </button>
                     <div id="adminPeerAvatar" class="shrink-0"></div>
@@ -218,7 +283,12 @@
                         <span id="adminPeerMeta" class="text-[10px] gold-gradient-text block truncate">Desk</span>
                     </div>
                 </div>
-                <button type="button" onclick="clearCurrentUserThread()" class="p-2 cursor-pointer shrink-0" title="Clear Thread">
+                <button
+                    type="button"
+                    onclick="clearCurrentUserThread()"
+                    class="p-2 cursor-pointer shrink-0"
+                    title="Clear Thread"
+                >
                     <i class="fa-solid fa-trash-can gold-icon text-sm"></i>
                 </button>
             </div>
@@ -234,10 +304,18 @@
             <!-- Reply Input Bar -->
             <div id="adminReplyBar" class="theme-surface px-3 py-2.5 hidden items-center shrink-0 z-20 w-full">
                 <div class="flex items-center w-full theme-input rounded-full px-2.5 py-1 space-x-2">
-                    <input type="text" id="adminReplyInput" placeholder="Write reply..."
+                    <input
+                        type="text"
+                        id="adminReplyInput"
+                        placeholder="Write reply..."
                         onkeypress="if(event.key==='Enter') sendAdminReply()"
-                        class="flex-1 min-w-0 bg-transparent text-xs px-2 py-2 text-white">
-                    <button type="button" onclick="sendAdminReply()" class="shimmer-box w-9 h-9 gold-btn rounded-full flex items-center justify-center cursor-pointer shrink-0">
+                        class="flex-1 min-w-0 bg-transparent text-xs px-2 py-2 text-white"
+                    >
+                    <button
+                        type="button"
+                        onclick="sendAdminReply()"
+                        class="shimmer-box w-9 h-9 gold-btn rounded-full flex items-center justify-center cursor-pointer shrink-0"
+                    >
                         <i class="fa-solid fa-paper-plane text-xs"></i>
                     </button>
                 </div>
@@ -252,11 +330,6 @@
     </div>
 
     <script>
-        /**
-         * Rorraxy Admin Desks aligned with index.html support codes and continents.
-         * Supports filtering by Global Support, Custom Orders, Seller & Affiliate Support,
-         * and each continent desk (+666666, +555555, +444444, +333333, +222222, +111111).
-         */
         const ADMIN_DESKS = [
             { id: "all", label: "All", code: "", icon: "fa-solid fa-layer-group" },
             { id: "global", label: "Global", code: "999999", icon: "fa-solid fa-headset" },
@@ -272,6 +345,7 @@
 
         const DESK_PHONES = new Set(["999999", "666666", "555555", "444444", "333333", "222222", "111111"]);
         const ADMIN_ACCESS_KEY = "rorraxy2026";
+        const STORAGE_UNLOCK_KEY = "rorraxy_admin_unlocked";
 
         let selectedDeskId = "all";
         let adminSidebarMode = "threads";
@@ -280,82 +354,140 @@
         let activeUserPhone = "";
         let activeReplyDeskPhone = "999999";
         let adminPollTimer = null;
+        let isSyncing = false;
 
-        function cleanNum(p) {
-            return String(p || '').replace(/[\s\-\(\)\+]/g, '');
+        function cleanNum(phone) {
+            return String(phone || "").replace(/[\s\-\(\)\+]/g, "");
         }
 
         function escapeText(str) {
-            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
 
-        function showAdminToast(msg, isErr = false) {
-            const box = document.getElementById('adminToast');
-            const txt = document.getElementById('adminToastText');
-            const dot = document.getElementById('adminToastDot');
-            if (!box || !txt) return;
-            txt.textContent = msg;
-            if (dot) dot.style.backgroundColor = isErr ? '#ff4757' : '#2ed573';
-            box.classList.remove('hidden');
-            box.style.display = 'flex';
-            clearTimeout(window._admToastT);
-            window._admToastT = setTimeout(() => {
-                box.classList.add('hidden');
-                box.style.display = 'none';
+        function isSafeUrl(url) {
+            const val = String(url || "").trim();
+            return /^https?:\/\//i.test(val) || /^data:(image|audio|application\/pdf)\//i.test(val);
+        }
+
+        function showAdminToast(message, isError = false) {
+            const box = document.getElementById("adminToast");
+            const textEl = document.getElementById("adminToastText");
+            const dotEl = document.getElementById("adminToastDot");
+            if (!box || !textEl) return;
+
+            textEl.textContent = message;
+            if (dotEl) dotEl.style.backgroundColor = isError ? "#ff4757" : "#2ed573";
+
+            box.classList.remove("hidden");
+            box.style.display = "flex";
+
+            clearTimeout(window._admToastTimer);
+            window._admToastTimer = setTimeout(() => {
+                box.classList.add("hidden");
+                box.style.display = "none";
             }, 2600);
         }
 
-        function unlockAdminDesk() {
-            const codeInput = document.getElementById('adminPhoneInput')?.value.trim() || '999999';
-            const pinInput = document.getElementById('adminPinInput')?.value.trim() || '';
+        function setLockScreenVisible(visible) {
+            const lockScreen = document.getElementById("adminLockScreen");
+            if (!lockScreen) return;
+            if (visible) {
+                lockScreen.classList.remove("hidden");
+                lockScreen.style.display = "flex";
+            } else {
+                lockScreen.classList.add("hidden");
+                lockScreen.style.display = "none";
+            }
+        }
 
-            if (pinInput !== ADMIN_ACCESS_KEY) {
-                showAdminToast("Invalid access key", true);
+        function unlockAdminDesk() {
+            const codeInputEl = document.getElementById("adminPhoneInput");
+            const pinInputEl = document.getElementById("adminPinInput");
+
+            const rawCode = codeInputEl ? codeInputEl.value.trim() : "999999";
+            const pinValue = pinInputEl ? pinInputEl.value.trim() : "";
+
+            if (!pinValue) {
+                showAdminToast("Please enter access key", true);
+                pinInputEl?.focus();
                 return;
             }
 
-            const matchedDesk = ADMIN_DESKS.find(d => d.code === cleanNum(codeInput));
-            if (matchedDesk && matchedDesk.code) {
-                selectedDeskId = matchedDesk.id;
-                activeReplyDeskPhone = matchedDesk.code;
+            if (pinValue !== ADMIN_ACCESS_KEY) {
+                showAdminToast("Invalid access key", true);
+                pinInputEl?.focus();
+                return;
             }
 
-            sessionStorage.setItem('rorraxy_admin_unlocked', 'true');
-            document.getElementById('adminLockScreen')?.classList.add('hidden');
+            const cleanedCode = cleanNum(rawCode || "999999");
+            const matchedDesk = ADMIN_DESKS.find((d) => d.code && d.code === cleanedCode);
+            if (matchedDesk) {
+                selectedDeskId = matchedDesk.id;
+                activeReplyDeskPhone = matchedDesk.code;
+            } else {
+                selectedDeskId = "all";
+                activeReplyDeskPhone = "999999";
+            }
+
+            try {
+                sessionStorage.setItem(STORAGE_UNLOCK_KEY, "true");
+            } catch (e) {}
+
+            setLockScreenVisible(false);
             initAdminWorkspace();
         }
 
         function lockAdminDesk() {
-            sessionStorage.removeItem('rorraxy_admin_unlocked');
-            if (adminPollTimer) clearInterval(adminPollTimer);
-            document.getElementById('adminLockScreen')?.classList.remove('hidden');
+            try {
+                sessionStorage.removeItem(STORAGE_UNLOCK_KEY);
+            } catch (e) {}
+
+            if (adminPollTimer) {
+                clearInterval(adminPollTimer);
+                adminPollTimer = null;
+            }
+
+            setLockScreenVisible(true);
         }
 
         function renderDeskFilterBar() {
-            const bar = document.getElementById('deskFilterBar');
+            const bar = document.getElementById("deskFilterBar");
             if (!bar) return;
 
-            bar.innerHTML = ADMIN_DESKS.map(desk => {
+            bar.innerHTML = ADMIN_DESKS.map((desk) => {
                 const isSelected = desk.id === selectedDeskId;
+                const btnClasses = isSelected
+                    ? "bg-white/10 pink-gradient-text"
+                    : "bg-white/5 gold-gradient-text hover:bg-white/10";
+                const iconClasses = isSelected ? "pink-icon" : "gold-icon";
+
                 return `
-                    <button type="button" onclick="selectAdminDesk('${desk.id}')"
-                        class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 cursor-pointer transition ${isSelected ? 'bg-white/10 pink-gradient-text' : 'bg-white/5 gold-gradient-text hover:bg-white/10'}">
-                        <i class="${desk.icon} ${isSelected ? 'pink-icon' : 'gold-icon'} text-[10px]"></i>
-                        <span>${desk.label}</span>
+                    <button
+                        type="button"
+                        onclick="selectAdminDesk('${desk.id}')"
+                        class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 cursor-pointer transition ${btnClasses}"
+                    >
+                        <i class="${desk.icon} ${iconClasses} text-[10px]"></i>
+                        <span>${escapeText(desk.label)}</span>
                     </button>
                 `;
-            }).join('');
+            }).join("");
 
-            const deskObj = ADMIN_DESKS.find(d => d.id === selectedDeskId);
-            const hdr = document.getElementById('activeDeskHeaderLabel');
-            if (hdr && deskObj) {
-                hdr.textContent = deskObj.code ? `${deskObj.label} • +${deskObj.code}` : `All Desks • Live`;
+            const deskObj = ADMIN_DESKS.find((d) => d.id === selectedDeskId);
+            const headerLabel = document.getElementById("activeDeskHeaderLabel");
+            if (headerLabel && deskObj) {
+                headerLabel.textContent = deskObj.code ? `${deskObj.label} • +${deskObj.code}` : "All Desks • Live";
             }
         }
 
         function selectAdminDesk(deskId) {
             selectedDeskId = deskId;
-            const deskObj = ADMIN_DESKS.find(d => d.id === deskId);
+            const deskObj = ADMIN_DESKS.find((d) => d.id === deskId);
             if (deskObj && deskObj.code) {
                 activeReplyDeskPhone = deskObj.code;
             }
@@ -368,92 +500,128 @@
 
         function setAdminMode(mode) {
             adminSidebarMode = mode;
-            const tBtn = document.getElementById('modeBtnThreads');
-            const uBtn = document.getElementById('modeBtnUsers');
-            if (tBtn && uBtn) {
-                if (mode === 'threads') {
-                    tBtn.className = "py-2 rounded-2xl text-xs font-bold bg-white/10 pink-gradient-text cursor-pointer";
-                    uBtn.className = "py-2 rounded-2xl text-xs font-semibold bg-white/5 gold-gradient-text cursor-pointer";
+            const threadsBtn = document.getElementById("modeBtnThreads");
+            const usersBtn = document.getElementById("modeBtnUsers");
+
+            if (threadsBtn && usersBtn) {
+                if (mode === "threads") {
+                    threadsBtn.className = "py-2 rounded-2xl text-xs font-bold bg-white/10 pink-gradient-text cursor-pointer";
+                    usersBtn.className = "py-2 rounded-2xl text-xs font-semibold bg-white/5 gold-gradient-text cursor-pointer";
                 } else {
-                    uBtn.className = "py-2 rounded-2xl text-xs font-bold bg-white/10 pink-gradient-text cursor-pointer";
-                    tBtn.className = "py-2 rounded-2xl text-xs font-semibold bg-white/5 gold-gradient-text cursor-pointer";
+                    usersBtn.className = "py-2 rounded-2xl text-xs font-bold bg-white/10 pink-gradient-text cursor-pointer";
+                    threadsBtn.className = "py-2 rounded-2xl text-xs font-semibold bg-white/5 gold-gradient-text cursor-pointer";
                 }
             }
             renderAdminSidebar();
         }
 
         function detectDeskCategoryFromText(text, deskCode) {
-            const t = String(text || '').toLowerCase();
-            if (t.includes('custom') || t.includes('order') || t.includes('product')) return 'custom';
-            if (t.includes('seller') || t.includes('affiliate') || t.includes('partner') || t.includes('wholesale')) return 'seller_affiliate';
-            if (deskCode === '666666') return 'asia';
-            if (deskCode === '555555') return 'europe';
-            if (deskCode === '444444') return 'north_america';
-            if (deskCode === '333333') return 'south_america';
-            if (deskCode === '222222') return 'africa';
-            if (deskCode === '111111') return 'oceania';
-            return 'global';
+            const lower = String(text || "").toLowerCase();
+            if (lower.includes("custom") || lower.includes("order") || lower.includes("product")) {
+                return "custom";
+            }
+            if (
+                lower.includes("seller") ||
+                lower.includes("affiliate") ||
+                lower.includes("partner") ||
+                lower.includes("wholesale")
+            ) {
+                return "seller_affiliate";
+            }
+            if (deskCode === "666666") return "asia";
+            if (deskCode === "555555") return "europe";
+            if (deskCode === "444444") return "north_america";
+            if (deskCode === "333333") return "south_america";
+            if (deskCode === "222222") return "africa";
+            if (deskCode === "111111") return "oceania";
+            return "global";
         }
 
         function messageMatchesSelectedDesk(msg) {
-            if (selectedDeskId === 'all') return true;
-            const s = cleanNum(msg.sender_phone);
-            const r = cleanNum(msg.receiver_phone);
-            const deskObj = ADMIN_DESKS.find(d => d.id === selectedDeskId);
+            if (selectedDeskId === "all") return true;
+            const sender = cleanNum(msg.sender_phone);
+            const receiver = cleanNum(msg.receiver_phone);
+            const deskObj = ADMIN_DESKS.find((d) => d.id === selectedDeskId);
             if (!deskObj) return true;
 
-            const involvedDeskCode = DESK_PHONES.has(s) ? s : (DESK_PHONES.has(r) ? r : '');
+            const involvedDeskCode = DESK_PHONES.has(sender)
+                ? sender
+                : (DESK_PHONES.has(receiver) ? receiver : "");
+
             if (deskObj.code && involvedDeskCode !== deskObj.code) return false;
 
-            if (selectedDeskId === 'custom' || selectedDeskId === 'seller_affiliate' || selectedDeskId === 'global') {
-                if (involvedDeskCode !== '999999') return false;
-                const cat = detectDeskCategoryFromText(msg.message_text, involvedDeskCode);
-                if (selectedDeskId === 'custom') return cat === 'custom';
-                if (selectedDeskId === 'seller_affiliate') return cat === 'seller_affiliate';
+            if (
+                selectedDeskId === "custom" ||
+                selectedDeskId === "seller_affiliate" ||
+                selectedDeskId === "global"
+            ) {
+                if (involvedDeskCode !== "999999") return false;
+                const category = detectDeskCategoryFromText(msg.message_text, involvedDeskCode);
+                if (selectedDeskId === "custom") return category === "custom";
+                if (selectedDeskId === "seller_affiliate") return category === "seller_affiliate";
                 return true;
             }
             return true;
         }
 
         async function syncAdminData(showSpin = false) {
-            const spin = document.getElementById('refreshSpinIcon');
-            if (showSpin && spin) spin.classList.add('fa-spin');
+            if (isSyncing) return;
+            isSyncing = true;
+
+            const spinIcon = document.getElementById("refreshSpinIcon");
+            if (showSpin && spinIcon) spinIcon.classList.add("fa-spin");
 
             try {
-                const usersRes = await fetch('/api/chat?action=admin_get_all_users&_t=' + Date.now(), { cache: 'no-store' });
+                const usersRes = await fetch(`/api/chat?action=admin_get_all_users&_t=${Date.now()}`, {
+                    cache: "no-store"
+                });
+
                 if (usersRes.ok) {
-                    const uData = await usersRes.json();
-                    if (uData.success && Array.isArray(uData.users)) {
-                        adminUsers = uData.users.filter(u => !DESK_PHONES.has(cleanNum(u.phone_number)));
+                    const usersData = await usersRes.json().catch(() => ({}));
+                    if (usersData && usersData.success && Array.isArray(usersData.users)) {
+                        adminUsers = usersData.users.filter(
+                            (u) => !DESK_PHONES.has(cleanNum(u.phone_number))
+                        );
                     }
+                } else if (showSpin) {
+                    showAdminToast("Failed to load users list", true);
                 }
 
                 const combinedMsgs = [];
                 const seenIds = new Set();
 
-                for (const code of DESK_PHONES) {
+                const deskRequests = Array.from(DESK_PHONES).map(async (code) => {
                     try {
-                        const r = await fetch(`/api/chat?action=get_chat_messages&user_phone=${code}&_t=${Date.now()}`, { cache: 'no-store' });
-                        if (r.ok) {
-                            const d = await r.json();
-                            (d.messages || []).forEach(m => {
-                                const id = String(m.id || `${m.sender_phone}_${m.receiver_phone}_${m.timestamp}`);
-                                if (!seenIds.has(id)) {
-                                    seenIds.add(id);
-                                    combinedMsgs.push({
-                                        id,
-                                        sender_phone: cleanNum(m.sender_phone),
-                                        receiver_phone: cleanNum(m.receiver_phone),
-                                        message_type: m.message_type || 'text',
-                                        message_text: m.message_text || '',
-                                        media_url: m.media_url || '',
-                                        timestamp: Number(m.timestamp) || Date.now()
-                                    });
-                                }
-                            });
-                        }
-                    } catch (e) {}
-                }
+                        const res = await fetch(
+                            `/api/chat?action=get_chat_messages&user_phone=${encodeURIComponent(code)}&_t=${Date.now()}`,
+                            { cache: "no-store" }
+                        );
+                        if (!res.ok) return;
+
+                        const payload = await res.json().catch(() => ({}));
+                        if (!payload || !Array.isArray(payload.messages)) return;
+
+                        payload.messages.forEach((m) => {
+                            const id = String(
+                                m.id || `${m.sender_phone}_${m.receiver_phone}_${m.timestamp}`
+                            );
+                            if (!seenIds.has(id)) {
+                                seenIds.add(id);
+                                combinedMsgs.push({
+                                    id,
+                                    sender_phone: cleanNum(m.sender_phone),
+                                    receiver_phone: cleanNum(m.receiver_phone),
+                                    message_type: m.message_type || "text",
+                                    message_text: m.message_text || "",
+                                    media_url: m.media_url || "",
+                                    timestamp: Number(m.timestamp) || Date.now()
+                                });
+                            }
+                        });
+                    } catch (err) {}
+                });
+
+                await Promise.allSettled(deskRequests);
 
                 combinedMsgs.sort((a, b) => a.timestamp - b.timestamp);
                 adminAllMessages = combinedMsgs;
@@ -462,57 +630,75 @@
                 if (activeUserPhone) {
                     renderActiveConversation();
                 }
-            } catch (e) {
+            } catch (err) {
+                if (showSpin) showAdminToast("Network error while syncing", true);
             } finally {
-                if (spin) setTimeout(() => spin.classList.remove('fa-spin'), 400);
+                isSyncing = false;
+                if (spinIcon) {
+                    setTimeout(() => spinIcon.classList.remove("fa-spin"), 400);
+                }
             }
         }
 
         function getUserDisplayInfo(phone) {
-            const p = cleanNum(phone);
-            const found = adminUsers.find(u => cleanNum(u.phone_number) === p);
-            const name = found?.display_name || (p ? `Member ${p.slice(-4)}` : 'User');
-            const initial = name.trim().charAt(0).toUpperCase() || 'U';
+            const cleanPhone = cleanNum(phone);
+            const found = adminUsers.find((u) => cleanNum(u.phone_number) === cleanPhone);
+            const name = found?.display_name || (cleanPhone ? `Member ${cleanPhone.slice(-4)}` : "User");
+            const initial = name.trim().charAt(0).toUpperCase() || "U";
+
             return {
-                phone: p,
+                phone: cleanPhone,
                 name,
-                username: found?.username || ('user_' + p),
-                avatar: found?.avatar_url || '',
+                username: found?.username || `user_${cleanPhone}`,
+                avatar: found?.avatar_url || "",
                 initial
             };
         }
 
         function renderAvatarElement(info, sizeClass = "w-10 h-10") {
-            if (info.avatar && info.avatar.trim() !== '') {
-                return `<img src="${info.avatar}" class="${sizeClass} rounded-full object-cover bg-black shrink-0">`;
+            if (info.avatar && isSafeUrl(info.avatar)) {
+                return `<img src="${escapeText(info.avatar)}" alt="${escapeText(info.name)}" class="${sizeClass} rounded-full object-cover bg-black shrink-0">`;
             }
-            return `<div class="${sizeClass} rounded-full bg-white/5 flex items-center justify-center font-extrabold gold-gradient-text shrink-0">${info.initial}</div>`;
+            return `
+                <div class="${sizeClass} rounded-full bg-white/5 flex items-center justify-center font-extrabold gold-gradient-text shrink-0">
+                    ${escapeText(info.initial)}
+                </div>
+            `;
         }
 
         function renderAdminSidebar() {
-            const listEl = document.getElementById('adminSidebarList');
+            const listEl = document.getElementById("adminSidebarList");
             if (!listEl) return;
 
-            const q = (document.getElementById('adminSearchInput')?.value || '').toLowerCase().trim();
+            const query = (document.getElementById("adminSearchInput")?.value || "")
+                .toLowerCase()
+                .trim();
 
-            if (adminSidebarMode === 'users') {
-                const filteredUsers = adminUsers.filter(u => {
-                    const name = (u.display_name || '').toLowerCase();
-                    const uname = (u.username || '').toLowerCase();
+            if (adminSidebarMode === "users") {
+                const filteredUsers = adminUsers.filter((u) => {
+                    const name = (u.display_name || "").toLowerCase();
+                    const uname = (u.username || "").toLowerCase();
                     const ph = cleanNum(u.phone_number);
-                    return !q || name.includes(q) || uname.includes(q) || ph.includes(q);
+                    return !query || name.includes(query) || uname.includes(query) || ph.includes(query);
                 });
 
                 if (filteredUsers.length === 0) {
-                    listEl.innerHTML = `<div class="p-6 text-center theme-card rounded-2xl text-xs text-gray-400">No users found</div>`;
+                    listEl.innerHTML = `
+                        <div class="p-6 text-center theme-card rounded-2xl text-xs text-gray-400">
+                            No users found
+                        </div>
+                    `;
                     return;
                 }
 
-                listEl.innerHTML = filteredUsers.map(u => {
+                listEl.innerHTML = filteredUsers.map((u) => {
                     const info = getUserDisplayInfo(u.phone_number);
-                    const safeName = info.name.replace(/'/g, "\\'");
+                    const safeNameArg = encodeURIComponent(info.name);
                     return `
-                        <div onclick="openAdminConversation('${info.phone}')" class="flex items-center justify-between px-3.5 py-3 theme-card hover:bg-white/10 rounded-2xl cursor-pointer transition">
+                        <div
+                            onclick="openAdminConversation('${info.phone}')"
+                            class="flex items-center justify-between px-3.5 py-3 theme-card hover:bg-white/10 rounded-2xl cursor-pointer transition"
+                        >
                             <div class="flex items-center space-x-3 min-w-0 flex-1">
                                 ${renderAvatarElement(info, "w-10 h-10")}
                                 <div class="min-w-0 flex-1">
@@ -520,98 +706,129 @@
                                     <p class="text-[10px] text-gray-400 truncate">@${escapeText(info.username)}</p>
                                 </div>
                             </div>
-                            <button type="button" onclick="event.stopPropagation(); deleteAdminUser('${info.phone}', '${safeName}')" class="p-2 cursor-pointer" title="Remove">
+                            <button
+                                type="button"
+                                onclick="event.stopPropagation(); deleteAdminUser('${info.phone}', decodeURIComponent('${safeNameArg}'))"
+                                class="p-2 cursor-pointer"
+                                title="Remove"
+                            >
                                 <i class="fa-solid fa-trash-can text-red-400 text-xs"></i>
                             </button>
                         </div>
                     `;
-                }).join('');
+                }).join("");
                 return;
             }
 
-            // Group messages by external user phone
             const threadMap = new Map();
-            adminAllMessages.forEach(m => {
-                if (!messageMatchesSelectedDesk(m)) return;
-                const s = m.sender_phone;
-                const r = m.receiver_phone;
-                const userPhone = DESK_PHONES.has(s) ? r : (DESK_PHONES.has(r) ? s : '');
+            adminAllMessages.forEach((msg) => {
+                if (!messageMatchesSelectedDesk(msg)) return;
+                const sender = msg.sender_phone;
+                const receiver = msg.receiver_phone;
+                const userPhone = DESK_PHONES.has(sender)
+                    ? receiver
+                    : (DESK_PHONES.has(receiver) ? sender : "");
+
                 if (!userPhone || DESK_PHONES.has(userPhone)) return;
 
-                const deskCode = DESK_PHONES.has(s) ? s : r;
+                const deskCode = DESK_PHONES.has(sender) ? sender : receiver;
                 const existing = threadMap.get(userPhone);
-                if (!existing || m.timestamp >= existing.lastTimestamp) {
+
+                if (!existing || msg.timestamp >= existing.lastTimestamp) {
                     threadMap.set(userPhone, {
                         userPhone,
                         deskCode,
-                        lastText: m.message_text || (m.message_type ? `[${m.message_type}]` : ''),
-                        lastTimestamp: m.timestamp
+                        lastText: msg.message_text || (msg.message_type ? `[${msg.message_type}]` : ""),
+                        lastTimestamp: msg.timestamp
                     });
                 }
             });
 
             const threads = Array.from(threadMap.values())
                 .sort((a, b) => b.lastTimestamp - a.lastTimestamp)
-                .filter(t => {
+                .filter((t) => {
                     const info = getUserDisplayInfo(t.userPhone);
-                    return !q || info.name.toLowerCase().includes(q) || t.lastText.toLowerCase().includes(q) || t.userPhone.includes(q);
+                    return (
+                        !query ||
+                        info.name.toLowerCase().includes(query) ||
+                        t.lastText.toLowerCase().includes(query) ||
+                        t.userPhone.includes(query)
+                    );
                 });
 
             if (threads.length === 0) {
-                listEl.innerHTML = `<div class="p-6 text-center theme-card rounded-2xl text-xs text-gray-400">No messages in this desk</div>`;
+                listEl.innerHTML = `
+                    <div class="p-6 text-center theme-card rounded-2xl text-xs text-gray-400">
+                        No messages in this desk
+                    </div>
+                `;
                 return;
             }
 
-            listEl.innerHTML = threads.map(t => {
+            listEl.innerHTML = threads.map((t) => {
                 const info = getUserDisplayInfo(t.userPhone);
                 const isSelected = activeUserPhone === t.userPhone;
-                const timeLabel = new Date(t.lastTimestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const timeLabel = new Date(t.lastTimestamp).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
                 return `
-                    <div onclick="openAdminConversation('${t.userPhone}', '${t.deskCode}')"
-                        class="flex items-center justify-between px-3.5 py-3 rounded-2xl cursor-pointer transition ${isSelected ? 'bg-white/10' : 'theme-card hover:bg-white/10'}">
+                    <div
+                        onclick="openAdminConversation('${t.userPhone}', '${t.deskCode}')"
+                        class="flex items-center justify-between px-3.5 py-3 rounded-2xl cursor-pointer transition ${isSelected ? "bg-white/10" : "theme-card hover:bg-white/10"}"
+                    >
                         <div class="flex items-center space-x-3 min-w-0 flex-1">
                             ${renderAvatarElement(info, "w-10 h-10")}
                             <div class="min-w-0 flex-1">
                                 <div class="flex justify-between items-center">
-                                    <p class="text-xs font-bold ${isSelected ? 'pink-gradient-text' : 'gold-gradient-text'} truncate">${escapeText(info.name)}</p>
-                                    <span class="text-[9px] text-gray-500 shrink-0 ml-2">${timeLabel}</span>
+                                    <p class="text-xs font-bold ${isSelected ? "pink-gradient-text" : "gold-gradient-text"} truncate">
+                                        ${escapeText(info.name)}
+                                    </p>
+                                    <span class="text-[9px] text-gray-500 shrink-0 ml-2">${escapeText(timeLabel)}</span>
                                 </div>
                                 <p class="text-[10px] text-gray-400 truncate mt-0.5">${escapeText(t.lastText)}</p>
                             </div>
                         </div>
                     </div>
                 `;
-            }).join('');
+            }).join("");
         }
 
-        function openAdminConversation(userPhone, deskCode = '') {
+        function openAdminConversation(userPhone, deskCode = "") {
             activeUserPhone = cleanNum(userPhone);
             if (deskCode) {
                 activeReplyDeskPhone = cleanNum(deskCode);
             } else {
-                const deskObj = ADMIN_DESKS.find(d => d.id === selectedDeskId);
-                activeReplyDeskPhone = (deskObj && deskObj.code) ? deskObj.code : "999999";
+                const deskObj = ADMIN_DESKS.find((d) => d.id === selectedDeskId);
+                activeReplyDeskPhone = deskObj && deskObj.code ? deskObj.code : "999999";
             }
 
-            const panel = document.getElementById('adminChatPanel');
+            const panel = document.getElementById("adminChatPanel");
             if (panel) {
-                panel.classList.remove('hidden');
+                panel.classList.remove("hidden");
                 if (window.innerWidth < 768) {
                     panel.className = "fixed inset-0 z-40 flex flex-col bg-[#000000] h-[100dvh]";
                 } else {
-                    panel.style.display = 'flex';
-                    panel.classList.add('flex-col');
+                    panel.style.display = "flex";
+                    panel.classList.add("flex-col");
                 }
             }
 
-            document.getElementById('adminActiveHeader')?.classList.remove('hidden');
-            if (document.getElementById('adminActiveHeader')) document.getElementById('adminActiveHeader').style.display = 'flex';
+            const headerEl = document.getElementById("adminActiveHeader");
+            if (headerEl) {
+                headerEl.classList.remove("hidden");
+                headerEl.style.display = "flex";
+            }
 
-            document.getElementById('adminReplyBar')?.classList.remove('hidden');
-            if (document.getElementById('adminReplyBar')) document.getElementById('adminReplyBar').style.display = 'flex';
+            const replyBarEl = document.getElementById("adminReplyBar");
+            if (replyBarEl) {
+                replyBarEl.classList.remove("hidden");
+                replyBarEl.style.display = "flex";
+            }
 
             if (window.innerWidth < 768) {
-                document.getElementById('adminSidebar')?.classList.add('hidden');
+                document.getElementById("adminSidebar")?.classList.add("hidden");
             }
 
             renderAdminSidebar();
@@ -619,85 +836,102 @@
         }
 
         function backToAdminSidebarMobile() {
-            const panel = document.getElementById('adminChatPanel');
+            const panel = document.getElementById("adminChatPanel");
             if (panel) {
-                panel.classList.add('hidden');
-                panel.style.display = '';
+                panel.classList.add("hidden");
+                panel.style.display = "";
             }
-            document.getElementById('adminSidebar')?.classList.remove('hidden');
+            document.getElementById("adminSidebar")?.classList.remove("hidden");
             activeUserPhone = "";
         }
 
         function renderActiveConversation() {
-            const box = document.getElementById('adminMessagesBox');
+            const box = document.getElementById("adminMessagesBox");
             if (!box || !activeUserPhone) return;
 
             const info = getUserDisplayInfo(activeUserPhone);
-            const nameEl = document.getElementById('adminPeerName');
-            const metaEl = document.getElementById('adminPeerMeta');
-            const avBox = document.getElementById('adminPeerAvatar');
+            const nameEl = document.getElementById("adminPeerName");
+            const metaEl = document.getElementById("adminPeerMeta");
+            const avatarBox = document.getElementById("adminPeerAvatar");
 
             if (nameEl) nameEl.textContent = info.name;
             if (metaEl) metaEl.textContent = `Desk +${activeReplyDeskPhone}`;
-            if (avBox) avBox.innerHTML = renderAvatarElement(info, "w-9 h-9");
+            if (avatarBox) avatarBox.innerHTML = renderAvatarElement(info, "w-9 h-9");
 
-            const threadMsgs = adminAllMessages.filter(m =>
-                (m.sender_phone === activeUserPhone && DESK_PHONES.has(m.receiver_phone)) ||
-                (m.receiver_phone === activeUserPhone && DESK_PHONES.has(m.sender_phone))
+            const threadMsgs = adminAllMessages.filter(
+                (m) =>
+                    (m.sender_phone === activeUserPhone && DESK_PHONES.has(m.receiver_phone)) ||
+                    (m.receiver_phone === activeUserPhone && DESK_PHONES.has(m.sender_phone))
             );
 
             if (threadMsgs.length === 0) {
-                box.innerHTML = `<div class="m-auto text-center text-xs text-gray-400">Start conversation with ${escapeText(info.name)}</div>`;
+                box.innerHTML = `
+                    <div class="m-auto text-center text-xs text-gray-400">
+                        Start conversation with ${escapeText(info.name)}
+                    </div>
+                `;
                 return;
             }
 
-            box.innerHTML = threadMsgs.map(m => {
+            box.innerHTML = threadMsgs.map((m) => {
                 const isAdminSide = DESK_PHONES.has(m.sender_phone);
-                const timeStr = new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const timeStr = new Date(m.timestamp).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
                 let mediaHtml = `<p class="text-xs text-white break-words leading-relaxed">${escapeText(m.message_text)}</p>`;
 
-                if (m.media_url && m.message_type === 'image') {
-                    mediaHtml = `<img src="${m.media_url}" class="rounded-xl max-w-[240px] max-h-60 object-cover">`;
-                } else if (m.media_url && m.message_type === 'audio') {
-                    mediaHtml = `<audio src="${m.media_url}" controls class="w-full min-w-[200px] h-9"></audio>`;
-                } else if (m.media_url && m.message_type === 'pdf') {
-                    mediaHtml = `<a href="${m.media_url}" download="document.pdf" class="text-xs font-bold gold-gradient-text underline">PDF File</a>`;
+                if (m.media_url && isSafeUrl(m.media_url)) {
+                    const safeUrl = escapeText(m.media_url);
+                    if (m.message_type === "image") {
+                        mediaHtml = `<img src="${safeUrl}" alt="Attachment" class="rounded-xl max-w-[240px] max-h-60 object-cover">`;
+                    } else if (m.message_type === "audio") {
+                        mediaHtml = `<audio src="${safeUrl}" controls class="w-full min-w-[200px] h-9"></audio>`;
+                    } else if (m.message_type === "pdf") {
+                        mediaHtml = `<a href="${safeUrl}" download="document.pdf" class="text-xs font-bold gold-gradient-text underline">PDF File</a>`;
+                    }
                 }
 
                 return `
-                    <div class="flex flex-col ${isAdminSide ? 'items-end' : 'items-start'} my-1 group">
-                        <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl ${isAdminSide ? 'chat-bubble-admin' : 'chat-bubble-user'}">
+                    <div class="flex flex-col ${isAdminSide ? "items-end" : "items-start"} my-1 group">
+                        <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl ${isAdminSide ? "chat-bubble-admin" : "chat-bubble-user"}">
                             ${mediaHtml}
                             <div class="flex items-center justify-end space-x-2 mt-1">
-                                <span class="text-[9px] text-gray-400">${timeStr}</span>
-                                <button type="button" onclick="deleteSingleAdminMsg('${m.id}')" class="opacity-60 hover:opacity-100 cursor-pointer" title="Delete">
+                                <span class="text-[9px] text-gray-400">${escapeText(timeStr)}</span>
+                                <button
+                                    type="button"
+                                    onclick="deleteSingleAdminMsg('${escapeText(m.id)}')"
+                                    class="opacity-60 hover:opacity-100 cursor-pointer"
+                                    title="Delete"
+                                >
                                     <i class="fa-solid fa-trash text-[9px] text-red-400"></i>
                                 </button>
                             </div>
                         </div>
                     </div>
                 `;
-            }).join('');
+            }).join("");
 
             box.scrollTop = box.scrollHeight;
         }
 
         async function sendAdminReply() {
-            const inp = document.getElementById('adminReplyInput');
-            const text = inp ? inp.value.trim() : '';
+            const inputEl = document.getElementById("adminReplyInput");
+            const text = inputEl ? inputEl.value.trim() : "";
             if (!text || !activeUserPhone) return;
 
-            inp.value = '';
-            const msgId = 'adm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+            inputEl.value = "";
+            const msgId = `adm_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
             const nowTs = Date.now();
 
             const newMsg = {
                 id: msgId,
                 sender_phone: activeReplyDeskPhone,
                 receiver_phone: activeUserPhone,
-                message_type: 'text',
+                message_type: "text",
                 message_text: text,
-                media_url: '',
+                media_url: "",
                 timestamp: nowTs
             };
 
@@ -706,75 +940,133 @@
             renderAdminSidebar();
 
             try {
-                await fetch('/api/chat?action=send_chat_message', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                const res = await fetch("/api/chat?action=send_chat_message", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         id: msgId,
                         sender_phone: activeReplyDeskPhone,
                         receiver_phone: activeUserPhone,
                         message_text: text,
-                        media_url: '',
-                        message_type: 'text',
+                        media_url: "",
+                        message_type: "text",
                         timestamp: nowTs
                     })
                 });
-            } catch (e) {
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || data.success === false) {
+                    showAdminToast(data.error || "Reply failed on server", true);
+                }
+            } catch (err) {
                 showAdminToast("Failed to send reply", true);
             }
         }
 
         async function deleteSingleAdminMsg(msgId) {
-            adminAllMessages = adminAllMessages.filter(m => String(m.id) !== String(msgId));
+            const prevMessages = [...adminAllMessages];
+            adminAllMessages = adminAllMessages.filter((m) => String(m.id) !== String(msgId));
             renderActiveConversation();
             renderAdminSidebar();
+
             try {
-                await fetch('/api/chat?action=delete_message', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                const res = await fetch("/api/chat?action=delete_message", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ message_id: msgId })
                 });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || data.success === false) {
+                    adminAllMessages = prevMessages;
+                    renderActiveConversation();
+                    renderAdminSidebar();
+                    showAdminToast(data.error || "Delete failed", true);
+                    return;
+                }
                 showAdminToast("Deleted");
-            } catch (e) {}
+            } catch (err) {
+                adminAllMessages = prevMessages;
+                renderActiveConversation();
+                renderAdminSidebar();
+                showAdminToast("Network error while deleting", true);
+            }
         }
 
         async function clearCurrentUserThread() {
             if (!activeUserPhone) return;
-            const targetMsgs = adminAllMessages.filter(m =>
-                (m.sender_phone === activeUserPhone && DESK_PHONES.has(m.receiver_phone)) ||
-                (m.receiver_phone === activeUserPhone && DESK_PHONES.has(m.sender_phone))
+            const prevMessages = [...adminAllMessages];
+            const targetMsgs = adminAllMessages.filter(
+                (m) =>
+                    (m.sender_phone === activeUserPhone && DESK_PHONES.has(m.receiver_phone)) ||
+                    (m.receiver_phone === activeUserPhone && DESK_PHONES.has(m.sender_phone))
             );
-            adminAllMessages = adminAllMessages.filter(m => !targetMsgs.some(t => String(t.id) === String(m.id)));
+
+            adminAllMessages = adminAllMessages.filter(
+                (m) => !targetMsgs.some((t) => String(t.id) === String(m.id))
+            );
             renderActiveConversation();
             renderAdminSidebar();
 
-            await Promise.allSettled(targetMsgs.map(m =>
-                fetch('/api/chat?action=delete_message', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message_id: m.id })
-                }).catch(() => {})
-            ));
+            const results = await Promise.allSettled(
+                targetMsgs.map((m) =>
+                    fetch("/api/chat?action=delete_message", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ message_id: m.id })
+                    }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("Delete failed"))))
+                )
+            );
+
+            const hasFailure = results.some(
+                (r) => r.status === "rejected" || (r.value && r.value.success === false)
+            );
+
+            if (hasFailure) {
+                adminAllMessages = prevMessages;
+                renderActiveConversation();
+                renderAdminSidebar();
+                showAdminToast("Could not clear all messages", true);
+                return;
+            }
             showAdminToast("Thread cleared");
         }
 
         async function deleteAdminUser(phone, name) {
-            adminUsers = adminUsers.filter(u => cleanNum(u.phone_number) !== cleanNum(phone));
-            if (activeUserPhone === cleanNum(phone)) {
+            const cleanTarget = cleanNum(phone);
+            const prevUsers = [...adminUsers];
+
+            adminUsers = adminUsers.filter((u) => cleanNum(u.phone_number) !== cleanTarget);
+
+            if (activeUserPhone === cleanTarget) {
                 activeUserPhone = "";
-                document.getElementById('adminActiveHeader')?.classList.add('hidden');
-                document.getElementById('adminReplyBar')?.classList.add('hidden');
-                document.getElementById('adminMessagesBox').innerHTML = `<div class="m-auto text-center text-xs text-gray-400">User removed</div>`;
+                document.getElementById("adminActiveHeader")?.classList.add("hidden");
+                document.getElementById("adminReplyBar")?.classList.add("hidden");
+                const msgBox = document.getElementById("adminMessagesBox");
+                if (msgBox) {
+                    msgBox.innerHTML = `<div class="m-auto text-center text-xs text-gray-400">User removed</div>`;
+                }
             }
+
             renderAdminSidebar();
+
             try {
-                await fetch('/api/chat?action=admin_delete_user', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ phone_number: phone })
+                const res = await fetch("/api/chat?action=admin_delete_user", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ phone_number: cleanTarget })
                 });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || data.success === false) {
+                    adminUsers = prevUsers;
+                    renderAdminSidebar();
+                    showAdminToast(data.error || "Failed to remove user", true);
+                    return;
+                }
                 showAdminToast(`Removed ${name}`);
-            } catch (e) {}
+            } catch (err) {
+                adminUsers = prevUsers;
+                renderAdminSidebar();
+                showAdminToast("Network error while removing user", true);
+            }
         }
 
         function initAdminWorkspace() {
@@ -786,10 +1078,17 @@
             }, 3500);
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            if (sessionStorage.getItem('rorraxy_admin_unlocked') === 'true') {
-                document.getElementById('adminLockScreen')?.classList.add('hidden');
+        window.addEventListener("DOMContentLoaded", () => {
+            let isUnlocked = false;
+            try {
+                isUnlocked = sessionStorage.getItem(STORAGE_UNLOCK_KEY) === "true";
+            } catch (e) {}
+
+            if (isUnlocked) {
+                setLockScreenVisible(false);
                 initAdminWorkspace();
+            } else {
+                setLockScreenVisible(true);
             }
         });
     </script>
