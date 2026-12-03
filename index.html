@@ -45,7 +45,7 @@
             caret-color: #F5D061;
         }
         input::placeholder, textarea::placeholder {
-            color: rgba(255, 255, 255, 0.24) !important;
+            color: rgba(255, 255, 255, 0.20) !important;
             opacity: 1 !important;
             font-weight: 300;
         }
@@ -369,33 +369,24 @@
         const VAPID_PUBLIC_KEY = 'BCBiWUjGgLLCZe0Ft--JrJLyFPFqsSVfu9dsCQDN1bG2_wT4TBFq7s1SvHPPRKhTGUMGpA2QAQJ29K2fEdabU6Q';
 
         /**
-         * 1. Custom Product & Order Desk -> Dedicated Admin Routing Number: "666666"
-         * Selected & opened automatically upon verification so customers can immediately talk with Admin.
+         * Primary Desk: Custom Product & Order Desk (666666)
          */
         const CUSTOM_ORDER_DESK = {
             id: "custom_order_desk",
             phone: "666666",
             name: "Custom Product & Order Desk",
-            tag: "Direct Admin",
-            tagPink: true,
-            iconClass: "fa-solid fa-wand-magic-sparkles",
-            sub: "Direct admin chat for custom products & orders"
+            iconClass: "fa-solid fa-wand-magic-sparkles"
         };
 
         /**
-         * 2. Support Team -> Dedicated Support Number: "999999" (plus regional desks)
+         * Secondary Desk: Support Team (999999)
          */
-        const RORRAXY_SUPPORT_TEAM = [
-            { id: "sup_main", phone: "999999", name: "Support Team", tag: "24/7 Live", tagPink: true, iconClass: "fa-solid fa-headset", sub: "24/7 Customer Support & Assistance" },
-            { id: "sup_order", phone: "999999", name: "Order & Tracking Desk", tag: "Live", tagPink: false, iconClass: "fa-solid fa-truck-fast", sub: "Order status, shipping & delivery" },
-            { id: "sup_seller", phone: "999999", name: "Seller & Affiliate", tag: "", tagPink: false, isSellerLogo: true, iconClass: "fa-solid fa-store", sub: "Partner onboarding & B2B/B2C" },
-            { id: "sup_asia", phone: "999999", name: "Asia Support", flag: "🌏", tagPink: false, iconClass: "fa-solid fa-earth-asia", sub: "Regional desk • Asia" },
-            { id: "sup_europe", phone: "999999", name: "Europe Support", flag: "🇪🇺", tagPink: false, iconClass: "fa-solid fa-earth-europe", sub: "Regional desk • Europe" },
-            { id: "sup_na", phone: "999999", name: "North America Support", flag: "🇺🇸", tagPink: false, iconClass: "fa-solid fa-earth-americas", sub: "Regional desk • North America" },
-            { id: "sup_sa", phone: "999999", name: "South America Support", flag: "🇧🇷", tagPink: false, iconClass: "fa-solid fa-earth-americas", sub: "Regional desk • South America" },
-            { id: "sup_africa", phone: "999999", name: "Africa Support", flag: "🌍", tagPink: false, iconClass: "fa-solid fa-earth-africa", sub: "Regional desk • Africa" },
-            { id: "sup_oceania", phone: "999999", name: "Oceania Support", flag: "🇦🇺", tagPink: false, iconClass: "fa-solid fa-earth-oceania", sub: "Regional desk • Oceania" }
-        ];
+        const SUPPORT_TEAM_DESK = {
+            id: "support_team_desk",
+            phone: "999999",
+            name: "Support Team",
+            iconClass: "fa-solid fa-headset"
+        };
 
         const GLOBAL_COUNTRIES = [
             { flag: "🇦🇫", name: "Afghanistan", code: "93" }, { flag: "🇦🇱", name: "Albania", code: "355" },
@@ -581,543 +572,10 @@
         }
 
         /**
-         * Fast Client-Side Image Optimizer:
-         * Compresses & resizes customer photos cleanly before transmission.
-         */
-        function optimizeImageFile(file, maxDimension = 1280, quality = 0.82) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        let width = img.width;
-                        let height = img.height;
-
-                        if (width > maxDimension || height > maxDimension) {
-                            if (width > height) {
-                                height = Math.round((height * maxDimension) / width);
-                                width = maxDimension;
-                            } else {
-                                width = Math.round((width * maxDimension) / height);
-                                height = maxDimension;
-                            }
-                        }
-
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.imageSmoothingEnabled = true;
-                        ctx.imageSmoothingQuality = 'high';
-                        ctx.drawImage(img, 0, 0, width, height);
-
-                        resolve(canvas.toDataURL('image/jpeg', quality));
-                    };
-                    img.onerror = reject;
-                    img.src = event.target.result;
-                };
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
-
-        async function detectUserCountry() {
-            renderCountryListItems('');
-            try {
-                const ipRes = await fetchWithTimeout('https://ipapi.co/json/', {}, 2200);
-                if (ipRes.ok) {
-                    const ipData = await ipRes.json();
-                    userDeviceIp = ipData.ip || 'Unknown';
-                    userDetectedCountryName = ipData.country_name || '';
-                    const found = GLOBAL_COUNTRIES.find(c => c.name.toLowerCase() === userDetectedCountryName.toLowerCase());
-                    if (found) selectCountryItem(found.flag, found.name, found.code);
-                }
-            } catch (e) {}
-        }
-
-        function renderCountryListItems(searchQuery = '') {
-            const scrollArea = document.getElementById('countryListScrollArea');
-            if (!scrollArea) return;
-            const q = searchQuery.toLowerCase().trim();
-            const filtered = GLOBAL_COUNTRIES.filter(c => c.name.toLowerCase().includes(q) || c.code.includes(q));
-
-            if (filtered.length === 0) {
-                scrollArea.innerHTML = `<div class="py-6 text-center text-xs text-gray-300">No matching country found</div>`;
-                return;
-            }
-
-            scrollArea.innerHTML = filtered.map(c => {
-                const isSelected = c.code === selectedCountryData.code && c.name === selectedCountryData.name;
-                return `
-                    <div onclick="selectCountryItem('${c.flag}', '${c.name.replace(/'/g, "\\'")}', '${c.code}')"
-                        class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl cursor-pointer hover:bg-white/10 transition ${isSelected ? 'bg-amber-400/15 text-amber-300 font-bold' : 'text-white font-medium'}">
-                        <div class="flex items-center space-x-3 min-w-0 flex-1">
-                            <span class="text-lg emoji-flag shrink-0">${c.flag}</span>
-                            <span class="text-xs truncate">${c.name}</span>
-                        </div>
-                        <span class="text-xs text-amber-300 font-bold shrink-0 ml-3">+${c.code}</span>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function toggleCountryDropdownModal() {
-            const modal = document.getElementById('countryDropdownModal');
-            if (!modal) return;
-            modal.classList.toggle('hidden');
-            if (!modal.classList.contains('hidden')) document.getElementById('countrySearchBox')?.focus();
-        }
-
-        function filterCountryList(val) { renderCountryListItems(val); }
-
-        function selectCountryItem(flag, name, code) {
-            selectedCountryData = { flag, name, code };
-            document.getElementById('selectedFlagDisplay').textContent = flag;
-            document.getElementById('selectedCodeDisplay').textContent = '+' + code;
-            document.getElementById('countryDropdownModal')?.classList.add('hidden');
-            const phoneInput = document.getElementById('vPhoneInput');
-            if (phoneInput) phoneInput.placeholder = "Mobile number";
-        }
-
-        window.addEventListener('click', (e) => {
-            const btn = document.getElementById('countryDropdownBtn');
-            const modal = document.getElementById('countryDropdownModal');
-            if (modal && btn && !modal.contains(e.target) && !btn.contains(e.target)) modal.classList.add('hidden');
-        });
-
-        window.submitVerifyStep1 = async function() {
-            const nameInput = document.getElementById('vFullName');
-            const phoneInput = document.getElementById('vPhoneInput');
-            const btn = document.getElementById('btnStep1Continue');
-
-            const name = nameInput ? nameInput.value.trim() : '';
-            const rawPhone = phoneInput ? phoneInput.value.trim().replace(/^0+/, '') : '';
-
-            if (!name) { showToast("Please enter your full name", true); nameInput?.focus(); return; }
-            if (!rawPhone || rawPhone.length < 5) { showToast("Please enter a valid mobile number", true); phoneInput?.focus(); return; }
-
-            if (btn) { btn.disabled = true; btn.style.opacity = '0.7'; }
-
-            tempVerifyName = name;
-            tempVerifyPhone = normPhone(selectedCountryData.code + rawPhone);
-            generatedOtpCode = Math.floor(100000 + Math.random() * 900000).toString();
-            existingCloudAccount = null;
-
-            try {
-                sessionStorage.setItem('temp_verify_name', tempVerifyName);
-                sessionStorage.setItem('temp_verify_phone', tempVerifyPhone);
-                sessionStorage.setItem('temp_verify_country', selectedCountryData.name);
-            } catch (e) {}
-
-            try {
-                const res = await fetchWithTimeout('/api/chat?action=send_magic_link', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        display_name: tempVerifyName,
-                        phone: tempVerifyPhone,
-                        magic_code: generatedOtpCode,
-                        ip: userDeviceIp
-                    })
-                }, 4000);
-
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.user) existingCloudAccount = data.user;
-                }
-            } catch (e) {}
-
-            if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
-
-            document.getElementById('verifyStep1')?.classList.add('hidden');
-            const step2El = document.getElementById('verifyStep2');
-            if (step2El) { step2El.style.display = 'block'; step2El.classList.remove('hidden'); }
-            const otpInput = document.getElementById('vOtpInput');
-            if (otpInput) otpInput.value = generatedOtpCode;
-        };
-
-        window.submitVerifyStep2 = async function() {
-            const otpEl = document.getElementById('vOtpInput');
-            const entered = otpEl ? otpEl.value.trim() : '';
-            if (!entered || entered.length < 4) { showToast("Please enter the verification code", true); return; }
-
-            if (!tempVerifyPhone) tempVerifyPhone = sessionStorage.getItem('temp_verify_phone') || normPhone(selectedCountryData.code + "1700000000");
-            if (!tempVerifyName) tempVerifyName = sessionStorage.getItem('temp_verify_name') || "User";
-            const chosenCountry = sessionStorage.getItem('temp_verify_country') || selectedCountryData.name;
-
-            const cleanVerifyPhone = normPhone(tempVerifyPhone);
-            if (!existingCloudAccount) {
-                try {
-                    const checkRes = await fetchWithTimeout(`/api/chat?action=get_user_profile&phone=${cleanVerifyPhone}&_t=${Date.now()}`, {}, 2800);
-                    if (checkRes.ok) {
-                        const checkData = await checkRes.json();
-                        if (checkData.user) existingCloudAccount = checkData.user;
-                    }
-                } catch (e) {}
-            }
-
-            const cloudUser = existingCloudAccount;
-            const finalName = (cloudUser?.display_name && cloudUser.display_name !== 'User') ? cloudUser.display_name : tempVerifyName;
-            const finalUsername = cloudUser?.username || ('user_' + cleanVerifyPhone);
-            const finalAvatar = cloudUser?.avatar_url || "";
-
-            localStorage.setItem('message_verified_v18', 'true');
-            savedProfiles[0] = {
-                name: finalName,
-                phone: cleanVerifyPhone,
-                username: finalUsername,
-                themeColor: "emerald",
-                avatar: finalAvatar,
-                country: chosenCountry
-            };
-            saveProfiles();
-
-            fetchWithTimeout('/api/chat?action=register_or_update_user', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ phone: cleanVerifyPhone, name: finalName, username: finalUsername, avatar: finalAvatar, is_edit: false })
-            }, 3500).catch(() => {});
-
-            initAppAfterVerification();
-        };
-
-        function applyBottomNavState(selectedKey) {
-            const navItems = ['Profile', 'Discover', 'Chat', 'B2C', 'B2B'];
-            navItems.forEach(item => {
-                const icon = document.getElementById('icon' + item);
-                const label = document.getElementById('label' + item);
-                if (icon) { icon.classList.remove('pink-icon'); icon.classList.add('gold-icon'); }
-                if (label) { label.classList.remove('pink-gradient-text', 'font-bold'); label.classList.add('gold-gradient-text', 'font-semibold'); }
-            });
-
-            const activeIcon = document.getElementById('icon' + selectedKey);
-            const activeLabel = document.getElementById('label' + selectedKey);
-            if (activeIcon) { activeIcon.classList.remove('gold-icon'); activeIcon.classList.add('pink-icon'); }
-            if (activeLabel) { activeLabel.classList.remove('gold-gradient-text', 'font-semibold'); activeLabel.classList.add('pink-gradient-text', 'font-bold'); }
-        }
-
-        function selectExternalNav(type) {
-            if (type === 'b2c') applyBottomNavState('B2C');
-            if (type === 'b2b') applyBottomNavState('B2B');
-        }
-
-        function switchTab(tabName) {
-            activeTabName = tabName;
-            const keyMap = { profile: 'Profile', discover: 'Discover', chat: 'Chat' };
-            applyBottomNavState(keyMap[tabName] || 'Chat');
-
-            const sidebarList = document.getElementById('sidebarContentList');
-            if (sidebarList) sidebarList.innerHTML = '';
-
-            if (tabName === 'profile') {
-                renderProfileView(false);
-                fetchCloudContacts();
-            } else if (tabName === 'discover') {
-                selectedDiscoverCountry = null;
-                renderDiscoverDirectory();
-                fetchCloudContacts();
-            } else if (tabName === 'chat') {
-                renderChatHistoryList();
-                fetchCloudContacts();
-            }
-        }
-
-        async function fetchCloudContacts() {
-            try {
-                const res = await fetch('/api/chat?action=get_global_users&_t=' + Date.now(), { cache: 'no-store' });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (data.success && Array.isArray(data.users)) {
-                        const myPhone = normPhone(savedProfiles[0]?.phone);
-                        const syncedContacts = [];
-
-                        data.users.forEach(u => {
-                            const phone = normPhone(u.phone_number);
-                            if (!phone) return;
-                            if (phone === myPhone && savedProfiles[0]) {
-                                savedProfiles[0].name = u.display_name || savedProfiles[0].name;
-                                savedProfiles[0].username = u.username || savedProfiles[0].username;
-                                if (u.avatar_url) savedProfiles[0].avatar = u.avatar_url;
-                                saveProfiles();
-                            }
-                            syncedContacts.push({
-                                name: u.display_name || 'User',
-                                phone: phone,
-                                username: u.username || ('user_' + phone),
-                                avatar: u.avatar_url || '',
-                                isOnline: u.is_online === 1
-                            });
-                        });
-
-                        window.GLOBAL_CLOUD_USERS = syncedContacts;
-                        localStorage.setItem('message_contacts_v18', JSON.stringify(syncedContacts));
-
-                        if (activeTabName === 'discover') {
-                            selectedDiscoverCountry ? renderCountryContactsView(selectedDiscoverCountry) : renderDiscoverDirectory(document.getElementById('discoverCountrySearch')?.value || '');
-                        } else if (activeTabName === 'profile' && !document.getElementById('editNameInput')) {
-                            renderProfileView(false);
-                        } else if (activeTabName === 'chat') {
-                            renderChatHistoryList();
-                        }
-                    }
-                }
-            } catch (e) {}
-        }
-
-        function renderDiscoverDirectory(searchQuery = '') {
-            const listContainer = document.getElementById('sidebarContentList');
-            if (!listContainer) return;
-            if (selectedDiscoverCountry) { renderCountryContactsView(selectedDiscoverCountry); return; }
-
-            const q = searchQuery.toLowerCase().trim();
-            const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
-            const myProfileCountry = getActiveProfile().country || userDetectedCountryName || getCountryInfo(getActiveProfile().phone).name;
-
-            const sortedCountries = [...GLOBAL_COUNTRIES].sort((a, b) => {
-                if (a.name.toLowerCase() === myProfileCountry.toLowerCase()) return -1;
-                if (b.name.toLowerCase() === myProfileCountry.toLowerCase()) return 1;
-                return 0;
-            }).filter(c => c.name.toLowerCase().includes(q));
-
-            const cardsHtml = sortedCountries.map((country, idx) => {
-                const liveCount = allUsers.filter(u => normPhone(u.phone).startsWith(country.code)).length;
-                const baseSeed = ((idx * 7 + country.name.length * 3) % 16) + 5;
-                const displayCount = baseSeed + liveCount;
-                const isLocal = country.name.toLowerCase() === myProfileCountry.toLowerCase();
-                const badgeText = isLocal ? `Active • ${displayCount}` : `${displayCount} Members`;
-
-                return `
-                    <div onclick="openDiscoverCountry('${country.flag}', '${country.name.replace(/'/g, "\\'")}', '${country.code}')"
-                        class="p-3 rounded-2xl cursor-pointer flex flex-col items-center text-center transition ${isLocal ? 'active-desk-card' : 'theme-card hover:bg-white/[0.06]'}">
-                        <span class="text-2xl emoji-flag">${country.flag}</span>
-                        <span class="text-xs font-bold text-white mt-1 truncate w-full">${country.name}</span>
-                        <span class="text-[9px] mt-1 gold-gradient-text font-semibold">${badgeText}</span>
-                    </div>
-                `;
-            }).join('');
-
-            listContainer.innerHTML = `
-                <div class="p-1.5 space-y-3">
-                    <div class="flex items-center space-x-2 theme-input px-3.5 py-2.5 rounded-2xl">
-                        <input type="text" id="discoverCountrySearch" placeholder="Search country" value="${searchQuery}" class="w-full bg-transparent text-xs text-white" oninput="renderDiscoverDirectory(this.value)">
-                        <i class="fa-solid fa-magnifying-glass gold-icon text-xs"></i>
-                    </div>
-                    <div class="p-3.5 rounded-2xl text-center theme-card">
-                        <h2 class="text-xs font-bold gold-gradient-text uppercase tracking-wider">Global Directory</h2>
-                        <p class="text-[10px] text-gray-300 mt-0.5">${myProfileCountry}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        ${cardsHtml}
-                    </div>
-                </div>
-            `;
-        }
-
-        function openDiscoverCountry(flag, countryName, dialCode) {
-            selectedDiscoverCountry = { flag, name: countryName, code: dialCode };
-            renderCountryContactsView(selectedDiscoverCountry);
-        }
-
-        function backToDiscoverContinents() {
-            selectedDiscoverCountry = null;
-            renderDiscoverDirectory();
-        }
-
-        function renderCountryContactsView(countryObj) {
-            const listContainer = document.getElementById('sidebarContentList');
-            if (!listContainer) return;
-
-            const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
-            const realUsers = allUsers.filter(u => normPhone(u.phone).startsWith(countryObj.code));
-
-            const sampleNames = ["Arif", "Nadia", "Tariq", "Samira", "Rohan", "Mim"];
-            const sampleList = sampleNames.map((n, i) => ({
-                name: n,
-                phone: countryObj.code + "5500" + (10 + i),
-                username: n.toLowerCase() + "_" + countryObj.code,
-                avatar: "",
-                isOnline: i % 2 === 0
-            }));
-
-            const matchedUsers = [...realUsers, ...sampleList];
-
-            const usersHtml = matchedUsers.map(c => {
-                const isOnline = c.isOnline === true || c.isOnline === 1;
-                const avatarHtml = renderAvatarBadge(c.name, c.avatar, "w-10 h-10 text-sm");
-                const safeName = c.name.replace(/'/g, "\\'");
-                return `
-                <div class="flex justify-between items-center px-4 py-3 my-1.5 hover:bg-white/[0.06] rounded-2xl theme-card cursor-pointer transition" onclick="openChat('${c.phone}', '${safeName}', '${c.avatar || ''}', 'user_${c.phone}')">
-                    <div class="flex items-center space-x-3 flex-1 min-w-0">
-                        <div class="relative shrink-0 flex items-center justify-center w-10 h-10">
-                            ${avatarHtml}
-                            ${isOnline ? `<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#2ed573]"></span>` : ''}
-                        </div>
-                        <div class="min-w-0 flex-1 pr-2">
-                            <div class="flex items-center space-x-1.5">
-                                <span class="text-xs font-semibold gold-gradient-text truncate">${c.name}</span>
-                                <span class="text-sm emoji-flag shrink-0">${countryObj.flag}</span>
-                            </div>
-                            <p class="text-[10px] text-gray-300 truncate">@${c.username || 'member'}</p>
-                        </div>
-                    </div>
-                    <i class="fa-regular fa-comment-dots gold-icon text-sm shrink-0"></i>
-                </div>`;
-            }).join('');
-
-            listContainer.innerHTML = `
-                <div class="pb-16 p-1.5 space-y-3">
-                    <button onclick="backToDiscoverContinents()" class="flex items-center space-x-2 text-xs font-bold gold-gradient-text px-3.5 py-2 rounded-2xl theme-card cursor-pointer">
-                        <i class="fa-solid fa-arrow-left gold-icon"></i> <span>All Countries</span>
-                    </button>
-                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl theme-card">
-                        <div class="flex items-center space-x-2.5">
-                            <span class="text-2xl emoji-flag">${countryObj.flag}</span>
-                            <div>
-                                <h3 class="text-xs font-bold gold-gradient-text">${countryObj.name}</h3>
-                                <p class="text-[9px] text-gray-300">Direct chat</p>
-                            </div>
-                        </div>
-                        <span class="text-[10px] font-bold gold-gradient-text">${matchedUsers.length} Members</span>
-                    </div>
-                    ${usersHtml}
-                </div>
-            `;
-        }
-
-        function renderProfileView(isEditing = false) {
-            const listContainer = document.getElementById('sidebarContentList');
-            if (!listContainer) return;
-
-            const profile = getActiveProfile();
-            const displayName = profile.name || 'User';
-            const username = profile.username || ('user_' + normPhone(profile.phone));
-            const avatarUrl = profile.avatar || '';
-            const countryInfo = getCountryInfo(profile.phone);
-            const avatarHtml = renderAvatarBadge(displayName, avatarUrl, "w-24 h-24 text-3xl mx-auto");
-
-            if (!isEditing) {
-                listContainer.innerHTML = `
-                    <div class="p-1.5 space-y-4 pb-20">
-                        <div class="flex items-center justify-between px-1">
-                            <h3 class="text-xs font-bold gold-gradient-text uppercase tracking-wider">Profile</h3>
-                            <button onclick="renderProfileView(true)" class="shimmer-box px-3 py-1.5 rounded-xl gold-btn text-[10px] font-extrabold cursor-pointer">
-                                <i class="fa-solid fa-pen text-xs"></i> Edit
-                            </button>
-                        </div>
-                        <div class="theme-card p-6 rounded-3xl text-center space-y-4">
-                            <div class="relative inline-flex items-center justify-center min-w-[84px] min-h-[84px] mx-auto">
-                                ${avatarHtml}
-                                <label class="ml-2 cursor-pointer" title="Change Photo">
-                                    <i class="fa-solid fa-camera gold-icon text-base"></i>
-                                    <input type="file" accept="image/*" class="hidden" onchange="handleProfileLogoUpload(this)">
-                                </label>
-                            </div>
-                            <div>
-                                <h2 class="text-base font-bold gold-gradient-text">${displayName}</h2>
-                                <p class="text-xs text-gray-300 mt-0.5">@${username}</p>
-                                <p class="text-[11px] text-white/90 mt-1.5 flex items-center justify-center space-x-1.5">
-                                    <span class="emoji-flag">${countryInfo.flag}</span>
-                                    <span>${profile.country || countryInfo.name}</span>
-                                </p>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2 pt-2">
-                                <a href="https://rorraxy.com" target="_blank" class="py-3 rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] text-xs font-semibold text-white flex items-center justify-center space-x-1.5">
-                                    <i class="fa-solid fa-bag-shopping gold-icon"></i> <span>B2C</span>
-                                </a>
-                                <a href="https://rorraxy.com/wholesale" target="_blank" class="py-3 rounded-2xl bg-white/[0.05] hover:bg-white/[0.09] text-xs font-semibold text-white flex items-center justify-center space-x-1.5">
-                                    <i class="fa-solid fa-boxes-stacked gold-icon"></i> <span>B2B</span>
-                                </a>
-                            </div>
-                            <button onclick="shareMyProfile('${username}')" class="shimmer-box w-full py-3.5 rounded-2xl gold-btn text-xs font-extrabold cursor-pointer flex items-center justify-center space-x-2">
-                                <i class="fa-solid fa-share-nodes text-xs"></i> <span>Share Profile</span>
-                            </button>
-                        </div>
-                    </div>
-                `;
-            } else {
-                listContainer.innerHTML = `
-                    <div class="p-1.5 space-y-4 pb-20">
-                        <div class="flex items-center justify-between px-1">
-                            <h3 class="text-xs font-bold gold-gradient-text uppercase tracking-wider">Edit Profile</h3>
-                            <button onclick="renderProfileView(false)" class="text-gray-300 hover:text-white text-xs cursor-pointer">Cancel</button>
-                        </div>
-                        <div class="theme-card p-5 rounded-3xl space-y-4">
-                            <div class="relative inline-flex items-center justify-center min-w-[84px] min-h-[84px] mx-auto">
-                                ${avatarHtml}
-                                <label class="ml-2 cursor-pointer" title="Upload Photo">
-                                    <i class="fa-solid fa-camera gold-icon text-base"></i>
-                                    <input type="file" accept="image/*" class="hidden" onchange="handleProfileLogoUpload(this)">
-                                </label>
-                            </div>
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold gold-gradient-text uppercase">Name</label>
-                                <input type="text" id="editNameInput" placeholder="Name" value="${displayName}" class="w-full theme-input text-xs px-3.5 py-3 rounded-2xl text-white">
-                            </div>
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold gold-gradient-text uppercase">Username</label>
-                                <input type="text" id="editUsernameInput" placeholder="Username" value="${username}" class="w-full theme-input text-xs px-3.5 py-3 rounded-2xl text-white">
-                            </div>
-                            <div class="space-y-1">
-                                <label class="text-[10px] font-bold gold-gradient-text uppercase">Username</label>
-                                <input type="text" id="editUsernameInput" placeholder="Enter username" value="${username}" class="w-full theme-input text-xs px-3.5 py-3 rounded-2xl text-white">
-                            </div>
-                            <button onclick="saveProfileChanges()" class="shimmer-box w-full py-3.5 gold-btn text-xs font-extrabold rounded-2xl cursor-pointer uppercase tracking-wider mt-2">
-                                Save Changes
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }
-        }
-
-        async function handleProfileLogoUpload(input) {
-            const file = input.files && input.files[0];
-            if (!file) return;
-            try {
-                const compressedBase64 = await optimizeImageFile(file, 220, 0.78);
-                savedProfiles[0].avatar = compressedBase64;
-                saveProfiles();
-                renderProfileView(false);
-                const res = await fetch('/api/chat?action=register_or_update_user', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ ...savedProfiles[0], avatar: compressedBase64, is_edit: true })
-                });
-                if (res.ok) { await fetchCloudContacts(); showToast("Profile photo updated!"); }
-            } catch (err) { showToast("Failed to upload photo", true); }
-        }
-
-        async function saveProfileChanges() {
-            const name = document.getElementById('editNameInput')?.value.trim();
-            const username = document.getElementById('editUsernameInput')?.value.trim().replace(/^@+/, '');
-            if (!name || !username) { showToast("Name and username cannot be empty", true); return; }
-
-            savedProfiles[0].name = name;
-            savedProfiles[0].username = username;
-            saveProfiles();
-            renderProfileView(false);
-
-            try {
-                const res = await fetch('/api/chat?action=register_or_update_user', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ ...savedProfiles[0], is_edit: true })
-                });
-                if (res.ok) { await fetchCloudContacts(); showToast("Profile updated!"); }
-            } catch (e) {}
-        }
-
-        function shareMyProfile(username) {
-            const cleanUser = String(username || '').replace(/^@+/, '');
-            const shareUrl = `https://chat.rorraxy.com/${cleanUser}`;
-            if (navigator.share) { navigator.share({ url: shareUrl }).catch(() => {}); }
-            else { navigator.clipboard.writeText(shareUrl); showToast("Profile link copied!"); }
-        }
-
-        /**
-         * Renders the two core borderless sections:
-         * 1. Custom Product & Order Desk (666666) -> Selected & opened first for direct Admin chat
-         * 2. Support Team (999999) -> Dedicated support desks right below
+         * Renders only the two items:
+         * 1. Custom Product & Order Desk
+         * 2. Support Team
+         * Shows "Chat" on the non-selected item so clicking alternates between them cleanly.
          */
         function renderChatHistoryList() {
             const listContainer = document.getElementById('sidebarContentList');
@@ -1126,63 +584,37 @@
             const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
             const systemPhones = new Set([
                 normPhone(CUSTOM_ORDER_DESK.phone),
-                ...RORRAXY_SUPPORT_TEAM.map(d => normPhone(d.phone))
+                normPhone(SUPPORT_TEAM_DESK.phone)
             ]);
 
             const isCustomSelected = activeDeskId === CUSTOM_ORDER_DESK.id;
-            const customMsgs = localMessageStore[CUSTOM_ORDER_DESK.phone] || [];
-            const customLast = customMsgs[customMsgs.length - 1];
-            const customSubLine = customLast ? escapeHtml(customLast.message_text || 'Media Attachment') : CUSTOM_ORDER_DESK.sub;
+            const isSupportSelected = activeDeskId === SUPPORT_TEAM_DESK.id;
 
             const customDeskHtml = `
                 <div onclick="openChat('${CUSTOM_ORDER_DESK.phone}', '${CUSTOM_ORDER_DESK.name.replace(/'/g, "\\'")}', '', '${CUSTOM_ORDER_DESK.id}', '${CUSTOM_ORDER_DESK.iconClass}')"
-                    class="shimmer-box flex justify-between items-center px-4 py-3.5 rounded-2xl cursor-pointer transition ${isCustomSelected ? 'active-desk-card' : 'theme-card hover:bg-white/[0.06]'}">
+                    class="flex justify-between items-center px-4 py-3.5 rounded-2xl cursor-pointer transition ${isCustomSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
                     <div class="flex items-center space-x-3 min-w-0 flex-1">
-                        <div class="w-10 h-10 rounded-full bg-white/[0.08] flex items-center justify-center shrink-0">
-                            <i class="${CUSTOM_ORDER_DESK.iconClass} gold-icon text-base"></i>
+                        <div class="w-9 h-9 rounded-full bg-white/[0.07] flex items-center justify-center shrink-0">
+                            <i class="${CUSTOM_ORDER_DESK.iconClass} gold-icon text-sm"></i>
                         </div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-xs font-bold gold-gradient-text truncate">${CUSTOM_ORDER_DESK.name}</p>
-                            <p class="text-[10px] text-white/75 truncate mt-0.5">${customSubLine}</p>
-                        </div>
+                        <p class="text-xs font-bold gold-gradient-text truncate">${CUSTOM_ORDER_DESK.name}</p>
                     </div>
-                    <div class="flex flex-col items-end shrink-0 ml-2 space-y-1">
-                        <span class="text-[9px] px-2 py-0.5 rounded-full bg-pink-500/15 pink-gradient-text font-bold">${CUSTOM_ORDER_DESK.tag}</span>
-                        <span class="text-[9px] text-emerald-400 font-medium">● Live</span>
-                    </div>
+                    ${!isCustomSelected ? `<span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.06] shrink-0 ml-2">Chat</span>` : ''}
                 </div>
             `;
 
-            const supportHtml = RORRAXY_SUPPORT_TEAM.map(desk => {
-                const safeName = desk.name.replace(/'/g, "\\'");
-                const isSelected = activeDeskId === desk.id;
-                const msgs = localMessageStore[desk.phone] || [];
-                const lastMsg = msgs[msgs.length - 1];
-                const subLine = lastMsg ? escapeHtml(lastMsg.message_text || 'Media') : desk.sub;
-
-                const rightSideHtml = desk.isSellerLogo
-                    ? `<span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center shrink-0 ml-2"><i class="fa-solid fa-gem pink-icon text-[11px]"></i></span>`
-                    : desk.flag
-                        ? `<span class="text-base emoji-flag shrink-0 ml-2">${desk.flag}</span>`
-                        : desk.tag
-                            ? `<span class="text-[9px] ${desk.tagPink ? 'pink-gradient-text' : 'gold-gradient-text'} font-bold shrink-0 ml-2">${desk.tag}</span>`
-                            : '';
-
-                return `
-                <div onclick="openChat('${desk.phone}', '${safeName}', '', '${desk.id}', '${desk.iconClass}')"
-                    class="flex justify-between items-center px-3.5 py-2.5 my-1.5 rounded-2xl cursor-pointer transition ${isSelected ? 'active-desk-card' : 'theme-card hover:bg-white/[0.06]'}">
+            const supportDeskHtml = `
+                <div onclick="openChat('${SUPPORT_TEAM_DESK.phone}', '${SUPPORT_TEAM_DESK.name.replace(/'/g, "\\'")}', '', '${SUPPORT_TEAM_DESK.id}', '${SUPPORT_TEAM_DESK.iconClass}')"
+                    class="flex justify-between items-center px-4 py-3.5 my-2 rounded-2xl cursor-pointer transition ${isSupportSelected ? 'active-desk-card shimmer-box' : 'theme-card hover:bg-white/[0.06]'}">
                     <div class="flex items-center space-x-3 min-w-0 flex-1">
-                        <div class="w-8 h-8 rounded-full bg-white/[0.06] flex items-center justify-center shrink-0">
-                            <i class="${desk.iconClass} gold-icon text-sm"></i>
+                        <div class="w-9 h-9 rounded-full bg-white/[0.07] flex items-center justify-center shrink-0">
+                            <i class="${SUPPORT_TEAM_DESK.iconClass} gold-icon text-sm"></i>
                         </div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-xs font-semibold gold-gradient-text truncate">${desk.name}</p>
-                            ${subLine ? `<p class="text-[10px] text-white/65 truncate mt-0.5">${subLine}</p>` : ''}
-                        </div>
+                        <p class="text-xs font-bold gold-gradient-text truncate">${SUPPORT_TEAM_DESK.name}</p>
                     </div>
-                    ${rightSideHtml}
-                </div>`;
-            }).join('');
+                    ${!isSupportSelected ? `<span class="text-[10px] font-bold gold-gradient-text px-2.5 py-1 rounded-xl bg-white/[0.06] shrink-0 ml-2">Chat</span>` : ''}
+                </div>
+            `;
 
             const chatKeys = Object.keys(localMessageStore).filter(k => (localMessageStore[k] || []).length > 0 && !systemPhones.has(normPhone(k)));
             const userChatsHtml = chatKeys.map(key => {
@@ -1214,27 +646,11 @@
             }).join('');
 
             listContainer.innerHTML = `
-                <div class="p-1 space-y-3.5 pb-20">
-                    <!-- Section 1: Custom Product & Order Desk (666666) -->
-                    <div>
-                        <div class="flex items-center justify-between px-1 mb-1.5">
-                            <h3 class="text-[10px] font-bold gold-gradient-text uppercase tracking-widest">Custom Product & Order</h3>
-                            <span class="text-[9px] pink-gradient-text font-bold">Admin Desk</span>
-                        </div>
-                        ${customDeskHtml}
-                    </div>
-
-                    <!-- Section 2: Support Team (999999) -->
-                    <div>
-                        <div class="flex items-center justify-between px-1 mb-1.5">
-                            <h3 class="text-[10px] font-bold gold-gradient-text uppercase tracking-widest">Support Team</h3>
-                            <span class="text-[9px] text-emerald-400 font-semibold">● 24/7 Live</span>
-                        </div>
-                        ${supportHtml}
-                    </div>
-
+                <div class="p-1 space-y-2 pb-20">
+                    ${customDeskHtml}
+                    ${supportDeskHtml}
                     ${userChatsHtml ? `
-                    <div class="pt-1">
+                    <div class="pt-2">
                         <h3 class="text-[10px] font-bold gold-gradient-text uppercase tracking-widest px-1 mb-1.5">Direct Messages</h3>
                         ${userChatsHtml}
                     </div>` : ''}
@@ -1271,14 +687,17 @@
             const statusEl = document.getElementById('activeChatStatus');
             const switchLabelEl = document.getElementById('quickDeskSwitchLabel');
 
+            if (badgeEl) badgeEl.classList.add('hidden');
+
             if (activeDeskId === CUSTOM_ORDER_DESK.id) {
-                if (badgeEl) { badgeEl.innerText = 'Direct Admin'; badgeEl.classList.remove('hidden'); }
-                if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span><span>24/7 Live • Custom Product & Order Admin</span>`;
-                if (switchLabelEl) switchLabelEl.innerText = 'Support Team';
+                if (statusEl) statusEl.innerHTML = `<span>${CUSTOM_ORDER_DESK.name}</span>`;
+                if (switchLabelEl) switchLabelEl.innerText = SUPPORT_TEAM_DESK.name;
+            } else if (activeDeskId === SUPPORT_TEAM_DESK.id) {
+                if (statusEl) statusEl.innerHTML = `<span>${SUPPORT_TEAM_DESK.name}</span>`;
+                if (switchLabelEl) switchLabelEl.innerText = CUSTOM_ORDER_DESK.name;
             } else {
-                if (badgeEl) { badgeEl.innerText = 'Support'; badgeEl.classList.remove('hidden'); }
-                if (statusEl) statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span><span>24/7 Live Support Team • rorraxy.com</span>`;
-                if (switchLabelEl) switchLabelEl.innerText = 'Custom Order';
+                if (statusEl) statusEl.innerHTML = `<span>Online</span>`;
+                if (switchLabelEl) switchLabelEl.innerText = CUSTOM_ORDER_DESK.name;
             }
 
             const avatarBox = document.getElementById('activeChatAvatarBox');
@@ -1301,8 +720,7 @@
          */
         function toggleOrderAndSupportDesk() {
             if (activeDeskId === CUSTOM_ORDER_DESK.id) {
-                const mainSupport = RORRAXY_SUPPORT_TEAM[0];
-                openChat(mainSupport.phone, mainSupport.name, '', mainSupport.id, mainSupport.iconClass);
+                openChat(SUPPORT_TEAM_DESK.phone, SUPPORT_TEAM_DESK.name, '', SUPPORT_TEAM_DESK.id, SUPPORT_TEAM_DESK.iconClass);
             } else {
                 openChat(CUSTOM_ORDER_DESK.phone, CUSTOM_ORDER_DESK.name, '', CUSTOM_ORDER_DESK.id, CUSTOM_ORDER_DESK.iconClass);
             }
@@ -1314,6 +732,48 @@
             document.getElementById('sidebarSection')?.classList.remove('hidden');
             document.getElementById('bottomNavBar')?.classList.remove('hidden');
             switchTab('chat');
+        }
+
+        /**
+         * Optimizes and compresses uploaded chat images on the client side
+         * using an HTML5 canvas so uploads are fast and lightweight.
+         */
+        function optimizeImageFile(file, maxDimension = 1280, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width > height) {
+                                height = Math.round((height * maxDimension) / width);
+                                width = maxDimension;
+                            } else {
+                                width = Math.round((width * maxDimension) / height);
+                                height = maxDimension;
+                            }
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) {
+                            reject(new Error('Canvas context unavailable'));
+                            return;
+                        }
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => reject(new Error('Failed to load image'));
+                    img.src = event.target.result;
+                };
+                reader.onerror = () => reject(new Error('Failed to read file'));
+                reader.readAsDataURL(file);
+            });
         }
 
         function setupChatInputUI() {
@@ -1666,23 +1126,11 @@
             if (msgs.length === 0) {
                 const isCustom = activeDeskId === CUSTOM_ORDER_DESK.id;
                 container.innerHTML = `
-                    <div class="m-auto text-center space-y-3.5 px-6 max-w-sm">
-                        <div class="shimmer-box w-16 h-16 rounded-full bg-white/[0.06] flex items-center justify-center mx-auto shadow-xl">
-                            <i class="${isCustom ? 'fa-solid fa-wand-magic-sparkles' : 'fa-solid fa-headset'} gold-icon text-2xl"></i>
+                    <div class="m-auto text-center space-y-2.5 px-6 max-w-xs">
+                        <div class="shimmer-box w-14 h-14 rounded-full bg-white/[0.06] flex items-center justify-center mx-auto shadow-xl">
+                            <i class="${isCustom ? CUSTOM_ORDER_DESK.iconClass : SUPPORT_TEAM_DESK.iconClass} gold-icon text-xl"></i>
                         </div>
-                        <div class="space-y-1.5">
-                            <p class="text-sm font-bold gold-gradient-text">${escapeHtml(window.currentActiveRecipient.name)}</p>
-                            <p class="text-[11px] text-white/75 leading-relaxed">
-                                ${isCustom
-                                    ? 'Start chatting directly with Admin for custom products & orders. Share your reference image, PDF spec, voice note or text below.'
-                                    : 'Connected to 24/7 Live Support Team. Send your message, optimized image, PDF or voice note.'}
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                            <span class="text-[9px] px-3 py-1.5 rounded-full bg-white/[0.06] text-amber-200"><i class="fa-regular fa-image gold-icon mr-1"></i>Optimized Image</span>
-                            <span class="text-[9px] px-3 py-1.5 rounded-full bg-white/[0.06] text-amber-200"><i class="fa-regular fa-file-pdf gold-icon mr-1"></i>PDF File</span>
-                            <span class="text-[9px] px-3 py-1.5 rounded-full bg-white/[0.06] text-amber-200"><i class="fa-solid fa-microphone gold-icon mr-1"></i>Voice Note</span>
-                        </div>
+                        <p class="text-sm font-bold gold-gradient-text">${escapeHtml(window.currentActiveRecipient.name)}</p>
                     </div>`;
                 return;
             }
@@ -1781,6 +1229,495 @@
             if (!pathUser || pathUser === 'index.html') return;
             const target = window.GLOBAL_CLOUD_USERS.find(c => String(c.username || '').toLowerCase() === pathUser);
             if (target) openChat(target.phone, target.name, target.avatar || '', 'user_' + target.phone);
+        }
+
+        async function detectUserCountry() {
+            renderCountryListItems('');
+            try {
+                const ipRes = await fetchWithTimeout('https://ipapi.co/json/', {}, 2200);
+                if (ipRes.ok) {
+                    const ipData = await ipRes.json();
+                    userDeviceIp = ipData.ip || 'Unknown';
+                    userDetectedCountryName = ipData.country_name || '';
+                    const found = GLOBAL_COUNTRIES.find(c => c.name.toLowerCase() === userDetectedCountryName.toLowerCase());
+                    if (found) selectCountryItem(found.flag, found.name, found.code);
+                }
+            } catch (e) {}
+        }
+
+        function renderCountryListItems(searchQuery = '') {
+            const scrollArea = document.getElementById('countryListScrollArea');
+            if (!scrollArea) return;
+            const q = searchQuery.toLowerCase().trim();
+            const filtered = GLOBAL_COUNTRIES.filter(c => c.name.toLowerCase().includes(q) || c.code.includes(q));
+
+            if (filtered.length === 0) {
+                scrollArea.innerHTML = `<div class="py-6 text-center text-xs text-gray-400">No matching country found</div>`;
+                return;
+            }
+
+            scrollArea.innerHTML = filtered.map(c => {
+                const isSelected = c.code === selectedCountryData.code && c.name === selectedCountryData.name;
+                return `
+                    <div onclick="selectCountryItem('${c.flag}', '${c.name.replace(/'/g, "\\'")}', '${c.code}')"
+                        class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl cursor-pointer hover:bg-white/10 transition ${isSelected ? 'bg-amber-400/15 text-amber-300 font-bold' : 'text-white font-medium'}">
+                        <div class="flex items-center space-x-3 min-w-0 flex-1">
+                            <span class="text-lg emoji-flag shrink-0">${c.flag}</span>
+                            <span class="text-xs truncate">${c.name}</span>
+                        </div>
+                        <span class="text-xs text-amber-300 font-bold shrink-0 ml-3">+${c.code}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleCountryDropdownModal() {
+            const modal = document.getElementById('countryDropdownModal');
+            if (!modal) return;
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) document.getElementById('countrySearchBox')?.focus();
+        }
+
+        function filterCountryList(val) { renderCountryListItems(val); }
+
+        function selectCountryItem(flag, name, code) {
+            selectedCountryData = { flag, name, code };
+            const flagEl = document.getElementById('selectedFlagDisplay');
+            const codeEl = document.getElementById('selectedCodeDisplay');
+            if (flagEl) flagEl.textContent = flag;
+            if (codeEl) codeEl.textContent = '+' + code;
+            document.getElementById('countryDropdownModal')?.classList.add('hidden');
+        }
+
+        window.addEventListener('click', (e) => {
+            const btn = document.getElementById('countryDropdownBtn');
+            const modal = document.getElementById('countryDropdownModal');
+            if (modal && btn && !modal.contains(e.target) && !btn.contains(e.target)) modal.classList.add('hidden');
+        });
+
+        window.submitVerifyStep1 = async function() {
+            const nameInput = document.getElementById('vFullName');
+            const phoneInput = document.getElementById('vPhoneInput');
+            const btn = document.getElementById('btnStep1Continue');
+
+            const name = nameInput ? nameInput.value.trim() : '';
+            const rawPhone = phoneInput ? phoneInput.value.trim().replace(/^0+/, '') : '';
+
+            if (!name) { showToast("Please enter your full name", true); nameInput?.focus(); return; }
+            if (!rawPhone || rawPhone.length < 5) { showToast("Please enter a valid mobile number", true); phoneInput?.focus(); return; }
+
+            if (btn) { btn.disabled = true; btn.style.opacity = '0.7'; }
+
+            tempVerifyName = name;
+            tempVerifyPhone = normPhone(selectedCountryData.code + rawPhone);
+            generatedOtpCode = Math.floor(100000 + Math.random() * 900000).toString();
+            existingCloudAccount = null;
+
+            try {
+                sessionStorage.setItem('temp_verify_name', tempVerifyName);
+                sessionStorage.setItem('temp_verify_phone', tempVerifyPhone);
+                sessionStorage.setItem('temp_verify_country', selectedCountryData.name);
+            } catch (e) {}
+
+            try {
+                const res = await fetchWithTimeout('/api/chat?action=send_magic_link', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        display_name: tempVerifyName,
+                        phone: tempVerifyPhone,
+                        magic_code: generatedOtpCode,
+                        ip: userDeviceIp
+                    })
+                }, 4000);
+
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.user) existingCloudAccount = data.user;
+                }
+            } catch (e) {}
+
+            if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
+
+            document.getElementById('verifyStep1')?.classList.add('hidden');
+            const step2El = document.getElementById('verifyStep2');
+            if (step2El) { step2El.style.display = 'block'; step2El.classList.remove('hidden'); }
+            const otpInput = document.getElementById('vOtpInput');
+            if (otpInput) otpInput.value = generatedOtpCode;
+        };
+
+        window.submitVerifyStep2 = async function() {
+            const otpEl = document.getElementById('vOtpInput');
+            const entered = otpEl ? otpEl.value.trim() : '';
+            if (!entered || entered.length < 4) { showToast("Please enter the verification code", true); return; }
+
+            if (!tempVerifyPhone) tempVerifyPhone = sessionStorage.getItem('temp_verify_phone') || normPhone(selectedCountryData.code + "1700000000");
+            if (!tempVerifyName) tempVerifyName = sessionStorage.getItem('temp_verify_name') || "User";
+            const chosenCountry = sessionStorage.getItem('temp_verify_country') || selectedCountryData.name;
+
+            const cleanVerifyPhone = normPhone(tempVerifyPhone);
+            if (!existingCloudAccount) {
+                try {
+                    const checkRes = await fetchWithTimeout(`/api/chat?action=get_user_profile&phone=${cleanVerifyPhone}&_t=${Date.now()}`, {}, 2800);
+                    if (checkRes.ok) {
+                        const checkData = await checkRes.json();
+                        if (checkData.user) existingCloudAccount = checkData.user;
+                    }
+                } catch (e) {}
+            }
+
+            const cloudUser = existingCloudAccount;
+            const finalName = (cloudUser?.display_name && cloudUser.display_name !== 'User') ? cloudUser.display_name : tempVerifyName;
+            const finalUsername = cloudUser?.username || ('user_' + cleanVerifyPhone);
+            const finalAvatar = cloudUser?.avatar_url || "";
+
+            localStorage.setItem('message_verified_v18', 'true');
+            savedProfiles[0] = {
+                name: finalName,
+                phone: cleanVerifyPhone,
+                username: finalUsername,
+                themeColor: "emerald",
+                avatar: finalAvatar,
+                country: chosenCountry
+            };
+            saveProfiles();
+
+            fetchWithTimeout('/api/chat?action=register_or_update_user', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone: cleanVerifyPhone, name: finalName, username: finalUsername, avatar: finalAvatar, is_edit: false })
+            }, 3500).catch(() => {});
+
+            initAppAfterVerification();
+        };
+
+        function applyBottomNavState(selectedKey) {
+            const navItems = ['Profile', 'Discover', 'Chat', 'B2C', 'B2B'];
+            navItems.forEach(item => {
+                const icon = document.getElementById('icon' + item);
+                const label = document.getElementById('label' + item);
+                if (icon) { icon.classList.remove('pink-icon'); icon.classList.add('gold-icon'); }
+                if (label) { label.classList.remove('pink-gradient-text', 'font-bold'); label.classList.add('gold-gradient-text', 'font-semibold'); }
+            });
+
+            const activeIcon = document.getElementById('icon' + selectedKey);
+            const activeLabel = document.getElementById('label' + selectedKey);
+            if (activeIcon) { activeIcon.classList.remove('gold-icon'); activeIcon.classList.add('pink-icon'); }
+            if (activeLabel) { activeLabel.classList.remove('gold-gradient-text', 'font-semibold'); activeLabel.classList.add('pink-gradient-text', 'font-bold'); }
+        }
+
+        function selectExternalNav(type) {
+            if (type === 'b2c') applyBottomNavState('B2C');
+            if (type === 'b2b') applyBottomNavState('B2B');
+        }
+
+        function switchTab(tabName) {
+            activeTabName = tabName;
+            const keyMap = { profile: 'Profile', discover: 'Discover', chat: 'Chat' };
+            applyBottomNavState(keyMap[tabName] || 'Chat');
+
+            const sidebarList = document.getElementById('sidebarContentList');
+            if (sidebarList) sidebarList.innerHTML = '';
+
+            if (tabName === 'profile') {
+                renderProfileView(false);
+                fetchCloudContacts();
+            } else if (tabName === 'discover') {
+                selectedDiscoverCountry = null;
+                renderDiscoverDirectory();
+                fetchCloudContacts();
+            } else if (tabName === 'chat') {
+                renderChatHistoryList();
+                fetchCloudContacts();
+            }
+        }
+
+        async function fetchCloudContacts() {
+            try {
+                const res = await fetch('/api/chat?action=get_global_users&_t=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.success && Array.isArray(data.users)) {
+                        const myPhone = normPhone(savedProfiles[0]?.phone);
+                        const syncedContacts = [];
+
+                        data.users.forEach(u => {
+                            const phone = normPhone(u.phone_number);
+                            if (!phone) return;
+                            if (phone === myPhone && savedProfiles[0]) {
+                                savedProfiles[0].name = u.display_name || savedProfiles[0].name;
+                                savedProfiles[0].username = u.username || savedProfiles[0].username;
+                                if (u.avatar_url) savedProfiles[0].avatar = u.avatar_url;
+                                saveProfiles();
+                            }
+                            syncedContacts.push({
+                                name: u.display_name || 'User',
+                                phone: phone,
+                                username: u.username || ('user_' + phone),
+                                avatar: u.avatar_url || '',
+                                isOnline: u.is_online === 1
+                            });
+                        });
+
+                        window.GLOBAL_CLOUD_USERS = syncedContacts;
+                        localStorage.setItem('message_contacts_v18', JSON.stringify(syncedContacts));
+
+                        if (activeTabName === 'discover') {
+                            selectedDiscoverCountry ? renderCountryContactsView(selectedDiscoverCountry) : renderDiscoverDirectory(document.getElementById('discoverCountrySearch')?.value || '');
+                        } else if (activeTabName === 'profile' && !document.getElementById('editNameInput')) {
+                            renderProfileView(false);
+                        } else if (activeTabName === 'chat') {
+                            renderChatHistoryList();
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function renderDiscoverDirectory(searchQuery = '') {
+            const listContainer = document.getElementById('sidebarContentList');
+            if (!listContainer) return;
+            if (selectedDiscoverCountry) { renderCountryContactsView(selectedDiscoverCountry); return; }
+
+            const q = searchQuery.toLowerCase().trim();
+            const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
+            const myProfileCountry = getActiveProfile().country || userDetectedCountryName || getCountryInfo(getActiveProfile().phone).name;
+
+            const sortedCountries = [...GLOBAL_COUNTRIES].sort((a, b) => {
+                if (a.name.toLowerCase() === myProfileCountry.toLowerCase()) return -1;
+                if (b.name.toLowerCase() === myProfileCountry.toLowerCase()) return 1;
+                return 0;
+            }).filter(c => c.name.toLowerCase().includes(q));
+
+            const cardsHtml = sortedCountries.map((country, idx) => {
+                const liveCount = allUsers.filter(u => normPhone(u.phone).startsWith(country.code)).length;
+                const baseSeed = ((idx * 7 + country.name.length * 3) % 16) + 5;
+                const displayCount = baseSeed + liveCount;
+                const isLocal = country.name.toLowerCase() === myProfileCountry.toLowerCase();
+                const badgeText = isLocal ? `Active • ${displayCount}` : `${displayCount} Members`;
+
+                return `
+                    <div onclick="openDiscoverCountry('${country.flag}', '${country.name.replace(/'/g, "\\'")}', '${country.code}')"
+                        class="p-3 rounded-2xl cursor-pointer flex flex-col items-center text-center transition ${isLocal ? 'active-desk-card' : 'theme-card hover:bg-white/[0.07]'}">
+                        <span class="text-2xl emoji-flag">${country.flag}</span>
+                        <span class="text-xs font-bold text-white mt-1 truncate w-full">${country.name}</span>
+                        <span class="text-[9px] mt-1 gold-gradient-text font-semibold">${badgeText}</span>
+                    </div>
+                `;
+            }).join('');
+
+            listContainer.innerHTML = `
+                <div class="p-1.5 space-y-3">
+                    <div class="flex items-center space-x-2 theme-input px-3.5 py-2.5 rounded-2xl">
+                        <input type="text" id="discoverCountrySearch" placeholder="Search country" value="${escapeHtml(searchQuery)}" class="w-full bg-transparent text-xs text-white" oninput="renderDiscoverDirectory(this.value)">
+                        <i class="fa-solid fa-magnifying-glass gold-icon text-xs"></i>
+                    </div>
+                    <div class="p-3.5 rounded-2xl text-center theme-card">
+                        <h2 class="text-xs font-bold gold-gradient-text uppercase tracking-wider">Global Directory</h2>
+                        <p class="text-[10px] text-white/60 mt-0.5">${escapeHtml(myProfileCountry)}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${cardsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openDiscoverCountry(flag, countryName, dialCode) {
+            selectedDiscoverCountry = { flag, name: countryName, code: dialCode };
+            renderCountryContactsView(selectedDiscoverCountry);
+        }
+
+        function backToDiscoverContinents() {
+            selectedDiscoverCountry = null;
+            renderDiscoverDirectory();
+        }
+
+        function renderCountryContactsView(countryObj) {
+            const listContainer = document.getElementById('sidebarContentList');
+            if (!listContainer) return;
+
+            const allUsers = Array.isArray(window.GLOBAL_CLOUD_USERS) ? window.GLOBAL_CLOUD_USERS : [];
+            const realUsers = allUsers.filter(u => normPhone(u.phone).startsWith(countryObj.code));
+
+            const sampleNames = ["Arif", "Nadia", "Tariq", "Samira", "Rohan", "Mim"];
+            const sampleList = sampleNames.map((n, i) => ({
+                name: n,
+                phone: countryObj.code + "5500" + (10 + i),
+                username: n.toLowerCase() + "_" + countryObj.code,
+                avatar: "",
+                isOnline: i % 2 === 0
+            }));
+
+            const matchedUsers = [...realUsers, ...sampleList];
+
+            const usersHtml = matchedUsers.map(c => {
+                const isOnline = c.isOnline === true || c.isOnline === 1;
+                const avatarHtml = renderAvatarBadge(c.name, c.avatar, "w-10 h-10 text-sm");
+                const safeName = c.name.replace(/'/g, "\\'");
+                return `
+                <div class="flex justify-between items-center px-3.5 py-3 my-1.5 hover:bg-white/[0.07] rounded-2xl theme-card cursor-pointer transition" onclick="openChat('${c.phone}', '${safeName}', '${c.avatar || ''}', 'user_${c.phone}')">
+                    <div class="flex items-center space-x-3 flex-1 min-w-0">
+                        <div class="relative shrink-0 flex items-center justify-center w-10 h-10">
+                            ${avatarHtml}
+                            ${isOnline ? `<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400"></span>` : ''}
+                        </div>
+                        <div class="min-w-0 flex-1 pr-2">
+                            <div class="flex items-center space-x-1.5">
+                                <span class="text-xs font-semibold gold-gradient-text truncate">${escapeHtml(c.name)}</span>
+                                <span class="text-sm emoji-flag shrink-0">${countryObj.flag}</span>
+                            </div>
+                            <p class="text-[10px] text-white/55 truncate">@${escapeHtml(c.username || 'member')}</p>
+                        </div>
+                    </div>
+                    <i class="fa-regular fa-comment-dots gold-icon text-sm shrink-0"></i>
+                </div>`;
+            }).join('');
+
+            listContainer.innerHTML = `
+                <div class="pb-16 p-1.5 space-y-3">
+                    <button onclick="backToDiscoverContinents()" class="flex items-center space-x-2 text-xs font-bold gold-gradient-text px-3 py-1.5 rounded-2xl bg-white/[0.06] cursor-pointer">
+                        <i class="fa-solid fa-arrow-left gold-icon"></i> <span>All Countries</span>
+                    </button>
+                    <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl theme-card">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="text-2xl emoji-flag">${countryObj.flag}</span>
+                            <div>
+                                <h3 class="text-xs font-bold gold-gradient-text">${escapeHtml(countryObj.name)}</h3>
+                                <p class="text-[9px] text-white/55">Direct chat</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold gold-gradient-text">${matchedUsers.length} Members</span>
+                    </div>
+                    ${usersHtml}
+                </div>
+            `;
+        }
+
+        function renderProfileView(isEditing = false) {
+            const listContainer = document.getElementById('sidebarContentList');
+            if (!listContainer) return;
+
+            const profile = getActiveProfile();
+            const displayName = profile.name || 'User';
+            const username = profile.username || ('user_' + normPhone(profile.phone));
+            const avatarUrl = profile.avatar || '';
+            const countryInfo = getCountryInfo(profile.phone);
+            const avatarHtml = renderAvatarBadge(displayName, avatarUrl, "w-20 h-20 text-3xl mx-auto");
+
+            if (!isEditing) {
+                listContainer.innerHTML = `
+                    <div class="p-1.5 space-y-4 pb-20">
+                        <div class="flex items-center justify-between px-1">
+                            <h3 class="text-xs font-bold gold-gradient-text uppercase tracking-wider">Profile</h3>
+                            <button onclick="renderProfileView(true)" class="shimmer-box px-3 py-1.5 rounded-xl gold-btn text-[10px] font-extrabold cursor-pointer">
+                                <i class="fa-solid fa-pen text-[10px]"></i> Edit
+                            </button>
+                        </div>
+                        <div class="theme-card p-6 rounded-3xl text-center space-y-4">
+                            <div class="relative inline-flex items-center justify-center mx-auto">
+                                ${avatarHtml}
+                                <label class="ml-2 cursor-pointer" title="Change Photo">
+                                    <i class="fa-solid fa-camera gold-icon text-base"></i>
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleProfileLogoUpload(this)">
+                                </label>
+                            </div>
+                            <div>
+                                <h2 class="text-base font-bold gold-gradient-text">${escapeHtml(displayName)}</h2>
+                                <p class="text-xs text-white/60 mt-0.5">@${escapeHtml(username)}</p>
+                                <p class="text-[11px] text-white/80 mt-1.5 flex items-center justify-center space-x-1.5">
+                                    <span class="emoji-flag">${countryInfo.flag}</span>
+                                    <span>${escapeHtml(profile.country || countryInfo.name)}</span>
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2">
+                                <a href="https://rorraxy.com" target="_blank" class="py-3 rounded-2xl bg-white/[0.05] hover:bg-white/10 text-xs font-semibold text-white flex items-center justify-center space-x-1.5">
+                                    <i class="fa-solid fa-bag-shopping gold-icon"></i> <span>B2C</span>
+                                </a>
+                                <a href="https://rorraxy.com/wholesale" target="_blank" class="py-3 rounded-2xl bg-white/[0.05] hover:bg-white/10 text-xs font-semibold text-white flex items-center justify-center space-x-1.5">
+                                    <i class="fa-solid fa-boxes-stacked gold-icon"></i> <span>B2B</span>
+                                </a>
+                            </div>
+                            <button onclick="shareMyProfile('${escapeHtml(username)}')" class="shimmer-box w-full py-3.5 rounded-2xl gold-btn text-xs font-extrabold cursor-pointer flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-share-nodes text-xs"></i> <span>Share</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                listContainer.innerHTML = `
+                    <div class="p-1.5 space-y-4 pb-20">
+                        <div class="flex items-center justify-between px-1">
+                            <h3 class="text-xs font-bold gold-gradient-text uppercase tracking-wider">Edit Profile</h3>
+                            <button onclick="renderProfileView(false)" class="text-white/60 hover:text-white text-xs cursor-pointer">Cancel</button>
+                        </div>
+                        <div class="theme-card p-5 rounded-3xl space-y-4">
+                            <div class="relative inline-flex items-center justify-center mx-auto">
+                                ${avatarHtml}
+                                <label class="ml-2 cursor-pointer" title="Upload Photo">
+                                    <i class="fa-solid fa-camera gold-icon text-base"></i>
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleProfileLogoUpload(this)">
+                                </label>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold gold-gradient-text uppercase">Name</label>
+                                <input type="text" id="editNameInput" value="${escapeHtml(displayName)}" class="w-full theme-input text-xs px-3.5 py-3 rounded-2xl text-white">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold gold-gradient-text uppercase">Username</label>
+                                <input type="text" id="editUsernameInput" value="${escapeHtml(username)}" class="w-full theme-input text-xs px-3.5 py-3 rounded-2xl text-white">
+                            </div>
+                            <button onclick="saveProfileChanges()" class="shimmer-box w-full py-3.5 gold-btn text-xs font-extrabold rounded-2xl cursor-pointer uppercase tracking-wider mt-2">
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        async function handleProfileLogoUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            try {
+                const compressedBase64 = await optimizeImageFile(file, 220, 0.75);
+                savedProfiles[0].avatar = compressedBase64;
+                saveProfiles();
+                renderProfileView(false);
+                const res = await fetch('/api/chat?action=register_or_update_user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ...savedProfiles[0], avatar: compressedBase64, is_edit: true })
+                });
+                if (res.ok) { await fetchCloudContacts(); showToast("Profile photo updated!"); }
+            } catch (err) { showToast("Failed to upload photo", true); }
+        }
+
+        async function saveProfileChanges() {
+            const name = document.getElementById('editNameInput')?.value.trim();
+            const username = document.getElementById('editUsernameInput')?.value.trim().replace(/^@+/, '');
+            if (!name || !username) { showToast("Name and username cannot be empty", true); return; }
+
+            savedProfiles[0].name = name;
+            savedProfiles[0].username = username;
+            saveProfiles();
+            renderProfileView(false);
+
+            try {
+                const res = await fetch('/api/chat?action=register_or_update_user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ...savedProfiles[0], is_edit: true })
+                });
+                if (res.ok) { await fetchCloudContacts(); showToast("Profile updated!"); }
+            } catch (e) {}
+        }
+
+        function shareMyProfile(username) {
+            const cleanUser = String(username || '').replace(/^@+/, '');
+            const shareUrl = `https://chat.rorraxy.com/${cleanUser}`;
+            if (navigator.share) { navigator.share({ url: shareUrl }).catch(() => {}); }
+            else { navigator.clipboard.writeText(shareUrl); showToast("Profile link copied!"); }
         }
 
         /**
